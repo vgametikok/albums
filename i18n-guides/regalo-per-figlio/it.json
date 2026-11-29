@@ -1,0 +1,40 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "IT",
+  "query": "regalo per figlio 18 anni",
+  "title": "Regalo per figlio: un album dei suoi anni | Albums.ink",
+  "desc": "Un regalo per tuo figlio a 18, 30 o 40 anni: un album-storia con foto, video e la tua voce, dalla nascita a oggi. Gratis nel browser.",
+  "h1": "Un regalo per tuo figlio che racconta la sua storia",
+  "lead": "Cercando «regalo per figlio», Google propone soprattutto l'età: «18 anni», «20 anni», «30 anni», «40 anni», «50 anni». Gli oggetti cambiano, la sua storia raccontata da mamma o papà no. Un album-storia con foto, video e la tua voce è un regalo che può crescere insieme a lui.",
+  "body": [
+    "## Idee per età",
+    "- <b>18 anni:</b> un capitolo per ogni anno, dalla culla alla maturità, con un messaggio vocale finale.",
+    "- <b>30 anni:</b> le tappe importanti – laurea, primo lavoro, la casa nuova.",
+    "- <b>40 o 50 anni:</b> foto di famiglia che non ha mai visto, raccontate da te.",
+    "## Cosa metterci",
+    "- Foto scansionate dell'infanzia: il battesimo, la prima comunione, il mare d'estate.",
+    "- Brevi video delle partite, dei saggi, delle vacanze.",
+    "- Un vocale con i tuoi auguri e qualche consiglio.",
+    "## Come crearlo (gratis)",
+    "Su Albums crei un <b>album-storia</b> con foto, video e note vocali, diviso in capitoli e con narrazione se vuoi. Gli album sono illimitati e restano finché lo desideri. Le foto gratuite sono salvate fino a 2048 px sul lato lungo.",
+    "1. Accedi con Google e crea un album, ad esempio «Per Marco – 18 anni».",
+    "2. Aggiungi foto e video capitolo per capitolo con qualche riga.",
+    "3. Registra un vocale direttamente nel browser.",
+    "4. Puoi invitare un coautore, ad esempio l'altro genitore; deve essere tra i tuoi amici su Albums.",
+    "5. Scegli la visibilità: Pubblico, Amici o Solo io. Per la sorpresa usa «Amici tranne…» ed escludi tuo figlio.",
+    "!cta",
+    "## Come regalarlo",
+    "Guardatelo insieme sul tablet o mandagli il link. Un album pubblico si apre nel browser con l'anteprima della copertina. «Amici» include tutti i tuoi amici: per mostrarlo a una sola persona escludi gli altri e ricontrolla dopo aver aggiunto nuovi amici. Un album impostato su «Solo io» non si apre tramite link. Puoi scaricare l'intero album in un unico ZIP."
+  ],
+  "cta": {"h2": "Crea un album per tuo figlio", "p": "Foto, video e la tua voce. Gratis nel browser.", "btn": "Crea un album-storia →"},
+  "cta2": {"h2": "Un capitolo nuovo ogni compleanno", "p": "Gli album restano finché lo desideri.", "btn": "Inizia gratis →"},
+  "faq": [
+    ["Cosa regalare a un figlio per i 18 anni?", "Qualcosa di personale, come un album con un capitolo per ogni anno e un messaggio vocale."],
+    ["L'album è gratuito?", "Sì. Gli album-storia sono gratuiti e illimitati."],
+    ["Mio figlio deve avere un account?", "Per un album pubblico no: il link si apre nel browser."],
+    ["Possiamo crearlo in due genitori?", "Sì, con un coautore che sia tra i tuoi amici."]
+  ],
+  "related": ["festa-18-anni", "regalo-per-figlia", "album-ricordi-neonato"],
+  "date": "2026-11-29"
+}

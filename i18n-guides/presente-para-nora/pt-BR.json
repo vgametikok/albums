@@ -1,0 +1,42 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "query": "presente para nora",
+  "title": "Presente para nora: um álbum de memórias | Albums.ink",
+  "desc": "Presente para nora no aniversário, no Natal ou no dia do casamento: um álbum-história com fotos, vídeos e a sua voz. Grátis no navegador.",
+  "h1": "Presente para nora que mostra carinho de verdade",
+  "lead": "Ao buscar “presente para nora”, o Google sugere “de aniversário”, “de Natal”, “no dia do casamento” e “grávida”. Um mimo comprado é bem-vindo, mas o que emociona é sentir que faz parte da família. Um álbum-história com fotos, vídeos e a sua voz faz exatamente isso.",
+  "body": [
+    "## Ideias por ocasião",
+    "- <b>Dia do casamento:</b> “Bem-vinda à família”, com fotos do namoro e das primeiras festas em família.",
+    "- <b>Aniversário:</b> os melhores momentos dela com a família no último ano.",
+    "- <b>Natal:</b> as ceias juntos, o amigo secreto, as viagens.",
+    "- <b>Nora grávida:</b> fotos do seu filho bebê, para ela ver como era o pai.",
+    "## O que colocar",
+    "- Fotos dela com vocês ao longo dos anos.",
+    "- Fotos antigas do seu filho criança.",
+    "- Um vídeo curto de um almoço de domingo.",
+    "- Um áudio seu dizendo o que ela representa para a família.",
+    "## Como fazer (grátis)",
+    "No Albums você monta um <b>álbum-história</b> com fotos, vídeos e áudios, dividido em capítulos e com narração se quiser. Os álbuns são ilimitados e ficam guardados enquanto você quiser. Fotos gratuitas são salvas com até 2048 px no lado maior.",
+    "1. Entre com o Google e crie um álbum, por exemplo “Para a Camila, com carinho”.",
+    "2. Adicione fotos e vídeos por capítulo, com algumas linhas.",
+    "3. Grave um áudio direto no navegador.",
+    "4. Convide um coautor, por exemplo seu filho; ele precisa estar na sua lista de amigos no Albums.",
+    "5. Escolha a visibilidade: Público, Amigos ou Só eu. Para a surpresa, use “Amigos exceto…” e exclua sua nora.",
+    "!cta",
+    "## Como entregar",
+    "Assistam juntos no tablet ou mande o link. Um álbum público abre no navegador com prévia da capa. “Amigos” inclui todos os seus amigos: para mostrar a uma só pessoa, exclua os outros e confira de novo depois de adicionar amigos. Um álbum em “Só eu” não abre por link. Dá para baixar o álbum inteiro em um único ZIP."
+  ],
+  "cta": {"h2": "Faça um álbum para sua nora", "p": "Fotos, vídeos e a sua voz. Grátis no navegador.", "btn": "Criar álbum-história →"},
+  "cta2": {"h2": "Um capítulo novo a cada ano", "p": "Os álbuns ficam guardados enquanto você quiser.", "btn": "Começar grátis →"},
+  "faq": [
+    ["O que dar de presente para a nora no aniversário?", "Algo pessoal, como um álbum com os momentos dela com a família e um áudio seu."],
+    ["O álbum é grátis?", "Sim. Álbuns-história são gratuitos e ilimitados."],
+    ["Ela precisa de conta para ver?", "Para um álbum público, não: o link abre no navegador."],
+    ["Meu filho pode ajudar a montar?", "Sim, como coautor, se estiver na sua lista de amigos."]
+  ],
+  "related": ["presente-para-sogra", "presente-para-filho-adulto", "album-de-recordacoes"],
+  "date": "2026-11-29"
+}
