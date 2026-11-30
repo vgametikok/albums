@@ -1,0 +1,40 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "DE",
+  "query": "geschenk für schwägerin",
+  "title": "Geschenk für Schwägerin: persönlich | Albums.ink",
+  "desc": "Ein persönliches Geschenk für die Schwägerin – zum Geburtstag oder zu Weihnachten: ein Story-Album mit gemeinsamen Fotos, Videos und Ihrer Stimme.",
+  "h1": "Ein persönliches Geschenk für die Schwägerin",
+  "lead": "Bei «Geschenk für Schwägerin» ergänzt Google «zum Geburtstag», «Weihnachten», «die alles hat» und «selber machen». Die Schwägerin gehört zur Familie, aber man kennt sie oft erst seit ein paar Jahren. Ein Story-Album zeigt, was Sie seitdem zusammen erlebt haben – ganz ohne Kitsch.",
+  "body": [
+    "## Ideen nach Anlass",
+    "- <b>Geburtstag (auch 40. oder 50.):</b> Fotos aus den gemeinsamen Jahren, dazu Grüße der Familie als Sprachnachricht.",
+    "- <b>Weihnachten:</b> ein Album «Unser Jahr» mit Familienfesten, Urlauben und Kindergeburtstagen.",
+    "- <b>Für die Schwägerin, die alles hat:</b> Erinnerungen kann man nicht doppelt besitzen.",
+    "- <b>Für Schwägerin und Bruder gemeinsam:</b> ein Album über ihre Geschichte als Paar.",
+    "## Was hinein gehört",
+    "- Das erste Treffen, die Hochzeit, gemeinsame Feiertage.",
+    "- Kurze Videos von Familienfesten.",
+    "- Eine Sprachnachricht mit Ihren Wünschen.",
+    "Auf Albums erstellen Sie ein <b>Story-Album</b> aus Fotos, Videos und Sprachnachrichten, gegliedert in Kapitel und auf Wunsch mit Ihrer Stimme vertont. Alben sind unbegrenzt und bleiben, solange Sie möchten. Kostenlose Fotos werden mit bis zu 2048 px an der langen Seite gespeichert.",
+    "1. Mit Google anmelden und ein Album anlegen, z. B. «Für Julia zum Geburtstag».",
+    "2. Kapitel für Kapitel Fotos und Videos hinzufügen und kurz beschreiben.",
+    "3. Eine Sprachnachricht direkt im Browser aufnehmen.",
+    "4. Eine Mitautorin oder einen Mitautor einladen, z. B. Ihren Bruder – sie müssen bei Albums in Ihrer Freundesliste sein.",
+    "5. Sichtbarkeit wählen: Öffentlich, Freunde oder Nur ich. Für die Überraschung «Freunde außer…» nutzen und die Schwägerin ausschließen. Einzelne Dateien lassen sich vor bestimmten Personen verbergen.",
+    "!cta",
+    "## Verschenken",
+    "Gemeinsam auf dem Tablet ansehen oder den Link schicken. Ein öffentliches Album öffnet sich im Browser mit Titelbild-Vorschau. «Freunde» bedeutet alle Ihre Freunde – für nur eine Person die anderen ausschließen und nach neuen Freundschaften erneut prüfen. Ein Album mit «Nur ich» lässt sich nicht per Link öffnen. Das ganze Album können Sie als eine ZIP-Datei herunterladen."
+  ],
+  "cta": {"h2": "Album für die Schwägerin erstellen", "p": "Fotos, Videos und Ihre Stimme. Kostenlos im Browser.", "btn": "Story-Album erstellen →"},
+  "cta2": {"h2": "Jedes Jahr ein neues Kapitel", "p": "Alben bleiben, solange Sie möchten.", "btn": "Kostenlos starten →"},
+  "faq": [
+    ["Was schenkt man einer Schwägerin, die alles hat?", "Etwas Persönliches wie ein Album mit gemeinsamen Erinnerungen und Ihren Wünschen als Sprachnachricht."],
+    ["Ist das Album kostenlos?", "Ja. Story-Alben sind kostenlos und unbegrenzt."],
+    ["Braucht sie ein Konto?", "Für ein öffentliches Album nicht – der Link öffnet sich im Browser."],
+    ["Kann mein Bruder mitmachen?", "Ja, als Mitautor – er muss in Ihrer Freundesliste sein."]
+  ],
+  "related": ["geschenk-fuer-schwester", "geschenk-fuer-bruder", "weihnachtsgeschenk-fuer-tante"],
+  "date": "2026-11-30"
+}

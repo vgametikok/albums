@@ -1,0 +1,41 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "CL",
+  "query": "regalo para mi nieta",
+  "title": "Regalo para mi nieta: álbum con tu voz | Albums.ink",
+  "desc": "Un regalo para tu nieta que crece con ella: un álbum-historia con fotos, videos y mensajes de voz de los abuelos. Para recién nacida, 1 año o 15 años. Gratis.",
+  "h1": "Un regalo para tu nieta que crece con ella",
+  "lead": "En Chile, Google completa «regalo para mi nieta» con la edad: «recién nacida», «de 1 año», «de 2 años», «de 15 años». Los juguetes cambian cada año; lo que queda son los recuerdos con sus abuelos. Un álbum-historia con fotos, videos y tu voz se puede ir completando a medida que ella crece.",
+  "body": [
+    "## Ideas según la edad",
+    "- <b>Recién nacida:</b> un álbum de sus primeras semanas y un mensaje de voz de bienvenida de los abuelos.",
+    "- <b>1 a 3 años:</b> capítulos con paseos, cumpleaños y la Navidad con el Viejito Pascuero.",
+    "- <b>8 a 10 años:</b> las vacaciones en la casa de los abuelos, las recetas que cocinaron juntas.",
+    "- <b>15 años:</b> un capítulo por año y un audio con lo que siempre quisiste decirle a tu regalona.",
+    "## Qué poner",
+    "- Fotos de ella contigo a lo largo de los años.",
+    "- Fotos de sus papás cuando eran chicos: a los nietos les encantan.",
+    "- Videos cortos de cumpleaños y paseos.",
+    "En Albums creas un <b>álbum-historia</b> con fotos, videos y notas de voz, dividido en capítulos y con tu narración si quieres. Los álbumes son ilimitados y se quedan mientras tú quieras. Las fotos gratuitas se guardan hasta 2048 px en el lado largo.",
+    "1. Entra con Google y crea un álbum, por ejemplo «Para Sofía – 15 años».",
+    "2. Agrega fotos y videos capítulo por capítulo con unas líneas.",
+    "3. Graba una nota de voz directamente en el navegador.",
+    "4. Puedes invitar a un coautor, por ejemplo tu hija o tu hijo; tiene que estar en tu lista de amigos en Albums.",
+    "5. Elige la visibilidad: Público, Amigos o Solo yo. Para la sorpresa, usa «Amigos excepto…» y excluye a a tu nieta. También puedes ocultar archivos sueltos a personas concretas.",
+    "!cta",
+    "## Cómo regalarlo",
+    "Mírenlo juntos en una tablet o envíale el enlace. Un álbum público se abre en el navegador con vista previa de la portada. «Amigos» incluye a todos tus amigos: para limitarlo a una persona, excluye al resto y revísalo después de agregar amigos nuevos. Un álbum en «Solo yo» no se puede abrir por enlace. Puedes descargar el álbum completo en un único ZIP.",
+    "Comparte fotos de niños solo si sus papás están de acuerdo."
+  ],
+  "cta": {"h2": "Haz un álbum para tu nieta", "p": "Fotos, videos y tu voz. Gratis en el navegador.", "btn": "Crear álbum-historia →"},
+  "cta2": {"h2": "Un capítulo nuevo cada cumpleaños", "p": "Los álbumes se quedan mientras tú quieras.", "btn": "Empezar gratis →"},
+  "faq": [
+    ["¿Qué le regalo a mi nieta de 15 años?", "Algo personal: un álbum con un capítulo por año y un mensaje de voz de sus abuelos."],
+    ["¿El álbum es gratis?", "Sí. Los álbumes-historia son gratuitos e ilimitados."],
+    ["¿Mi nieta necesita una cuenta?", "Para un álbum público no: el enlace se abre en el navegador."],
+    ["¿Puedo hacerlo con mi hija?", "Sí, invitándola como coautora; tiene que estar en tu lista de amigos."]
+  ],
+  "related": ["regalo-para-mi-abuela", "regalo-para-mi-hija", "regalo-para-mi-tia"],
+  "date": "2026-11-30"
+}

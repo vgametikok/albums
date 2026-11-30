@@ -1,0 +1,42 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CH",
+  "query": "idée anniversaire 25 ans",
+  "title": "Anniversaire 25 ans : idées | Albums.ink",
+  "desc": "Idées pour fêter ses 25 ans en Suisse : thème, souper entre amis, jeux et surprise, et un QR code pour réunir les photos de tous les invités.",
+  "h1": "Idées pour fêter un anniversaire de 25 ans",
+  "lead": "En Suisse, Google complète « idée anniversaire 25 ans » par « femme », « homme », « thème » et « cadeau ». 25 ans, c'est un quart de siècle : assez pour un vrai thème, sans la pression des 30. Voici des idées simples, et comment récupérer les photos de chaque natel.",
+  "body": [
+    "## Choisir le format",
+    "- <b>Souper entre amis</b> à la maison ou au restaurant, suivi d'un apéro prolongé.",
+    "- <b>Soirée à thème « quart de siècle »</b> : chacun vient avec une tenue de l'année de naissance.",
+    "- <b>Week-end au chalet</b> avec raquettes ou luge si l'anniversaire tombe en hiver.",
+    "## Idées d'animation",
+    "1. Un quiz sur les 25 ans de la personne fêtée.",
+    "2. 25 photos d'enfance affichées sur un fil avec des pinces à linge.",
+    "3. Des messages vidéo d'amis qui ne peuvent pas venir.",
+    "4. Le gâteau et la photo de groupe.",
+    "## Toutes les photos avec un QR code",
+    "Chaque invité prend des photos avec son natel. Avec un <b>album d'événement</b> sur Albums, tout arrive au même endroit :",
+    "1. Créez un album, par exemple « Les 25 ans de Léa ».",
+    "2. Imprimez le QR code et posez-le sur la table de l'apéro.",
+    "3. Les invités le scannent avec l'appareil photo du natel et envoient photos et vidéos depuis le navigateur, sans rien installer.",
+    "4. Activez <b>« Hold guest photos »</b> pour valider les photos avant leur affichage.",
+    "5. Après la fête, téléchargez tout l'album en un seul fichier ZIP.",
+    "Les envois sans connexion apparaissent de façon anonyme. Les invités connectés reçoivent aussi un brouillon privé avec uniquement leurs propres envois.",
+    "!cta",
+    "## Prix",
+    "L'album d'événement est un achat unique : Small 39,99 USD, Medium 69,99 USD ou Large 129,99 USD. Gratuit pour les invités. Photos jusqu'en 4K ; l'album est conservé 6 mois après le premier envoi, prolongeable."
+  ],
+  "cta": {"h2": "Créez l'album de vos 25 ans", "p": "Un QR code, les photos de tous au même endroit.", "btn": "Créer un album d'événement →"},
+  "cta2": {"h2": "Gardez chaque moment de la soirée", "p": "Les invités envoient depuis le navigateur, vous téléchargez tout l'album.", "btn": "Commencer →"},
+  "faq": [
+    ["Quel thème pour un anniversaire de 25 ans ?", "« Quart de siècle » avec des tenues de l'année de naissance, ou une soirée autour d'une passion commune."],
+    ["Comment fêter ses 25 ans simplement ?", "Un souper entre amis, un quiz et une photo de groupe suffisent."],
+    ["Les invités doivent-ils installer quelque chose ?", "Non. Ils scannent le QR code et envoient depuis le navigateur."],
+    ["Combien de temps les photos sont-elles conservées ?", "6 mois après le premier envoi, prolongeable."]
+  ],
+  "related": ["idee-anniversaire-20-ans", "idee-anniversaire-30-ans", "anniversaire-surprise"],
+  "date": "2026-11-30"
+}

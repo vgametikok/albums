@@ -1,0 +1,39 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "VN",
+  "query": "quà tặng bố chồng",
+  "title": "Quà tặng bố chồng: sinh nhật, ngày Tết | Albums.ink",
+  "desc": "Ý tưởng quà tặng bố chồng dịp sinh nhật hay Tết: một album câu chuyện với ảnh gia đình, video và lời chúc bằng giọng nói. Miễn phí trên trình duyệt.",
+  "h1": "Quà tặng bố chồng ý nghĩa",
+  "lead": "Gợi ý Google cho “quà tặng bố chồng” gồm “sinh nhật”, “ngày Tết”, “tặng bố chồng quà gì” và cả “bố mẹ chồng tương lai”. Bố chồng thường ít nói, nhưng rất quý những khoảnh khắc con cháu quây quần. Một album câu chuyện với ảnh, video và lời chúc của cả nhà là món quà khác với giỏ quà thông thường.",
+  "body": [
+    "## Ý tưởng theo dịp",
+    "- <b>Sinh nhật bố:</b> album “Bố và các cháu” với ảnh, video ngắn và lời chúc của từng người.",
+    "- <b>Quà Tết:</b> kèm trà, rượu hay bánh mứt là một album “Một năm của gia đình mình”.",
+    "- <b>Ra mắt bố mẹ chồng tương lai:</b> một món quà nhỏ, lịch sự; album nên để dành cho sau này.",
+    "## Nên đưa gì vào album",
+    "- Ảnh đám cưới, các dịp giỗ, Tết, đi chơi cùng gia đình.",
+    "- Video các cháu chúc mừng.",
+    "- Lời nhắn bằng giọng của bạn và chồng.",
+    "Trên Albums, bạn tạo <b>album câu chuyện</b> từ ảnh, video và ghi âm, chia thành chương và có thể thuyết minh bằng giọng mình. Số album không giới hạn và được lưu giữ chừng nào bạn còn muốn. Ảnh miễn phí được lưu tối đa 2048 px ở cạnh dài.",
+    "1. Đăng nhập bằng Google và tạo album, ví dụ “Mừng sinh nhật bố”.",
+    "2. Thêm ảnh, video theo từng chương và viết vài dòng.",
+    "3. Ghi âm lời nhắn ngay trên trình duyệt.",
+    "4. Mời một đồng tác giả, ví dụ chồng bạn; người đó phải là bạn bè của bạn trên Albums.",
+    "5. Chọn chế độ hiển thị: Công khai, Bạn bè hoặc Chỉ mình tôi. Muốn giữ bí mật thì dùng “Bạn bè ngoại trừ…” và loại bố chồng ra. Bạn cũng có thể ẩn từng ảnh, video với người cụ thể.",
+    "!cta",
+    "## Cách tặng",
+    "Cùng xem trên máy tính bảng hoặc gửi link. Album công khai mở ngay trên trình duyệt kèm ảnh bìa xem trước. “Bạn bè” là tất cả bạn bè của bạn: muốn chỉ một người xem thì loại những người khác và kiểm tra lại sau khi kết bạn thêm. Album “Chỉ mình tôi” không mở được qua link. Có thể tải cả album về thành một file ZIP."
+  ],
+  "cta": {"h2": "Tạo album tặng bố chồng", "p": "Ảnh, video và giọng nói của bạn. Miễn phí trên trình duyệt.", "btn": "Tạo album câu chuyện →"},
+  "cta2": {"h2": "Mỗi năm thêm một chương", "p": "Album được lưu giữ chừng nào bạn còn muốn.", "btn": "Bắt đầu miễn phí →"},
+  "faq": [
+    ["Nên tặng bố chồng quà gì dịp Tết?", "Quà Tết truyền thống kèm một album ảnh gia đình với lời chúc của con cháu."],
+    ["Album có miễn phí không?", "Có. Album câu chuyện miễn phí và không giới hạn."],
+    ["Bố chồng có cần tài khoản không?", "Album công khai thì không cần, link mở ngay trên trình duyệt."],
+    ["Chồng tôi có cùng làm được không?", "Có, thêm chồng làm đồng tác giả; anh ấy cần là bạn bè của bạn trên Albums."]
+  ],
+  "related": ["qua-tang-me-chong", "qua-tang-bo-me", "qua-tang-ong-ba"],
+  "date": "2026-11-30"
+}

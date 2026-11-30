@@ -1,0 +1,40 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "IT",
+  "query": "regalo per cognato",
+  "title": "Regalo per cognato: idea personale | Albums.ink",
+  "desc": "Un'idea regalo per tuo cognato, per il compleanno (anche 40 o 50 anni) o per Natale: un album-storia con foto, video e la tua voce. Gratis nel browser.",
+  "h1": "Un regalo per tuo cognato diverso dal solito",
+  "lead": "Su Google «regalo per cognato» si completa con «compleanno», «40 anni», «50 anni», «idee», «originale» e «divertente». Con un cognato si condividono pranzi della domenica, vacanze e partite, ma raramente ci si dice qualcosa di personale. Un album-storia con i vostri ricordi lo fa con leggerezza.",
+  "body": [
+    "## Idee per occasione",
+    "- <b>Compleanno dei 40 o 50 anni:</b> un capitolo per decennio, con foto vecchie recuperate da tua sorella.",
+    "- <b>Natale:</b> «Il nostro anno»: grigliate, vacanze, i pranzi in famiglia.",
+    "- <b>Regalo divertente:</b> le foto più buffe e un vocale di tutta la famiglia che canta «tanti auguri».",
+    "- <b>Insieme a qualcosa di concreto:</b> la maglia della sua squadra o una bottiglia di vino.",
+    "## Cosa mettere",
+    "- Il primo pranzo in famiglia, il matrimonio, le vacanze.",
+    "- Brevi video delle feste.",
+    "- Un vocale con i tuoi auguri.",
+    "Su Albums crei un <b>album-storia</b> con foto, video e note vocali, diviso in capitoli e con narrazione se vuoi. Gli album sono illimitati e restano finché lo desideri. Le foto gratuite sono salvate fino a 2048 px sul lato lungo.",
+    "1. Accedi con Google e crea un album, ad esempio «Per Luca – 40 anni».",
+    "2. Aggiungi foto e video capitolo per capitolo con qualche riga.",
+    "3. Registra un vocale direttamente nel browser.",
+    "4. Puoi invitare un coautore, ad esempio tua sorella; deve essere tra i tuoi amici su Albums.",
+    "5. Scegli la visibilità: Pubblico, Amici o Solo io. Per la sorpresa usa «Amici tranne…» ed escludi tuo cognato. Puoi anche nascondere singoli file a persone specifiche.",
+    "!cta",
+    "## Come regalarlo",
+    "Guardatelo insieme sul tablet o manda il link. Un album pubblico si apre nel browser con l'anteprima della copertina. «Amici» include tutti i tuoi amici: per mostrarlo a una sola persona escludi gli altri e ricontrolla dopo aver aggiunto nuovi amici. Un album impostato su «Solo io» non si apre tramite link. Puoi scaricare l'intero album in un unico ZIP."
+  ],
+  "cta": {"h2": "Crea un album per tuo cognato", "p": "Foto, video e la tua voce. Gratis nel browser.", "btn": "Crea un album-storia →"},
+  "cta2": {"h2": "Un capitolo nuovo ogni anno", "p": "Gli album restano finché lo desideri.", "btn": "Inizia gratis →"},
+  "faq": [
+    ["Cosa regalare a un cognato per i 40 anni?", "Qualcosa di personale, come un album con un capitolo per decennio e un vocale di auguri."],
+    ["L'album è gratis?", "Sì. Gli album-storia sono gratuiti e illimitati."],
+    ["Serve un account per vederlo?", "Per un album pubblico no: il link si apre nel browser."],
+    ["Mia sorella può aiutarmi?", "Sì, come coautrice; deve essere tra i tuoi amici su Albums."]
+  ],
+  "related": ["regalo-per-cognata", "regalo-per-fratello", "regalo-per-suocero"],
+  "date": "2026-11-30"
+}

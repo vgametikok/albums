@@ -1,0 +1,42 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "MX",
+  "query": "presentación de 3 años",
+  "title": "Presentación de 3 años: ideas y fotos | Albums.ink",
+  "desc": "Cómo organizar la presentación de 3 años en México: misa, padrinos, invitaciones y la comida después, y cómo juntar las fotos de todos los invitados con un código QR.",
+  "h1": "Presentación de 3 años: cómo organizarla",
+  "lead": "En México, Google completa «presentación de 3 años» con «niña», «iglesia católica», «qué significa», «qué se necesita» y «padrinos». Es una tradición católica: a los tres años la familia lleva al niño o la niña a misa para dar gracias y presentarlo ante Dios. Después suele haber una comida o fiesta. Aquí tienes una guía práctica.",
+  "body": [
+    "## Qué se necesita",
+    "- <b>Hablar con la parroquia</b> para fijar la fecha: algunas hacen misas especiales y otras lo incluyen en una misa normal. Pregunta qué requisitos piden.",
+    "- <b>Padrinos de presentación:</b> los papás los eligen; acompañan al niño en la misa y muchas veces regalan el atuendo o un detalle religioso.",
+    "- <b>Ropa:</b> suele ser de colores claros, pero depende de cada familia.",
+    "- <b>Invitaciones:</b> con fecha, hora de la misa y lugar de la comida.",
+    "## La fiesta después",
+    "- Comida en casa, en un salón o en un jardín de eventos.",
+    "- Pastel, mesa de dulces y, si les gusta, piñata.",
+    "- Recuerditos para los invitados.",
+    "## Junta todas las fotos con un código QR",
+    "Abuelos, tíos y padrinos toman fotos desde su celular. Con un <b>álbum de evento</b> en Albums, todo queda en un solo lugar:",
+    "1. Crea un álbum, por ejemplo «Presentación de Valentina».",
+    "2. Imprime el código QR y ponlo en la mesa de dulces o en cada mesa.",
+    "3. Los invitados lo escanean con la cámara del celular y suben fotos y videos desde el navegador, sin instalar nada.",
+    "4. Activa <b>«Hold guest photos»</b> si quieres aprobar las fotos antes de que aparezcan.",
+    "5. Al final, descarga el álbum completo en un único ZIP.",
+    "Quien sube sin iniciar sesión aparece de forma anónima. Los invitados con sesión iniciada reciben además un borrador privado solo con lo que ellos subieron.",
+    "!cta",
+    "## Precio",
+    "El álbum de evento es un pago único: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis para los invitados. Fotos hasta 4K; el álbum se guarda 6 meses desde la primera subida y se puede ampliar."
+  ],
+  "cta": {"h2": "Crea el álbum de la presentación", "p": "Un código QR, las fotos de todos en un sitio.", "btn": "Crear álbum de evento →"},
+  "cta2": {"h2": "Guarda este día en familia", "p": "Todos suben desde el navegador y tú descargas el álbum entero.", "btn": "Empezar →"},
+  "faq": [
+    ["¿Qué significa la presentación de 3 años?", "Es una tradición católica en la que la familia lleva al niño a misa para dar gracias y presentarlo ante Dios."],
+    ["¿Qué hacen los padrinos de presentación?", "Acompañan al niño en la misa y muchas veces regalan el atuendo o un detalle religioso."],
+    ["¿Los invitados tienen que instalar algo para compartir fotos?", "No. Escanean el código QR y suben desde el navegador."],
+    ["¿Cuánto tiempo se guardan las fotos?", "6 meses desde la primera subida, ampliable."]
+  ],
+  "related": ["ideas-para-bautismo", "ideas-primera-comunion", "fiesta-xv-anos"],
+  "date": "2026-11-30"
+}
