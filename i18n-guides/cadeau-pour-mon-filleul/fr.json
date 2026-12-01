@@ -1,0 +1,42 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BE",
+  "query": "cadeau pour mon filleul",
+  "title": "Cadeau pour mon filleul : un album souvenir | Albums.ink",
+  "desc": "Cadeau pour votre filleul ou filleule, bébé, enfant ou adulte : un album-histoire avec photos, vidéos et votre voix. Gratuit dans le navigateur.",
+  "h1": "Cadeau pour mon filleul : un album qui grandit avec lui",
+  "lead": "En Belgique, Google complète « cadeau pour mon filleul » par « bébé », « filleule adulte », « baptême », « 1 an » ou « 18 ans ». Parrain et marraine offrent souvent un jouet à Saint-Nicolas ou à Noël. Un album-histoire est un cadeau qui se complète d'année en année : le baptême, les anniversaires, la communion, puis les 18 ans.",
+  "body": [
+    "## Idées selon l'âge",
+    "- <b>Bébé :</b> le baptême, les premiers mois, un message vocal du parrain ou de la marraine.",
+    "- <b>Enfant :</b> les sorties ensemble, les visites de Saint-Nicolas, les vacances à la mer du Nord.",
+    "- <b>Communion ou confirmation :</b> un chapitre sur la fête, avec les photos de la famille.",
+    "- <b>18 ans ou filleul adulte :</b> tout l'album depuis le début, et un message pour la suite.",
+    "## Chapitres qui fonctionnent",
+    "1. Le jour de ton baptême.",
+    "2. Nos sorties.",
+    "3. Tes anniversaires.",
+    "4. Ce que je te souhaite.",
+    "Sur Albums, vous créez un <b>album-histoire</b> avec photos, vidéos et notes vocales, en chapitres, avec narration si vous voulez. Les albums sont illimités et restent tant que vous le voulez. Les photos gratuites sont stockées jusqu'à 2048 px sur le côté long.",
+    "1. Connectez-vous avec Google et créez un album, par exemple « Pour Lucas, mon filleul ».",
+    "2. Ajoutez photos et vidéos chapitre par chapitre, avec quelques lignes.",
+    "3. Enregistrez un message vocal directement dans le navigateur.",
+    "4. Invitez un coauteur, par exemple la marraine ou un parent ; il doit être dans votre liste d'amis sur Albums.",
+    "5. Choisissez la visibilité : Public, Amis ou Moi seulement. Pour la surprise, utilisez « Amis sauf… » et excluez les personnes concernées. Vous pouvez aussi masquer certains fichiers à des personnes précises.",
+    "Pour un enfant, demandez l'accord des parents avant de rendre des photos publiques.",
+    "!cta",
+    "## L'offrir",
+    "Regardez-le ensemble sur une tablette, ou envoyez le lien aux parents sur leur GSM. Un album public s'ouvre dans le navigateur avec un aperçu de la couverture. « Amis » inclut tous vos amis : pour une seule personne, excluez les autres et revérifiez après avoir ajouté des amis. Un album en « Moi seulement » ne s'ouvre pas par lien. Vous pouvez télécharger tout l'album en un seul ZIP."
+  ],
+  "cta": {"h2": "Créez un album pour votre filleul", "p": "Photos, vidéos et votre voix. Gratuit dans le navigateur.", "btn": "Créer un album-histoire →"},
+  "cta2": {"h2": "Un chapitre de plus chaque année", "p": "Les albums restent tant que vous le voulez.", "btn": "Commencer gratuitement →"},
+  "faq": [
+    ["Que peut offrir un parrain à son filleul bébé ?", "Un souvenir qui durera : un album du baptême et des premiers mois, avec un message vocal."],
+    ["L'album-histoire est-il gratuit ?", "Oui. Les albums-histoire sont gratuits et illimités."],
+    ["Faut-il un compte pour le regarder ?", "Pas pour un album public : le lien s'ouvre dans le navigateur."],
+    ["La marraine peut-elle participer ?", "Oui, comme coauteur unique, si elle est dans votre liste d'amis sur Albums."]
+  ],
+  "related": ["cadeau-pour-parrain", "fete-de-saint-nicolas", "album-photo-bebe"],
+  "date": "2026-12-01"
+}

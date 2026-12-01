@@ -1,0 +1,41 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "IT",
+  "query": "regalo per amico",
+  "title": "Regalo per amico: un'idea personale | Albums.ink",
+  "desc": "Regalo per un amico maschio, per il compleanno, i 30, 40 o 50 anni o se si trasferisce: un album-storia con foto, video e note vocali. Gratis nel browser.",
+  "h1": "Regalo per un amico: i vostri ricordi in un album",
+  "lead": "Su Google «regalo per amico» si completa con «maschio», «compleanno», «30 anni», «40 anni», «50 anni» e «che si trasferisce». Con gli amici maschi è facile finire su gadget e bottiglie. Un album-storia con le vostre avventure e una nota vocale è un regalo diverso, che fa ridere e anche un po' commuovere.",
+  "body": [
+    "## Idee per l'occasione",
+    "- <b>Compleanno:</b> «Le migliori figuracce», le partite a calcetto, le vacanze in tenda.",
+    "- <b>30, 40 o 50 anni:</b> un capitolo per ogni decennio di amicizia, con i vocali di tutto il gruppo.",
+    "- <b>Amico che si trasferisce:</b> un album di saluti, da riaprire quando sente nostalgia.",
+    "- <b>Con un regalo vero:</b> abbinalo a una maglia della sua squadra o a una cena insieme.",
+    "## Capitoli che funzionano",
+    "1. Come ci siamo conosciuti.",
+    "2. Le vacanze.",
+    "3. Le serate che non dimenticheremo.",
+    "4. Cosa ti auguriamo.",
+    "Su Albums crei un <b>album-storia</b> con foto, video e note vocali, diviso in capitoli e con narrazione se vuoi. Gli album sono illimitati e restano finché lo desideri. Le foto gratuite sono salvate fino a 2048 px sul lato lungo.",
+    "1. Accedi con Google e crea un album, ad esempio «Per Ale – 30 anni».",
+    "2. Aggiungi foto e video capitolo per capitolo con qualche riga.",
+    "3. Registra un vocale direttamente nel browser.",
+    "4. Puoi invitare un coautore, ad esempio un altro amico del gruppo; deve essere tra i tuoi amici su Albums.",
+    "5. Scegli la visibilità: Pubblico, Amici o Solo io. Per la sorpresa usa «Amici tranne…» ed escludi il festeggiato. Puoi anche nascondere singoli file a persone specifiche.",
+    "!cta",
+    "## Come regalarlo",
+    "Guardatelo insieme sul tablet alla festa o manda il link. Un album pubblico si apre nel browser con l'anteprima della copertina. «Amici» include tutti i tuoi amici: per mostrarlo a una sola persona escludi gli altri e ricontrolla dopo aver aggiunto nuovi amici. Un album impostato su «Solo io» non si apre tramite link. Puoi scaricare l'intero album in un unico ZIP."
+  ],
+  "cta": {"h2": "Crea un album per il tuo amico", "p": "Foto, video e la tua voce. Gratis nel browser.", "btn": "Crea un album-storia →"},
+  "cta2": {"h2": "Un capitolo nuovo ogni anno", "p": "Gli album restano finché lo desideri.", "btn": "Inizia gratis →"},
+  "faq": [
+    ["Cosa regalare a un amico maschio che ha tutto?", "Qualcosa di personale: un album dei vostri ricordi con i vocali del gruppo."],
+    ["L'album-storia è gratis?", "Sì. Gli album-storia sono gratuiti e illimitati."],
+    ["Serve un account per guardarlo?", "No, se l'album è pubblico: il link si apre nel browser."],
+    ["Possiamo farlo in due?", "Sì, con un coautore che sia tra i tuoi amici su Albums."]
+  ],
+  "related": ["regalo-migliore-amica", "regalo-per-fratello", "festa-30-anni"],
+  "date": "2026-12-01"
+}

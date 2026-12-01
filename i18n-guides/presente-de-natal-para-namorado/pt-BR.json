@@ -1,0 +1,41 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "query": "presente de natal para namorado",
+  "title": "Presente de Natal para namorado: criativo e barato | Albums.ink",
+  "desc": "Presente de Natal criativo para o namorado: um álbum-história com fotos, vídeos e a sua voz. Grátis no navegador, ótimo para namoro recente ou de anos.",
+  "h1": "Presente de Natal para namorado: criativo e cheio de memórias",
+  "lead": "No Brasil, o Google completa “presente de natal para namorado” com “criativo”, “ideias”, “recente”, “gamer”, “barato” e “simples”. Um álbum-história com os momentos de vocês e um áudio seu é criativo, não custa nada e funciona tanto para namoro recente quanto para quem está junto há anos.",
+  "body": [
+    "## Ideias de álbum",
+    "- <b>Namoro recente:</b> “Nossos primeiros meses” – o primeiro encontro, o primeiro rolê, a primeira foto juntos.",
+    "- <b>Namoro de anos:</b> um capítulo por ano, com as viagens e as datas especiais.",
+    "- <b>Para o namorado gamer:</b> capítulos como “fases”, com um áudio no final como “chefão”.",
+    "- <b>Com um mimo:</b> junte a uma lembrancinha e escreva o link num cartão.",
+    "## Capítulos que funcionam",
+    "1. Como a gente se conheceu.",
+    "2. Nossos lugares.",
+    "3. Viagens e datas especiais.",
+    "4. O que eu quero te dizer.",
+    "No Albums você monta um <b>álbum-história</b> com fotos, vídeos e áudios, dividido em capítulos e com narração se quiser. Os álbuns são ilimitados e ficam guardados enquanto você quiser. Fotos gratuitas são salvas com até 2048 px no lado maior.",
+    "1. Entre com o Google e crie um álbum, por exemplo “Nosso Natal 2026”.",
+    "2. Adicione fotos e vídeos por capítulo, com algumas linhas.",
+    "3. Grave um áudio direto no navegador.",
+    "4. Convide um coautor, por exemplo um amigo em comum; ele precisa estar na sua lista de amigos no Albums.",
+    "5. Escolha a visibilidade: Público, Amigos ou Só eu. Para a surpresa, use “Amigos exceto…” e exclua seu namorado. Também dá para esconder arquivos específicos de certas pessoas.",
+    "!cta",
+    "## Como entregar",
+    "Assistam juntos na ceia ou mande o link à meia-noite. Um álbum público abre no navegador com prévia da capa. “Amigos” inclui todos os seus amigos: para mostrar a uma só pessoa, exclua os outros e confira de novo depois de adicionar amigos. Um álbum em “Só eu” não abre por link. Dá para baixar o álbum inteiro em um único ZIP."
+  ],
+  "cta": {"h2": "Faça um álbum para seu namorado", "p": "Fotos, vídeos e a sua voz. Grátis no navegador.", "btn": "Criar álbum-história →"},
+  "cta2": {"h2": "Um capítulo novo a cada Natal", "p": "Os álbuns ficam guardados enquanto você quiser.", "btn": "Começar grátis →"},
+  "faq": [
+    ["Qual presente de Natal dar para um namorado recente?", "Algo leve e pessoal: um álbum dos primeiros meses com um áudio seu."],
+    ["O álbum-história é grátis?", "Sim. Os álbuns-história são gratuitos e ilimitados."],
+    ["Ele precisa de conta para ver?", "Não, se o álbum for público: o link abre no navegador."],
+    ["Dá para fazer junto com alguém?", "Sim, com um coautor que esteja na sua lista de amigos no Albums."]
+  ],
+  "related": ["album-de-fotos-para-namorado", "retrospectiva-namoro", "ceia-de-natal-em-familia"],
+  "date": "2026-12-01"
+}

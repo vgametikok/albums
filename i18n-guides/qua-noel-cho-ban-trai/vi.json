@@ -1,0 +1,41 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "VN",
+  "query": "quà noel cho bạn trai",
+  "title": "Quà Noel cho bạn trai: album kỷ niệm ý nghĩa | Albums.ink",
+  "desc": "Tặng quà Noel gì cho bạn trai? Gợi ý album câu chuyện từ ảnh, video và giọng nói của bạn – làm miễn phí trên trình duyệt, gửi bằng một đường link.",
+  "h1": "Quà Noel cho bạn trai: một album chỉ của hai người",
+  "lead": "Google gợi ý “quà noel cho bạn trai” cùng “mua”, “gợi ý” và “tặng quà noel gì cho bạn trai”. Ví da, đồng hồ hay khăn len đều ổn, nhưng thứ khiến anh ấy nhớ lâu là những khoảnh khắc hai người đã có cùng nhau. Một album câu chuyện kèm lời nhắn bằng giọng nói là món quà nhỏ mà rất riêng.",
+  "body": [
+    "## Gợi ý nội dung",
+    "- <b>“Một năm của chúng mình”:</b> ảnh theo từng tháng, từ buổi hẹn đầu đến mùa Giáng sinh này.",
+    "- <b>Chương du lịch:</b> Đà Lạt, Hội An hay chuyến phượt cuối tuần.",
+    "- <b>Lời nhắn bằng giọng nói:</b> những điều khó nói trực tiếp.",
+    "- <b>Kèm quà nhỏ:</b> một chiếc khăn len hoặc bánh kem, với tấm thiệp ghi link album.",
+    "## Gợi ý các chương",
+    "1. Ngày đầu gặp nhau.",
+    "2. Những nơi đã đi cùng nhau.",
+    "3. Các dịp kỷ niệm.",
+    "4. Điều em muốn nói với anh.",
+    "Trên Albums, bạn tạo <b>album câu chuyện</b> từ ảnh, video và ghi âm, chia thành chương và có thể thuyết minh bằng giọng mình. Số album không giới hạn và được lưu giữ chừng nào bạn còn muốn. Ảnh miễn phí được lưu tối đa 2048 px ở cạnh dài.",
+    "1. Đăng nhập bằng Google và tạo album, ví dụ “Giáng sinh 2026 của chúng mình”.",
+    "2. Thêm ảnh, video theo từng chương và viết vài dòng.",
+    "3. Ghi âm lời nhắn ngay trên trình duyệt.",
+    "4. Mời một đồng tác giả, ví dụ bạn thân của cả hai; người đó phải là bạn bè của bạn trên Albums.",
+    "5. Chọn chế độ hiển thị: Công khai, Bạn bè hoặc Chỉ mình tôi. Muốn giữ bí mật thì dùng “Bạn bè ngoại trừ…” và loại bạn trai ra. Bạn cũng có thể ẩn từng ảnh, video với người cụ thể.",
+    "!cta",
+    "## Cách tặng",
+    "Cùng xem trên máy tính bảng đêm Giáng sinh hoặc gửi link. Album công khai mở ngay trên trình duyệt kèm ảnh bìa xem trước. “Bạn bè” là tất cả bạn bè của bạn: muốn chỉ một người xem thì loại những người khác và kiểm tra lại sau khi kết bạn thêm. Album “Chỉ mình tôi” không mở được qua link. Có thể tải cả album về thành một file ZIP."
+  ],
+  "cta": {"h2": "Tạo album tặng bạn trai", "p": "Ảnh, video và giọng nói của bạn. Miễn phí trên trình duyệt.", "btn": "Tạo album câu chuyện →"},
+  "cta2": {"h2": "Mỗi mùa Noel thêm một chương", "p": "Album được lưu giữ chừng nào bạn còn muốn.", "btn": "Bắt đầu miễn phí →"},
+  "faq": [
+    ["Tặng quà Noel gì cho bạn trai ý nghĩa?", "Một món quà nhỏ kèm album kỷ niệm của hai người và lời nhắn bằng giọng nói."],
+    ["Album câu chuyện có miễn phí không?", "Có. Album câu chuyện miễn phí và không giới hạn số lượng."],
+    ["Bạn trai có cần tài khoản để xem không?", "Không cần nếu album công khai – link mở ngay trên trình duyệt."],
+    ["Có thể nhờ bạn thân cùng làm không?", "Có, mời một đồng tác giả là bạn bè của bạn trên Albums."]
+  ],
+  "related": ["album-anh-tang-nguoi-yeu", "ky-niem-1-nam-yeu-nhau", "tiec-giang-sinh"],
+  "date": "2026-12-01"
+}

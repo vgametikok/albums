@@ -1,0 +1,42 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "CO",
+  "query": "regalo para mi esposo",
+  "title": "Regalo para mi esposo: un álbum de su historia | Albums.ink",
+  "desc": "Regalo para tu esposo de cumpleaños, aniversario o Navidad: un álbum-historia con fotos, videos y tu voz, gratis en el navegador. Ideas y capítulos.",
+  "h1": "Regalo para mi esposo: un detalle con su historia",
+  "lead": "En Colombia, Google completa «regalo para mi esposo» con «de cumpleaños», «de aniversario», «de amor y amistad» y «de Navidad». Un reloj o una camisa se olvidan; lo que él guarda son los momentos que han vivido juntos. Un álbum-historia con fotos, videos y tu voz es un detalle que puede volver a ver cuando quiera.",
+  "body": [
+    "## Ideas según la ocasión",
+    "- <b>Cumpleaños:</b> un capítulo por cada año juntos, desde el primer café.",
+    "- <b>Aniversario:</b> la boda, la luna de miel, la primera casa.",
+    "- <b>Navidad:</b> las novenas en familia, los viajes de fin de año a la finca o a la costa.",
+    "- <b>Amor y amistad:</b> una versión corta con sus fotos favoritas y una nota de voz.",
+    "## Capítulos que funcionan",
+    "1. Cómo nos conocimos.",
+    "2. El día de la boda.",
+    "3. Nuestros viajes.",
+    "4. Los hijos y la familia.",
+    "5. Lo que quiero decirte.",
+    "En Albums creas un <b>álbum-historia</b> con fotos, videos y notas de voz, dividido en capítulos y con tu narración si quieres. Los álbumes son ilimitados y se quedan mientras tú quieras. Las fotos gratuitas se guardan hasta 2048 px en el lado largo.",
+    "1. Entra con Google y crea un álbum, por ejemplo «Para Andrés – 10 años juntos».",
+    "2. Agrega fotos y videos capítulo por capítulo con unas líneas.",
+    "3. Graba una nota de voz directamente en el navegador.",
+    "4. Puedes invitar a un coautor, por ejemplo su hermana o tu suegra; tiene que estar en tu lista de amigos en Albums.",
+    "5. Elige la visibilidad: Público, Amigos o Solo yo. Para la sorpresa, usa «Amigos excepto…» y excluye a tu esposo. También puedes ocultar archivos sueltos a personas concretas.",
+    "!cta",
+    "## Cómo entregarlo",
+    "Mírenlo juntos en el televisor o en una tablet, o envíale el enlace por WhatsApp. Un álbum público se abre en el navegador con vista previa de la portada. «Amigos» incluye a todos tus amigos: para limitarlo a una persona, excluye al resto y revísalo después de agregar amigos nuevos. Un álbum en «Solo yo» no se puede abrir por enlace. Puedes descargar el álbum completo en un único ZIP."
+  ],
+  "cta": {"h2": "Haz un álbum para tu esposo", "p": "Fotos, videos y tu voz. Gratis en el navegador.", "btn": "Crear álbum-historia →"},
+  "cta2": {"h2": "Un capítulo nuevo cada aniversario", "p": "Los álbumes se quedan mientras tú quieras.", "btn": "Empezar gratis →"},
+  "faq": [
+    ["¿Qué le regalo a mi esposo que tiene de todo?", "Algo personal: un álbum con su historia juntos y una nota de voz tuya."],
+    ["¿El álbum-historia es gratis?", "Sí. Los álbumes-historia son gratuitos e ilimitados."],
+    ["¿Necesita cuenta para verlo?", "No, si el álbum es público: el enlace se abre en el navegador."],
+    ["¿Alguien más puede ayudarme a armarlo?", "Sí, un coautor que esté en tu lista de amigos en Albums."]
+  ],
+  "related": ["regalo-para-mi-esposa", "album-de-fotos-para-mi-novio", "regalo-aniversario-papas"],
+  "date": "2026-12-01"
+}
