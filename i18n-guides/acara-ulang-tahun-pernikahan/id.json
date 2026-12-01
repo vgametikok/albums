@@ -1,0 +1,68 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ID",
+  "query": "acara ulang tahun pernikahan",
+  "title": "Acara Ulang Tahun Pernikahan: Susunan Acara & Foto | Albums.ink",
+  "desc": "Susunan acara ulang tahun pernikahan perak (25 tahun) atau emas (50 tahun) untuk orang tua, ide acara keluarga, dan satu kode QR untuk mengumpulkan foto semua tamu.",
+  "h1": "Acara ulang tahun pernikahan perak dan emas",
+  "lead": "Pencarian “acara ulang tahun pernikahan” di Google dilengkapi dengan “emas”, “perak”, “susunan acara”, “sambutan” dan “doa”. Ulang tahun pernikahan ke-25 (perak) atau ke-50 (emas) biasanya dirayakan anak dan cucu untuk orang tua. Berikut contoh susunan acara dan cara mengumpulkan foto dari HP semua tamu.",
+  "body": [
+    "## Contoh susunan acara",
+    "1. Pembukaan oleh MC.",
+    "2. Doa bersama.",
+    "3. Sambutan dari perwakilan anak.",
+    "4. Cerita singkat perjalanan pernikahan, bisa dengan foto-foto lama.",
+    "5. Potong kue atau tumpeng.",
+    "6. Makan bersama dan foto keluarga besar.",
+    "## Ide tambahan",
+    "- Pajang foto pernikahan orang tua di meja depan.",
+    "- Minta cucu menyiapkan pesan singkat atau lagu.",
+    "- Kirim pesan video dari keluarga yang tinggal jauh.",
+    "## Kumpulkan foto dengan satu kode QR",
+    "Setiap tamu memotret dengan HP masing-masing. Dengan <b>album acara</b> di Albums, semua foto terkumpul di satu tempat:",
+    "1. Buat album, misalnya “50 Tahun Pernikahan Papa & Mama”.",
+    "2. Cetak kode QR dan letakkan di setiap meja.",
+    "3. Tamu memindai dengan kamera HP dan mengunggah foto serta video dari browser — tanpa instal apa pun.",
+    "4. Aktifkan <b>“Tahan foto tamu”</b> jika ingin menyetujui foto sebelum tampil.",
+    "5. Setelah acara, unduh seluruh album dalam satu file ZIP.",
+    "Unggahan tanpa login ditampilkan secara anonim. Tamu yang login juga mendapat draf pribadi berisi unggahan mereka sendiri saja.",
+    "!cta",
+    "## Harga",
+    "Album acara dibeli sekali: Small 39,99 USD, Medium 69,99 USD atau Large 129,99 USD. Gratis untuk tamu. Foto hingga 4K; album disimpan 6 bulan sejak unggahan pertama dan bisa diperpanjang."
+  ],
+  "cta": {
+    "h2": "Buat album ulang tahun pernikahan",
+    "p": "Satu kode QR, foto semua tamu di satu tempat.",
+    "btn": "Buat album acara →"
+  },
+  "cta2": {
+    "h2": "Simpan momen keluarga besar",
+    "p": "Tamu mengunggah dari browser, Anda mengunduh seluruh album.",
+    "btn": "Mulai →"
+  },
+  "faq": [
+    [
+      "Ulang tahun pernikahan perak dan emas itu tahun ke berapa?",
+      "Perak adalah tahun ke-25, emas tahun ke-50."
+    ],
+    [
+      "Apa saja susunan acaranya?",
+      "Pembukaan, doa, sambutan anak, cerita perjalanan pernikahan, potong kue atau tumpeng, lalu makan bersama."
+    ],
+    [
+      "Apakah tamu perlu instal sesuatu untuk berbagi foto?",
+      "Tidak. Tamu memindai kode QR dan mengunggah dari browser."
+    ],
+    [
+      "Berapa lama foto disimpan?",
+      "6 bulan sejak unggahan pertama, bisa diperpanjang."
+    ]
+  ],
+  "related": [
+    "kado-anniversary-pernikahan",
+    "arisan-keluarga",
+    "album-foto-keluarga"
+  ],
+  "date": "2026-11-30"
+}

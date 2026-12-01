@@ -1,0 +1,68 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CH",
+  "query": "firmenjubiläum",
+  "title": "Firmenjubiläum feiern: Ideen & Fotos | Albums.ink",
+  "desc": "Firmenjubiläum planen: Ablauf, Ideen für Mitarbeitende und Geschäftspartner, Apéro und Rede – und alle Fotos der Gäste per QR-Code in einem Album.",
+  "h1": "Firmenjubiläum: so wird die Feier ein Erfolg",
+  "lead": "In der Schweiz ergänzt Google «Firmenjubiläum» mit «Geschenk», «10 Jahre», «25 Jahre», «Text» und «Arbeitnehmer und Geschäftsfreunde». Ob 10, 25 oder 100 Jahre: Ein Jubiläum ist die Gelegenheit, Mitarbeitenden, Kundschaft und Partnern Danke zu sagen. So planen Sie den Anlass – und sammeln danach alle Fotos an einem Ort.",
+  "body": [
+    "## Ablauf in Kürze",
+    "1. Empfang mit Apéro.",
+    "2. Kurze Rede der Geschäftsleitung: Rückblick, Dank, Ausblick.",
+    "3. Ehrung langjähriger Mitarbeitender.",
+    "4. Essen – vom Apéro riche bis zum gesetzten Dinner.",
+    "5. Musik oder ein lockerer Programmpunkt zum Schluss.",
+    "## Ideen für die Feier",
+    "- <b>Zeitstrahl an der Wand:</b> alte Fotos, das erste Büro, wichtige Projekte.",
+    "- <b>Tag der offenen Tür</b> für Familien der Mitarbeitenden, vor dem offiziellen Teil.",
+    "- <b>Video-Grüsse</b> von ehemaligen Mitarbeitenden und langjährigen Kunden.",
+    "- <b>Kleines Geschenk für alle:</b> etwas Lokales statt Werbeartikel.",
+    "## Alle Fotos mit einem QR-Code",
+    "An einem Jubiläum fotografieren viele Gäste mit dem eigenen Handy. Mit einem <b>Event-Album</b> auf Albums landet alles an einem Ort:",
+    "1. Album erstellen, z. B. «25 Jahre Muster AG».",
+    "2. QR-Code ausdrucken und auf die Stehtische und an den Eingang stellen.",
+    "3. Gäste scannen ihn mit der Handykamera und laden Fotos und Videos im Browser hoch – ohne Installation.",
+    "4. Mit <b>«Gästefotos zurückhalten»</b> geben Sie Fotos frei, bevor sie erscheinen – nützlich bei einem Firmenanlass.",
+    "5. Danach das ganze Album als eine ZIP-Datei herunterladen, z. B. für Intranet oder Jahresbericht.",
+    "Wer ohne Anmeldung hochlädt, erscheint anonym. Angemeldete Gäste erhalten zusätzlich einen privaten Entwurf nur mit ihren eigenen Uploads.",
+    "!cta",
+    "## Preise",
+    "Ein Event-Album ist ein Einmalkauf: Small 39.99 USD, Medium 69.99 USD oder Large 129.99 USD. Für Gäste kostenlos. Fotos bis 4K; das Album bleibt 6 Monate ab dem ersten Upload verfügbar und lässt sich verlängern."
+  ],
+  "cta": {
+    "h2": "Album fürs Firmenjubiläum erstellen",
+    "p": "Ein QR-Code, alle Fotos der Gäste an einem Ort.",
+    "btn": "Event-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Die Jubiläumsfeier festhalten",
+    "p": "Gäste laden im Browser hoch, Sie laden das ganze Album herunter.",
+    "btn": "Jetzt starten →"
+  },
+  "faq": [
+    [
+      "Wen lädt man zum Firmenjubiläum ein?",
+      "Meist Mitarbeitende, oft mit Partnern, dazu wichtige Kunden, Lieferanten und Geschäftspartner."
+    ],
+    [
+      "Was gehört in die Jubiläumsrede?",
+      "Ein kurzer Rückblick, Dank an Mitarbeitende und Kundschaft und ein Ausblick."
+    ],
+    [
+      "Müssen Gäste etwas installieren?",
+      "Nein. Sie scannen den QR-Code und laden im Browser hoch."
+    ],
+    [
+      "Wie lange bleiben die Fotos gespeichert?",
+      "6 Monate ab dem ersten Upload, verlängerbar."
+    ]
+  ],
+  "related": [
+    "weihnachtsfeier-ideen",
+    "company-party-photo-sharing",
+    "how-to-collect-photos-from-event-guests"
+  ],
+  "date": "2026-12-01"
+}

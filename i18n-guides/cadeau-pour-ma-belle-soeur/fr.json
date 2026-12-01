@@ -1,0 +1,64 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "FR",
+  "query": "cadeau pour ma belle-sœur",
+  "title": "Cadeau pour ma belle-sœur | Albums.ink",
+  "desc": "Une idée de cadeau pour votre belle-sœur, pour Noël ou son anniversaire : un album-histoire avec vos photos, vidéos et votre voix. Gratuit dans le navigateur.",
+  "h1": "Un cadeau personnel pour votre belle-sœur",
+  "lead": "Pour « cadeau pour ma belle-sœur », Google propose « noël », « anniversaire », « original » et « petit cadeau ». Une belle-sœur fait partie de la famille, mais on lui dit rarement ce qu'elle représente. Un album-histoire avec vos souvenirs communs, en photos, vidéos et voix, le dit à votre place.",
+  "body": [
+    "## Idées selon l'occasion",
+    "- <b>Noël :</b> un album « Notre année en famille » : repas, vacances, anniversaires des enfants.",
+    "- <b>Anniversaire :</b> vos meilleurs moments ensemble et un message vocal de toute la famille.",
+    "- <b>Petit cadeau original :</b> un album court, cinq photos et quelques mots, offert avec une bougie ou un livre.",
+    "- <b>Pour votre frère et votre belle-sœur :</b> l'histoire de leur couple, de la rencontre au mariage.",
+    "## Que mettre dedans",
+    "- La première rencontre, le mariage, les fêtes de famille.",
+    "- De courtes vidéos des vacances ou des repas de Noël.",
+    "- Un message vocal avec vos vœux.",
+    "Sur Albums, vous créez un <b>album-histoire</b> avec photos, vidéos et notes vocales, en chapitres, avec narration si vous voulez. Les albums sont illimités et restent tant que vous le voulez. Les photos gratuites sont stockées jusqu'à 2048 px sur le côté long.",
+    "1. Connectez-vous avec Google ou Telegram et créez un album, par exemple « Pour Camille – Noël 2026 ».",
+    "2. Ajoutez photos et vidéos chapitre par chapitre, avec quelques lignes.",
+    "3. Enregistrez un message vocal directement dans le navigateur.",
+    "4. Invitez un coauteur, par exemple votre frère ; il doit être dans votre liste d'amis sur Albums.",
+    "5. Choisissez la visibilité : Public, Amis ou Moi seulement. Pour la surprise, utilisez « Amis, sauf… » et excluez votre belle-sœur. Un fichier peut être visible pour tout le monde, pour les amis seulement, ou entièrement masqué (auteur seulement). Pour exclure une personne de l'album, utilisez « Amis, sauf… » au niveau de l'album. « Moi seulement » cache l'album aussi au coauteur ; si vous préparez ensemble, utilisez « Amis, sauf… », pas « Moi seulement ».",
+    "!cta",
+    "## L'offrir",
+    "Regardez-le ensemble sur une tablette ou envoyez le lien. Un album public s'ouvre dans le navigateur avec un aperçu de la couverture. « Amis » inclut tous vos amis : pour une seule personne, excluez les autres et revérifiez après avoir ajouté des amis. Un album en « Moi seulement » ne s'ouvre pas par lien. Vous pouvez télécharger tout l'album en un seul ZIP."
+  ],
+  "cta": {
+    "h2": "Créez un album pour votre belle-sœur",
+    "p": "Photos, vidéos et votre voix. Gratuit dans le navigateur.",
+    "btn": "Créer un album-histoire →"
+  },
+  "cta2": {
+    "h2": "Un chapitre de plus chaque année",
+    "p": "Les albums restent tant que vous le voulez.",
+    "btn": "Commencer gratuitement →"
+  },
+  "faq": [
+    [
+      "Quel cadeau original pour ma belle-sœur ?",
+      "Un cadeau personnel, comme un album de souvenirs communs avec un message vocal."
+    ],
+    [
+      "L'album est-il gratuit ?",
+      "Oui. Les albums-histoires sont gratuits et illimités."
+    ],
+    [
+      "Doit-elle créer un compte ?",
+      "Pas pour un album public : le lien s'ouvre dans le navigateur."
+    ],
+    [
+      "Mon frère peut-il participer ?",
+      "Oui, comme coauteur ; il doit être dans votre liste d'amis."
+    ]
+  ],
+  "related": [
+    "cadeau-pour-ma-soeur",
+    "cadeau-pour-ma-belle-mere",
+    "cadeau-pour-mon-frere"
+  ],
+  "date": "2026-11-30"
+}

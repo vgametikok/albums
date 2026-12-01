@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "CA",
+  "query": "cadeau pour mon neveu",
+  "title": "Cadeau pour mon neveu : un album | Albums.ink",
+  "desc": "Un cadeau pour votre neveu qui a du sens, de la naissance à 18 ans : un album-histoire avec photos, vidéos et votre voix. Gratuit dans le navigateur.",
+  "h1": "Un cadeau pour mon neveu",
+  "lead": "Au Québec, « cadeau pour mon neveu » se complète surtout par l'âge : « de naissance », « 3 ans », « 18 ans ». Les jouets changent chaque année, les souvenirs avec sa tante ou son oncle restent. Un album-histoire avec photos, vidéos et votre voix convient à tous les âges.",
+  "body": [
+    "## Idées selon l'âge",
+    "- <b>Naissance :</b> l'album de sa première année, à regarder quand il sera grand.",
+    "- <b>3 ans :</b> les sorties au parc, la cabane à sucre, son premier Noël en famille.",
+    "- <b>18 ans :</b> un chapitre par année et un message vocal avec vos conseils.",
+    "## Quoi mettre dedans",
+    "- Vos photos ensemble au fil des années.",
+    "- Des photos de ses parents enfants – les neveux adorent.",
+    "- De courtes vidéos : le hockey, le chalet, les partys de famille.",
+    "- Un message vocal que vous seul pouvez raconter.",
+    "## Comment le faire (gratuit)",
+    "Sur Albums, vous créez un <b>album-histoire</b> avec photos, vidéos et notes vocales, en chapitres, avec narration si vous voulez. Les albums sont illimités et restent tant que vous le voulez. Les photos gratuites sont stockées jusqu'à 2048 px sur le côté long.",
+    "1. Connectez-vous avec Google ou Telegram et créez un album, par exemple « Pour Félix – 18 ans ».",
+    "2. Ajoutez photos et vidéos chapitre par chapitre, avec quelques lignes.",
+    "3. Enregistrez un message vocal directement dans le navigateur.",
+    "4. Invitez un coauteur, par exemple votre chum ou votre blonde ; il doit être dans votre liste d'amis sur Albums.",
+    "5. Choisissez la visibilité : Public, Amis ou Moi seulement. Pour la surprise, utilisez « Amis, sauf… » et excluez votre neveu. « Moi seulement » cache l'album aussi au coauteur ; si vous préparez ensemble, utilisez « Amis, sauf… », pas « Moi seulement ».",
+    "!cta",
+    "## L'offrir",
+    "Regardez-le ensemble sur une tablette ou envoyez-lui le lien. Un album public s'ouvre dans le navigateur avec un aperçu de la couverture. « Amis » inclut tous vos amis : pour une seule personne, excluez les autres et revérifiez après avoir ajouté des amis. Un album en « Moi seulement » ne s'ouvre pas par lien. Vous pouvez télécharger tout l'album en un seul ZIP.",
+    "## Vie privée",
+    "Partagez les photos d'enfants seulement dans la mesure où ses parents sont d'accord. Un fichier peut être visible pour tout le monde, pour les amis seulement, ou entièrement masqué (auteur seulement). Pour exclure une personne de l'album, utilisez « Amis, sauf… » au niveau de l'album."
+  ],
+  "cta": {
+    "h2": "Créez un album pour votre neveu",
+    "p": "Photos, vidéos et votre voix. Gratuit dans le navigateur.",
+    "btn": "Créer un album-histoire →"
+  },
+  "cta2": {
+    "h2": "Un chapitre de plus chaque année",
+    "p": "Les albums restent tant que vous le voulez.",
+    "btn": "Commencer gratuitement →"
+  },
+  "faq": [
+    [
+      "Quel cadeau offrir à mon neveu de 18 ans ?",
+      "Quelque chose de personnel, comme un album avec un chapitre par année et un message vocal."
+    ],
+    [
+      "L'album est-il gratuit ?",
+      "Oui. Les albums-histoires sont gratuits et illimités."
+    ],
+    [
+      "Mon neveu a-t-il besoin d'un compte ?",
+      "Pas pour un album public : le lien s'ouvre dans le navigateur."
+    ],
+    [
+      "Peut-on le faire à deux ?",
+      "Oui, avec un coauteur qui est dans votre liste d'amis."
+    ]
+  ],
+  "related": [
+    "cadeau-pour-mon-fils",
+    "cadeau-pour-mon-frere",
+    "idee-anniversaire-18-ans"
+  ],
+  "date": "2026-11-29"
+}

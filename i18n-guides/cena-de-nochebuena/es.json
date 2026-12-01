@@ -1,0 +1,69 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ES",
+  "query": "cena de nochebuena",
+  "title": "Cena de Nochebuena en familia: ideas y fotos | Albums.ink",
+  "desc": "Ideas para la cena de Nochebuena en casa: menú español, mesa, sobremesa y juegos, y un código QR para reunir las fotos de toda la familia en un álbum.",
+  "h1": "Cena de Nochebuena: ideas para una noche en familia",
+  "lead": "En España, Google completa «cena de Nochebuena» con «recetas fáciles», «española», «Arguiñano» y «2026». El 24 de diciembre es la gran cena familiar del año: langostinos, cordero o besugo, turrón y cava, y una sobremesa que se alarga. Así puedes organizarla en casa – y juntar después las fotos de todos.",
+  "body": [
+    "## Cómo suele ir la noche",
+    "1. Aperitivo: jamón, queso manchego, gambas o langostinos.",
+    "2. Primero: sopa de marisco o crema caliente.",
+    "3. Segundo: cordero asado, cochinillo, pavo o un pescado al horno.",
+    "4. Postre: turrón, polvorones, mazapán y cava para brindar.",
+    "5. Sobremesa larga, villancicos y, quien quiera, la Misa del Gallo.",
+    "## Ideas para que sea especial",
+    "- <b>Reparto de platos:</b> cada familia trae uno; menos trabajo para quien pone la casa.",
+    "- <b>Mesa con nombres:</b> tarjetas escritas por los peques.",
+    "- <b>Brindis por turnos:</b> cada uno dice algo bueno del año.",
+    "- <b>Foto de familia</b> antes del postre, cuando todavía vais todos arreglados.",
+    "- <b>Juegos de sobremesa:</b> bingo con turrones de premio o un amigo invisible rápido.",
+    "## Todas las fotos con un código QR",
+    "En Nochebuena todos hacen fotos con su móvil y luego cada uno se las queda. Con un <b>álbum de evento</b> en Albums llegan todas al mismo sitio:",
+    "1. Crea un álbum, por ejemplo «Nochebuena 2026 en casa de los abuelos».",
+    "2. Imprime el código QR y ponlo en la mesa o junto al belén.",
+    "3. Los invitados lo escanean con la cámara del móvil y suben fotos y vídeos desde el navegador, sin instalar nada.",
+    "4. Activa <b>«Retener las fotos de los invitados»</b> si quieres aprobar las fotos antes de que aparezcan.",
+    "5. Al final, descarga el álbum entero en un único ZIP.",
+    "Quien sube sin iniciar sesión aparece de forma anónima. Los invitados con sesión iniciada reciben además un borrador privado solo con sus propias subidas.",
+    "!cta",
+    "## Precios",
+    "El álbum de evento es un pago único: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis para los invitados. Fotos hasta 4K; el álbum se guarda 6 meses desde la primera subida y se puede ampliar."
+  ],
+  "cta": {
+    "h2": "Crea el álbum de Nochebuena",
+    "p": "Un código QR, las fotos de toda la familia en un sitio.",
+    "btn": "Crear álbum de evento →"
+  },
+  "cta2": {
+    "h2": "Y el mismo álbum para Nochevieja",
+    "p": "Los invitados suben desde el navegador; tú descargas todo el álbum.",
+    "btn": "Empezar →"
+  },
+  "faq": [
+    [
+      "¿Qué se cena en Nochebuena en España?",
+      "Depende de la región: marisco, cordero o cochinillo, pescado al horno, y de postre turrón con cava."
+    ],
+    [
+      "¿Cómo repartir la cena entre la familia?",
+      "Que cada casa traiga un plato y quien pone la casa se ocupe del principal."
+    ],
+    [
+      "¿Los invitados tienen que instalar algo para compartir fotos?",
+      "No. Escanean el código QR y suben desde el navegador."
+    ],
+    [
+      "¿Cuánto tiempo se guardan las fotos?",
+      "6 meses desde la primera subida, ampliables."
+    ]
+  ],
+  "related": [
+    "cena-de-empresa-navidad",
+    "fiesta-de-fin-de-ano",
+    "regalo-para-mi-abuela"
+  ],
+  "date": "2026-12-01"
+}

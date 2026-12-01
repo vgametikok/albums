@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "DE",
+  "query": "geschenk für onkel",
+  "title": "Geschenk für Onkel: persönlich statt Socken | Albums.ink",
+  "desc": "Geschenk für den Onkel, der alles hat – zu Weihnachten oder zum Geburtstag: ein Story-Album mit Fotos, Videos und Ihrer Stimme. Kostenlos im Browser.",
+  "h1": "Geschenk für den Onkel: etwas, das bleibt",
+  "lead": "Google ergänzt «Geschenk für Onkel» mit «zum Geburtstag», «Weihnachten», «von Neffen», «der alles hat» und runden Zahlen wie «zum 60». Gutscheine und Whisky sind schnell gekauft. Aber der Onkel, der Ihnen das Radfahren beigebracht oder Sie zum ersten Fußballspiel mitgenommen hat, freut sich über Erinnerungen mehr als über noch eine Flasche.",
+  "body": [
+    "## Ideen, die zu einem Onkel passen",
+    "- <b>«Weißt du noch?»-Album:</b> Ausflüge, Grillabende, das erste Spiel im Stadion.",
+    "- <b>Von den Kindern:</b> Neffen und Nichten nehmen je eine kurze Sprachnachricht auf.",
+    "- <b>Zum runden Geburtstag:</b> ein Kapitel pro Jahrzehnt, mit Fotos aus dem Familienarchiv.",
+    "- <b>Kleines Extra:</b> dazu etwas, das er wirklich nutzt – Karten fürs nächste Heimspiel oder ein gutes Bier aus der Region.",
+    "## Kapitel, die funktionieren",
+    "1. Als wir klein waren.",
+    "2. Urlaube und Familienfeste.",
+    "3. Was wir von dir gelernt haben.",
+    "4. Unsere Wünsche für dich.",
+    "Auf Albums erstellen Sie ein <b>Story-Album</b> aus Fotos, Videos und Sprachnachrichten, gegliedert in Kapitel und auf Wunsch mit Ihrer Stimme vertont. Alben sind unbegrenzt und bleiben, solange Sie möchten. Kostenlose Fotos werden mit bis zu 2048 px an der langen Seite gespeichert.",
+    "1. Mit Google oder Telegram anmelden und ein Album anlegen, z. B. «Für Onkel Thomas zum 60.».",
+    "2. Kapitel für Kapitel Fotos und Videos hinzufügen und kurz beschreiben.",
+    "3. Eine Sprachnachricht direkt im Browser aufnehmen.",
+    "4. Eine Mitautorin oder einen Mitautor einladen, z. B. Ihre Cousine – sie müssen bei Albums in Ihrer Freundesliste sein.",
+    "5. Sichtbarkeit wählen: Öffentlich, Freunde oder Nur ich. Für die Überraschung «Freunde, außer…» nutzen und den Onkel ausschließen. Einzelne Dateien lassen sich für alle sichtbar machen, nur für Freunde oder vollständig verbergen (nur der Autor). Eine bestimmte Person ausschließen geht auf Albumebene über «Freunde, außer…». «Nur ich» blendet das Album auch vor Mitautorinnen und Mitautoren aus. Wenn jemand mitarbeitet, «Freunde, außer…» nutzen, nicht «Nur ich».",
+    "!cta",
+    "## Übergeben",
+    "Gemeinsam auf dem Tablet ansehen oder den Link schicken. Ein öffentliches Album öffnet sich im Browser mit Titelbild-Vorschau. «Freunde» bedeutet alle Ihre Freunde – für nur eine Person die anderen ausschließen und nach neuen Freundschaften erneut prüfen. Ein Album mit «Nur ich» lässt sich nicht per Link öffnen. Das ganze Album können Sie als eine ZIP-Datei herunterladen."
+  ],
+  "cta": {
+    "h2": "Album für den Onkel erstellen",
+    "p": "Fotos, Videos und Ihre Stimme. Kostenlos im Browser.",
+    "btn": "Story-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Jedes Jahr ein neues Kapitel",
+    "p": "Alben bleiben, solange Sie möchten.",
+    "btn": "Kostenlos starten →"
+  },
+  "faq": [
+    [
+      "Was schenkt man einem Onkel, der alles hat?",
+      "Etwas Persönliches: gemeinsame Erinnerungen als Album, mit einer Sprachnachricht von Ihnen."
+    ],
+    [
+      "Ist das Story-Album kostenlos?",
+      "Ja. Story-Alben sind kostenlos und unbegrenzt."
+    ],
+    [
+      "Braucht er ein Konto, um es anzusehen?",
+      "Für ein öffentliches Album nicht – der Link öffnet sich im Browser."
+    ],
+    [
+      "Können die Kinder mitmachen?",
+      "Ja, mit Sprachnachrichten. Als Mitautor ist eine Person möglich, die in Ihrer Freundesliste ist."
+    ]
+  ],
+  "related": [
+    "weihnachtsgeschenk-fuer-tante",
+    "geschenk-fuer-enkel",
+    "weihnachtsgeschenk-fuer-eltern"
+  ],
+  "date": "2026-12-01"
+}

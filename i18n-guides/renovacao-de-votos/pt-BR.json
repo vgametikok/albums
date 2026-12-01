@@ -1,0 +1,68 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "renovação de votos",
+  "title": "Renovação de votos: como organizar a cerimônia | Albums.ink",
+  "desc": "Renovação de votos de casamento simples, na igreja ou em casa: roteiro, quem convidar, ideias – e um QR code para juntar as fotos de todos os convidados.",
+  "h1": "Renovação de votos: um novo sim, do jeito de vocês",
+  "lead": "No Brasil, o Google completa “renovação de votos” com “de casamento 10 anos”, “é com quantos anos”, “15 anos de casados”, “simples”, “tem padrinhos” e “na igreja católica”. Não existe idade certa: muitos casais renovam nas bodas de prata ou de ouro, outros após 10 ou 15 anos. Veja como organizar e reunir depois as fotos de todo mundo.",
+  "body": [
+    "## Roteiro da cerimônia",
+    "1. Entrada do casal – às vezes com os filhos ou netos.",
+    "2. Boas-vindas de quem conduz: padre, pastor, celebrante ou um amigo.",
+    "3. Leitura dos novos votos, escritos pelo casal.",
+    "4. Troca ou bênção das alianças.",
+    "5. Brinde e festa.",
+    "## Ideias para a festa",
+    "- <b>Formato simples:</b> almoço em casa ou no sítio, só com a família.",
+    "- <b>Padrinhos:</b> não são obrigatórios, mas muitos casais convidam os mesmos do casamento.",
+    "- <b>Mesa de memórias:</b> fotos do casamento original e dos anos juntos.",
+    "- <b>Mesmo bolo, nova versão:</b> repetir o sabor do bolo do casamento.",
+    "## Todas as fotos com um QR code",
+    "Cada convidado tira fotos com o próprio celular, e depois elas ficam espalhadas no WhatsApp. Com um <b>álbum de evento</b> no Albums, tudo vai para um só lugar:",
+    "1. Crie um álbum, por exemplo “Renovação de votos – Ana e Paulo, 25 anos”.",
+    "2. Imprima o QR code e coloque nas mesas ou na entrada.",
+    "3. Os convidados escaneiam com a câmera do celular e enviam fotos e vídeos pelo navegador, sem instalar nada.",
+    "4. Ative <b>“Reter fotos dos convidados”</b> para aprovar as fotos antes de aparecerem.",
+    "5. No fim, baixe o álbum inteiro em um único arquivo ZIP.",
+    "Quem envia sem entrar na conta aparece de forma anônima. Convidados que entram na conta recebem também um rascunho privado só com os próprios envios.",
+    "!cta",
+    "## Preços",
+    "O álbum de evento é uma compra única: Small US$ 39,99, Medium US$ 69,99 ou Large US$ 129,99. Grátis para os convidados. Fotos em até 4K; o álbum fica guardado 6 meses a partir do primeiro envio e pode ser prorrogado."
+  ],
+  "cta": {
+    "h2": "Crie o álbum da renovação de votos",
+    "p": "Um QR code, as fotos de todos os convidados em um lugar.",
+    "btn": "Criar álbum de evento →"
+  },
+  "cta2": {
+    "h2": "O segundo sim merece ser guardado",
+    "p": "Convidados enviam pelo navegador, vocês baixam o álbum inteiro.",
+    "btn": "Começar →"
+  },
+  "faq": [
+    [
+      "Renovação de votos é com quantos anos de casados?",
+      "Não há regra. É comum em 10, 15, 25 (bodas de prata) ou 50 anos (bodas de ouro)."
+    ],
+    [
+      "Renovação de votos tem padrinhos?",
+      "Não é obrigatório; muitos casais convidam os padrinhos do casamento ou os filhos."
+    ],
+    [
+      "Os convidados precisam instalar algo para compartilhar fotos?",
+      "Não. Eles escaneiam o QR code e enviam pelo navegador."
+    ],
+    [
+      "Por quanto tempo as fotos ficam guardadas?",
+      "6 meses a partir do primeiro envio, com prorrogação possível."
+    ]
+  ],
+  "related": [
+    "bodas-de-prata",
+    "bodas-de-ouro",
+    "festa-de-noivado"
+  ],
+  "date": "2026-12-01"
+}

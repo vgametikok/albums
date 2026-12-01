@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "IT",
+  "query": "festa anni 20",
+  "title": "Festa anni '20: come vestirsi, decorazioni e foto | Albums.ink",
+  "desc": "Idee per una festa a tema anni '20 in stile Grande Gatsby: come vestirsi (donna e uomo), decorazioni, musica e un QR code per raccogliere le foto degli ospiti.",
+  "h1": "Festa anni '20: idee per una serata in stile Gatsby",
+  "lead": "Su Google «festa anni 20» si completa con «come vestirsi», «donna», «uomo» e «decorazioni». Il tema dei ruggenti anni Venti – charleston, piume e paillettes – funziona per un compleanno, per Capodanno o per una festa aziendale. Ecco come organizzarla e raccogliere poi le foto di tutti.",
+  "body": [
+    "## Come vestirsi",
+    "- <b>Donna:</b> abito charleston con frange o paillettes, fascia con piuma, collana di perle lunga, guanti.",
+    "- <b>Uomo:</b> completo gessato o smoking, bretelle, papillon, cappello borsalino.",
+    "- Non serve noleggiare tutto: bastano due accessori giusti per entrare nel tema.",
+    "## Decorazioni",
+    "- Oro, nero e bianco: tovaglie scure, candele, bicchieri da champagne a coppa.",
+    "- Ghirlande di perle e piume nei vasi.",
+    "- Un angolo «speakeasy» con cocktail classici, anche analcolici.",
+    "## Musica e giochi",
+    "1. Playlist jazz e swing; più tardi elettroswing per ballare.",
+    "2. Lezione lampo di charleston.",
+    "3. Premio per il costume migliore.",
+    "4. Casinò per finta con fiches di cioccolato.",
+    "## Tutte le foto con un QR code",
+    "Con costumi così, tutti fotografano col proprio telefono. Con un <b>album evento</b> su Albums, le foto finiscono nello stesso posto:",
+    "1. Crea un album, ad esempio «Gatsby Night – 40 anni di Marco».",
+    "2. Stampa il QR code in stile art déco e mettilo all'ingresso e sul bancone.",
+    "3. Gli ospiti lo inquadrano con la fotocamera del telefono e caricano foto e video dal browser, senza installare nulla.",
+    "4. Attiva <b>«Trattieni le foto degli invitati»</b> per approvare le foto prima che compaiano.",
+    "5. Alla fine scarica l'intero album in un unico file ZIP.",
+    "Chi carica senza accedere appare in forma anonima. Gli ospiti che hanno effettuato l'accesso ricevono anche una bozza privata solo con i propri caricamenti.",
+    "!cta",
+    "## Prezzi",
+    "L'album evento è un acquisto unico: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis per gli ospiti. Foto fino a 4K; l'album resta disponibile 6 mesi dal primo caricamento ed è prorogabile."
+  ],
+  "cta": {
+    "h2": "Crea l'album della festa anni '20",
+    "p": "Un QR code, le foto di tutti in un posto.",
+    "btn": "Crea un album evento →"
+  },
+  "cta2": {
+    "h2": "Ogni costume merita una foto",
+    "p": "Gli ospiti caricano dal browser, tu scarichi tutto l'album.",
+    "btn": "Inizia →"
+  },
+  "faq": [
+    [
+      "Come vestirsi a una festa anni '20?",
+      "Donna: abito con frange, fascia con piuma e perle. Uomo: completo gessato, bretelle e papillon."
+    ],
+    [
+      "Che musica mettere a una festa anni '20?",
+      "Jazz e swing dell'epoca, poi elettroswing per ballare."
+    ],
+    [
+      "Gli ospiti devono installare qualcosa per condividere le foto?",
+      "No. Inquadrano il QR code e caricano dal browser."
+    ],
+    [
+      "Per quanto tempo restano le foto?",
+      "6 mesi dal primo caricamento, prorogabili."
+    ]
+  ],
+  "related": [
+    "capodanno-a-casa",
+    "festa-40-anni",
+    "festa-a-sorpresa"
+  ],
+  "date": "2026-12-01"
+}

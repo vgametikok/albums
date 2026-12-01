@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "festa de 25 anos",
+  "title": "Festa de 25 anos: ideias simples e fotos | Albums.ink",
+  "desc": "Ideias para festa de 25 anos feminina ou masculina: temas, local, cardápio simples, brincadeiras e um QR code para juntar as fotos de todos os convidados.",
+  "h1": "Festa de 25 anos: ideias para um aniversário inesquecível",
+  "lead": "Ao digitar “festa de 25 anos”, o Google sugere “feminina”, “masculino”, “simples” e “na piscina”. Os 25 são um marco: metade do caminho até os 50, carreira começando, amigos de várias fases reunidos. Veja ideias para a festa e como guardar as fotos de todo mundo.",
+  "body": [
+    "## Temas",
+    "- <b>Bodas de prata da vida:</b> decoração prata e branca, brincando com os 25.",
+    "- <b>Anos 2000:</b> o ano em que você nasceu, com músicas e roupas da época.",
+    "- <b>Boteco:</b> petiscos, cerveja e samba – clássico masculino e feminino.",
+    "- <b>Pool party:</b> para quem faz aniversário no verão.",
+    "## Festa simples",
+    "- Em casa, no salão do prédio ou numa chácara.",
+    "- Cardápio: churrasco, mesa de frios ou finger food, bolo e docinhos.",
+    "- Uma playlist com as músicas de cada fase da sua vida.",
+    "## Brincadeiras",
+    "1. Quiz “quanto você me conhece?”.",
+    "2. Mural de fotos de 0 a 25 anos.",
+    "3. Cada amigo grava um recado para você.",
+    "## Fotos de todos com um QR code",
+    "Todo mundo tira foto no celular e elas se perdem nos grupos de WhatsApp. Com um <b>álbum de evento</b> no Albums, tudo vai para um lugar só:",
+    "1. Crie um álbum, por exemplo “25 da Ju”.",
+    "2. Coloque o QR code nas mesas ou mande no grupo.",
+    "3. Os convidados escaneiam com a câmera do celular e enviam fotos e vídeos pelo navegador – sem instalar nada.",
+    "4. Ative <b>“Reter fotos dos convidados”</b> se quiser aprovar as fotos antes de aparecerem.",
+    "5. Depois da festa, baixe o álbum inteiro em um único ZIP.",
+    "Quem envia sem fazer login aparece de forma anônima. Convidados logados recebem também um rascunho privado só com os próprios envios.",
+    "!cta",
+    "## Preços",
+    "O álbum de evento é uma compra única: Small US$ 39,99, Medium US$ 69,99 ou Large US$ 129,99. Grátis para os convidados. Fotos em até 4K; o álbum fica guardado por 6 meses a partir do primeiro envio e pode ser estendido."
+  ],
+  "cta": {
+    "h2": "Crie o álbum dos seus 25",
+    "p": "Um QR code, as fotos de todos em um só lugar.",
+    "btn": "Criar álbum de evento →"
+  },
+  "cta2": {
+    "h2": "Guarde cada momento da festa",
+    "p": "Convidados enviam pelo navegador, você baixa o álbum inteiro.",
+    "btn": "Começar →"
+  },
+  "faq": [
+    [
+      "Como fazer uma festa de 25 anos simples?",
+      "Em casa ou no salão do prédio, com churrasco ou finger food, bolo e uma boa playlist."
+    ],
+    [
+      "Qual tema usar nos 25 anos?",
+      "Prata e branco, anos 2000, boteco ou pool party são os mais procurados."
+    ],
+    [
+      "Os convidados precisam instalar algo?",
+      "Não. Basta escanear o QR code e enviar pelo navegador."
+    ],
+    [
+      "Por quanto tempo as fotos ficam guardadas?",
+      "6 meses a partir do primeiro envio, com opção de estender."
+    ]
+  ],
+  "related": [
+    "festa-de-20-anos",
+    "festa-de-30-anos",
+    "qr-code-for-photos-at-party"
+  ],
+  "date": "2026-11-29"
+}

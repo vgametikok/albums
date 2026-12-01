@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "IT",
+  "query": "festa della befana",
+  "title": "Festa della Befana: idee per bambini e famiglia | Albums.ink",
+  "desc": "Idee per la festa della Befana del 6 gennaio: calza, giochi per bambini, merenda e un QR code per raccogliere le foto di genitori e nonni in un solo album.",
+  "h1": "Festa della Befana: idee per una festa in famiglia",
+  "lead": "Su Google «festa della Befana» si completa con «2027», «in Italia», «Urbania», «Piazza Navona» e «foto». Il 6 gennaio, con l'Epifania, si chiudono le feste: la notte prima i bambini appendono la calza, e la Befana la riempie di dolci – o di carbone di zucchero. Ecco come organizzare una festa a casa, all'oratorio o a scuola.",
+  "body": [
+    "## Idee per la festa",
+    "- <b>Calze personalizzate</b> con il nome di ogni bambino, appese all'ingresso.",
+    "- <b>Arrivo della Befana:</b> una nonna o una zia con scopa e scialle.",
+    "- <b>Merenda:</b> carbone dolce, panettone avanzato, cioccolata calda.",
+    "## Giochi per bambini",
+    "1. Caccia alla calza nascosta in casa.",
+    "2. Corsa con la scopa.",
+    "3. Tombola dell'Epifania con piccoli premi.",
+    "4. Foto di gruppo con la Befana.",
+    "## Tutte le foto con un QR code",
+    "Genitori e nonni fotografano ognuno col proprio telefono. Con un <b>album evento</b> su Albums, le foto finiscono tutte nello stesso posto:",
+    "1. Crea un album, ad esempio «Befana 2027 in famiglia».",
+    "2. Stampa il QR code e mettilo vicino alle calze.",
+    "3. Gli ospiti lo inquadrano con la fotocamera del telefono e caricano foto e video dal browser, senza installare nulla.",
+    "4. Attiva <b>«Trattieni le foto degli invitati»</b> per approvare le foto prima che compaiano.",
+    "5. Alla fine scarica l'intero album in un unico file ZIP.",
+    "Chi carica senza accedere appare in forma anonima. Gli ospiti che hanno effettuato l'accesso ricevono anche una bozza privata solo con i propri caricamenti.",
+    "!cta",
+    "## Prezzi",
+    "L'album evento è un acquisto unico: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis per gli ospiti. Foto fino a 4K; l'album resta disponibile 6 mesi dal primo caricamento ed è prorogabile."
+  ],
+  "cta": {
+    "h2": "Crea l'album della Befana",
+    "p": "Un QR code, le foto di tutti in un posto.",
+    "btn": "Crea un album evento →"
+  },
+  "cta2": {
+    "h2": "L'ultima festa delle feste",
+    "p": "Gli ospiti caricano dal browser, tu scarichi tutto l'album.",
+    "btn": "Inizia →"
+  },
+  "faq": [
+    [
+      "Quando si festeggia la Befana?",
+      "La notte tra il 5 e il 6 gennaio; il 6 è l'Epifania."
+    ],
+    [
+      "Cosa si mette nella calza della Befana?",
+      "Dolci, piccoli regali e, per scherzo, carbone di zucchero."
+    ],
+    [
+      "Gli ospiti devono installare qualcosa per condividere le foto?",
+      "No. Inquadrano il QR code e caricano dal browser."
+    ],
+    [
+      "Per quanto tempo restano le foto?",
+      "6 mesi dal primo caricamento, prorogabili."
+    ]
+  ],
+  "related": [
+    "tombola-di-natale",
+    "capodanno-a-casa",
+    "festa-compleanno-bambini"
+  ],
+  "date": "2026-11-30"
+}

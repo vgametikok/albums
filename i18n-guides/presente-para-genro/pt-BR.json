@@ -1,0 +1,64 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "query": "presente para genro",
+  "title": "Presente para genro: Natal e aniversário | Albums.ink",
+  "desc": "Ideia de presente para genro no Natal ou no aniversário: um álbum-história com fotos da família, vídeos e a sua voz. Grátis no navegador.",
+  "h1": "Um presente para o genro que mostra que ele é da família",
+  "lead": "No Google, “presente para genro” aparece com “de Natal”, “de aniversário”, “jovem”, “criativo” e “de sogra para genro”. Muitas sogras querem algo que não seja só mais uma camisa. Um álbum-história com os momentos dele com a família diz “você é um de nós” sem precisar de discurso.",
+  "body": [
+    "## Ideias por ocasião",
+    "- <b>Natal:</b> um álbum “Nosso ano em família” com as festas, viagens e o churrasco de domingo.",
+    "- <b>Aniversário:</b> fotos dele com sua filha desde o namoro e um áudio de parabéns.",
+    "- <b>Genro jovem:</b> um álbum curto e divertido, junto com algo que ele use, como uma camisa do time.",
+    "- <b>Genro que virou pai:</b> um capítulo com fotos dele com os netos.",
+    "## O que colocar",
+    "- O primeiro almoço em família, o casamento, as viagens.",
+    "- Vídeos curtos de aniversários e festas de fim de ano.",
+    "- Uma mensagem de voz sua.",
+    "No Albums você monta um <b>álbum-história</b> com fotos, vídeos e áudios, dividido em capítulos e com narração se quiser. Os álbuns são ilimitados e ficam guardados enquanto você quiser. Fotos gratuitas são salvas com até 2048 px no lado maior.",
+    "1. Entre com Google ou Telegram e crie um álbum, por exemplo “Para o Rafael – Natal 2026”.",
+    "2. Adicione fotos e vídeos por capítulo, com algumas linhas.",
+    "3. Grave um áudio direto no navegador.",
+    "4. Convide um coautor, por exemplo sua filha; ele precisa estar na sua lista de amigos no Albums.",
+    "5. Escolha a visibilidade: Público, Amigos ou Só eu. Para a surpresa, use “Amigos, exceto…” e exclua seu genro. Um arquivo pode ser exibido para todos, só para amigos ou ocultado por completo (só o autor). Para excluir alguém do álbum, use “Amigos, exceto…” no nível do álbum. «Só eu» esconde o álbum também do coautor; se vocês preparam juntos, usem «Amigos, exceto…», não «Só eu».",
+    "!cta",
+    "## Como entregar",
+    "Assistam juntos no tablet ou mande o link. Um álbum público abre no navegador com prévia da capa. “Amigos” inclui todos os seus amigos: para mostrar a uma só pessoa, exclua os outros e confira de novo depois de adicionar amigos. Um álbum em “Só eu” não abre por link. Dá para baixar o álbum inteiro em um único ZIP."
+  ],
+  "cta": {
+    "h2": "Faça um álbum para seu genro",
+    "p": "Fotos, vídeos e a sua voz. Grátis no navegador.",
+    "btn": "Criar álbum-história →"
+  },
+  "cta2": {
+    "h2": "Um capítulo novo a cada ano",
+    "p": "Os álbuns ficam guardados enquanto você quiser.",
+    "btn": "Começar grátis →"
+  },
+  "faq": [
+    [
+      "Que presente dar para o genro no Natal?",
+      "Algo pessoal, como um álbum com os momentos dele com a família e uma mensagem de voz."
+    ],
+    [
+      "O álbum é grátis?",
+      "Sim. Álbuns-história são gratuitos e ilimitados."
+    ],
+    [
+      "Ele precisa de conta para ver?",
+      "Para um álbum público, não – o link abre no navegador."
+    ],
+    [
+      "Minha filha pode ajudar?",
+      "Sim, como coautora; ela precisa estar na sua lista de amigos."
+    ]
+  ],
+  "related": [
+    "presente-para-sogro",
+    "presente-para-sogra",
+    "presente-para-marido"
+  ],
+  "date": "2026-11-30"
+}

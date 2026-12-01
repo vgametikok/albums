@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "VN",
+  "query": "đám cưới nhỏ gọn",
+  "title": "Đám cưới nhỏ gọn: tổ chức tiết kiệm, ấm cúng | Albums.ink",
+  "desc": "Cách tổ chức đám cưới nhỏ gọn, tiết kiệm: số khách, địa điểm, chi phí và cách gom ảnh của mọi khách mời vào một album bằng mã QR.",
+  "h1": "Tổ chức đám cưới nhỏ gọn, ấm cúng",
+  "lead": "Gõ “đám cưới nhỏ” trên Google, gợi ý hiện ra là “nhỏ gọn”, “tiết kiệm”, “bao nhiêu tiền”, “ngoài trời”. Nhiều cặp đôi chọn tiệc cưới chỉ mời gia đình và bạn thân thay vì vài trăm khách. Dưới đây là cách lên kế hoạch và giữ lại ảnh từ điện thoại của từng người.",
+  "body": [
+    "## Lên kế hoạch",
+    "- <b>Danh sách khách:</b> chốt sớm, ưu tiên họ hàng gần và bạn thân.",
+    "- <b>Địa điểm:</b> nhà hàng có phòng riêng, sân vườn hoặc tiệc ngoài trời.",
+    "- <b>Chi phí:</b> lập ngân sách theo số bàn; ít khách giúp đầu tư hơn cho món ăn và trang trí.",
+    "- <b>Nghi lễ gia đình</b> như lễ ăn hỏi hay lễ rước dâu vẫn giữ theo phong tục từng nhà; tiệc nhỏ chỉ thay đổi phần đãi khách.",
+    "## Gợi ý cho tiệc",
+    "1. Đón khách và chụp ảnh ở backdrop.",
+    "2. Cô dâu chú rể phát biểu cảm ơn.",
+    "3. Mỗi bàn có một tấm thiệp ghi tên khách.",
+    "4. Chụp ảnh chung với từng bàn.",
+    "## Gom ảnh bằng một mã QR",
+    "Khách nào cũng chụp bằng điện thoại. Với <b>album sự kiện</b> trên Albums, mọi ảnh về một chỗ:",
+    "1. Tạo album, ví dụ “Đám cưới Minh & Lan”.",
+    "2. In mã QR và đặt trên mỗi bàn tiệc.",
+    "3. Khách quét bằng camera điện thoại và tải ảnh, video lên từ trình duyệt – không cần cài đặt gì.",
+    "4. Bật <b>«Tạm giữ ảnh của khách»</b> nếu muốn duyệt trước khi ảnh hiện.",
+    "5. Sau tiệc, tải cả album về thành một file ZIP.",
+    "Khách tải lên khi chưa đăng nhập sẽ hiển thị ẩn danh. Khách đã đăng nhập còn nhận một bản nháp riêng tư chỉ gồm ảnh của chính họ.",
+    "!cta",
+    "## Giá",
+    "Album sự kiện mua một lần: Small 39,99 USD, Medium 69,99 USD hoặc Large 129,99 USD. Miễn phí cho khách. Ảnh tới 4K; album được lưu 6 tháng kể từ lần tải lên đầu tiên và có thể gia hạn."
+  ],
+  "cta": {
+    "h2": "Tạo album đám cưới",
+    "p": "Một mã QR, ảnh của mọi người ở một chỗ.",
+    "btn": "Tạo album sự kiện →"
+  },
+  "cta2": {
+    "h2": "Giữ lại ngày vui",
+    "p": "Khách tải lên từ trình duyệt, bạn tải về cả album.",
+    "btn": "Bắt đầu →"
+  },
+  "faq": [
+    [
+      "Đám cưới nhỏ gọn mời bao nhiêu khách?",
+      "Không có con số cố định; nhiều cặp đôi chỉ mời gia đình và bạn thân."
+    ],
+    [
+      "Tổ chức đám cưới nhỏ có cần bỏ các nghi lễ không?",
+      "Không. Các nghi lễ gia đình vẫn giữ theo phong tục; chỉ phần tiệc được thu gọn."
+    ],
+    [
+      "Khách có cần cài đặt gì để gửi ảnh không?",
+      "Không. Khách quét mã QR và tải lên từ trình duyệt."
+    ],
+    [
+      "Ảnh được lưu bao lâu?",
+      "6 tháng kể từ lần tải lên đầu tiên, có thể gia hạn."
+    ]
+  ],
+  "related": [
+    "le-thanh-hon",
+    "le-vu-quy",
+    "tiec-bao-hy"
+  ],
+  "date": "2026-11-30"
+}

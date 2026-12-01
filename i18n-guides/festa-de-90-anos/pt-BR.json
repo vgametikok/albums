@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "festa de 90 anos",
+  "title": "Festa de 90 anos: ideias simples e decoração | Albums.ink",
+  "desc": "Ideias para uma festa de 90 anos simples e emocionante: decoração, cardápio, homenagens da família e um QR code para juntar as fotos de todos os convidados.",
+  "h1": "Festa de 90 anos: ideias para celebrar com a família",
+  "lead": "No Google, “festa de 90 anos” vem com “decoração”, “masculino”, “feminina”, “simples” e “ideias”. Noventa anos merecem festa, mas o conforto do aniversariante vem primeiro. Aqui vão ideias para um dia tranquilo e cheio de carinho – e um jeito de guardar as fotos de toda a família.",
+  "body": [
+    "## Planejamento",
+    "- <b>Horário:</b> almoço ou café da tarde costuma ser mais confortável do que festa à noite.",
+    "- <b>Lugar:</b> em casa, no salão do prédio ou num restaurante com acesso fácil e cadeiras confortáveis.",
+    "- <b>Convidados:</b> filhos, netos, bisnetos e os amigos de longa data.",
+    "## Decoração e homenagens",
+    "- Varal com fotos de cada década, dos anos 1930 até hoje.",
+    "- Flores da cor preferida do aniversariante.",
+    "- Cada neto lê uma mensagem curta antes do parabéns.",
+    "- Uma foto com todas as gerações juntas.",
+    "## Junte as fotos com um QR code",
+    "Cada parente tira fotos com o próprio celular. Com um <b>álbum de evento</b> no Albums, tudo fica num só lugar:",
+    "1. Crie um álbum, por exemplo “90 anos da vó Lourdes”.",
+    "2. Imprima o QR code e coloque na mesa do bolo e em cada mesa.",
+    "3. Os convidados escaneiam com a câmera do celular e enviam fotos e vídeos pelo navegador – sem instalar nada.",
+    "4. Ative <b>“Reter fotos dos convidados”</b> se quiser aprovar as fotos antes de aparecerem.",
+    "5. Depois da festa, baixe o álbum inteiro em um único ZIP.",
+    "Quem envia sem fazer login aparece de forma anônima. Convidados logados recebem também um rascunho privado só com os próprios envios.",
+    "!cta",
+    "## Preço",
+    "O álbum de evento é uma compra única: Small US$ 39,99, Medium US$ 69,99 ou Large US$ 129,99. Grátis para os convidados. Fotos em até 4K; o álbum fica guardado por 6 meses a partir do primeiro envio e pode ser estendido."
+  ],
+  "cta": {
+    "h2": "Crie o álbum dos 90 anos",
+    "p": "Um QR code, as fotos de todos em um só lugar.",
+    "btn": "Criar álbum de evento →"
+  },
+  "cta2": {
+    "h2": "Guarde cada geração na mesma foto",
+    "p": "Convidados enviam pelo navegador, você baixa o álbum inteiro.",
+    "btn": "Começar →"
+  },
+  "faq": [
+    [
+      "Como fazer uma festa de 90 anos simples?",
+      "Almoço em família, um varal de fotos, mensagens dos netos e o parabéns."
+    ],
+    [
+      "Qual o melhor horário?",
+      "De dia, no almoço ou café da tarde, para o aniversariante não se cansar."
+    ],
+    [
+      "Os convidados precisam instalar algo para enviar fotos?",
+      "Não. Eles escaneiam o QR code e enviam pelo navegador."
+    ],
+    [
+      "Por quanto tempo as fotos ficam guardadas?",
+      "6 meses a partir do primeiro envio, com opção de estender."
+    ]
+  ],
+  "related": [
+    "festa-de-80-anos",
+    "festa-de-70-anos",
+    "presente-para-avo"
+  ],
+  "date": "2026-11-30"
+}

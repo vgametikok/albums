@@ -1,0 +1,68 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CA",
+  "query": "souper des fêtes",
+  "title": "Souper des Fêtes en famille : idées | Albums.ink",
+  "desc": "Idées pour un souper des Fêtes au Québec : menu traditionnel, réveillon, jour de l'An, activités – et un code QR pour réunir les photos de toute la famille.",
+  "h1": "Souper des Fêtes : idées pour recevoir la famille",
+  "lead": "Au Canada, Google complète « souper des fêtes » par « de Noël », « Ricardo », « temps des fêtes » et « invitation ». Que ce soit au réveillon du 24 ou au jour de l'An, le souper des Fêtes réunit toute la parenté autour de la tourtière et de la bûche. Voici comment l'organiser – et garder ensuite les photos de tout le monde au même endroit.",
+  "body": [
+    "## Le menu traditionnel",
+    "1. Entrée : crevettes, terrine ou soupe aux pois.",
+    "2. Plat : tourtière ou pâté à la viande, ragoût de pattes de cochon, dinde avec atocas.",
+    "3. Dessert : bûche de Noël, tarte au sucre, beignes.",
+    "4. Pour le temps des Fêtes : un peu de caribou pour les adultes.",
+    "## Idées pour la soirée",
+    "- <b>Souper partagé :</b> chaque famille apporte un plat, surtout si vous êtes une grosse gang.",
+    "- <b>Échange de cadeaux</b> avec tirage au sort ou éléphant blanc.",
+    "- <b>Musique traditionnelle :</b> un peu de Bolduc ou de reels, et la danse dans le salon.",
+    "- <b>Bénédiction paternelle</b> au jour de l'An, pour les familles qui gardent la tradition.",
+    "- <b>Photo de famille</b> devant le sapin avant le dessert.",
+    "## Toutes les photos avec un code QR",
+    "Au souper des Fêtes, tout le monde prend des photos avec son cellulaire. Avec un <b>album d'événement</b> sur Albums, elles arrivent toutes au même endroit :",
+    "1. Créez un album, par exemple « Souper des Fêtes 2026 chez grand-maman ».",
+    "2. Imprimez le code QR et posez-le sur la table ou près du sapin.",
+    "3. Les invités le scannent avec l'appareil photo de leur cellulaire et ajoutent photos et vidéos dans le navigateur, sans rien installer.",
+    "4. Activez <b>« Retenir les photos des invités »</b> pour approuver les photos avant qu'elles apparaissent.",
+    "5. Après la soirée, téléchargez tout l'album en un seul fichier ZIP.",
+    "Les invités qui publient sans se connecter apparaissent de façon anonyme. Ceux qui se connectent reçoivent aussi un brouillon privé avec seulement leurs propres photos.",
+    "!cta",
+    "## Tarifs",
+    "L'album d'événement est un achat unique : Small 39,99 $ US, Medium 69,99 $ US ou Large 129,99 $ US. Gratuit pour les invités. Photos jusqu'en 4K ; l'album est conservé 6 mois après le premier envoi et peut être prolongé."
+  ],
+  "cta": {
+    "h2": "Créez l'album du souper des Fêtes",
+    "p": "Un code QR, les photos de toute la famille au même endroit.",
+    "btn": "Créer un album d'événement →"
+  },
+  "cta2": {
+    "h2": "Du réveillon au jour de l'An",
+    "p": "Les invités publient dans le navigateur, vous téléchargez tout l'album.",
+    "btn": "Commencer →"
+  },
+  "faq": [
+    [
+      "Que sert-on à un souper des Fêtes traditionnel au Québec ?",
+      "Souvent de la tourtière, du ragoût de pattes de cochon, de la dinde, puis bûche et tarte au sucre."
+    ],
+    [
+      "Comment organiser un souper des Fêtes pour une grande famille ?",
+      "Faites un souper partagé : chaque famille apporte un plat, et l'hôte s'occupe du plat principal."
+    ],
+    [
+      "Les invités doivent-ils installer quelque chose pour partager leurs photos ?",
+      "Non. Ils scannent le code QR et publient dans le navigateur."
+    ],
+    [
+      "Combien de temps les photos sont-elles conservées ?",
+      "6 mois après le premier envoi, avec prolongation possible."
+    ]
+  ],
+  "related": [
+    "noel-en-famille",
+    "party-de-noel-bureau",
+    "idee-soiree-nouvel-an"
+  ],
+  "date": "2026-12-01"
+}

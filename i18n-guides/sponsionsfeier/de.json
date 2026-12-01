@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "AT",
+  "query": "sponsionsfeier",
+  "title": "Sponsionsfeier: Ideen & Fotos | Albums.ink",
+  "desc": "Sponsion in Österreich feiern: Ablauf, Feier danach mit Familie und Freunden, Geschenkideen – und alle Fotos der Gäste per QR-Code in einem Album.",
+  "h1": "Sponsionsfeier: nach der Sponsion richtig feiern",
+  "lead": "In Österreich ergänzt Google «Sponsionsfeier» mit «Uni Wien», «Geschenk», «Outfit» und anderen Unis wie Graz, Salzburg oder JKU. Die Sponsion ist die akademische Feier, bei der Bachelor- und Mastergrade (bzw. Mag. oder Dipl.-Ing.) verliehen werden – beim Doktorat heißt sie Promotion. Danach wird gefeiert. So planen Sie den Tag und sammeln alle Fotos.",
+  "body": [
+    "## Der Tag in Kürze",
+    "1. Feierlicher Teil an der Uni, oft mit begrenzter Zahl an Begleitpersonen – die Plätze vorher klären.",
+    "2. Gruppenfoto mit Urkunde vor dem Gebäude.",
+    "3. Mittag- oder Abendessen mit der Familie, z. B. im Wirtshaus oder beim Heurigen.",
+    "4. Am Abend vielleicht noch eine Feier mit Studienkolleginnen und -kollegen.",
+    "## Ideen für die Feier",
+    "- Eine kurze Rede von Eltern oder Partner – ein paar Sätze reichen.",
+    "- Ein Tisch mit Fotos aus dem Studium: erste Vorlesung, Lernnächte, Exkursionen.",
+    "- Beim Geschenk lieber etwas Persönliches als noch einen Kugelschreiber.",
+    "## Alle Fotos mit einem QR-Code",
+    "Eltern, Großeltern und Freunde fotografieren jeweils mit dem eigenen Handy. Mit einem <b>Event-Album</b> auf Albums landen die Bilder an einem Ort:",
+    "1. Ein Album anlegen, z. B. «Sponsion Lisa – Juni 2027».",
+    "2. Den QR-Code ausdrucken und auf dem Tisch im Lokal aufstellen.",
+    "3. Gäste scannen mit der Handykamera und laden Fotos und Videos im Browser hoch – ohne Installation.",
+    "4. Mit <b>«Gästefotos zurückhalten»</b> geben Sie Uploads vor dem Erscheinen frei.",
+    "5. Danach laden Sie das ganze Album als eine ZIP-Datei herunter.",
+    "Uploads ohne Anmeldung erscheinen anonym. Angemeldete Gäste erhalten zusätzlich einen privaten Entwurf nur mit ihren eigenen Uploads.",
+    "!cta",
+    "## Preise",
+    "Ein Event-Album ist ein Einmalkauf: Small 39,99 USD, Medium 69,99 USD oder Large 129,99 USD. Für Gäste kostenlos. Fotos bis 4K; das Album wird 6 Monate ab dem ersten Upload gespeichert und kann verlängert werden."
+  ],
+  "cta": {
+    "h2": "Album zur Sponsion erstellen",
+    "p": "Ein QR-Code, alle Fotos an einem Ort.",
+    "btn": "Event-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Der große Tag in Bildern",
+    "p": "Alle laden im Browser hoch, Sie laden das ganze Album herunter.",
+    "btn": "Jetzt starten →"
+  },
+  "faq": [
+    [
+      "Was ist der Unterschied zwischen Sponsion und Promotion?",
+      "Bei der Sponsion werden Bachelor-, Master- oder Diplomgrade verliehen, bei der Promotion das Doktorat."
+    ],
+    [
+      "Was schenkt man zur Sponsion?",
+      "Etwas Persönliches, z. B. ein Album mit Fotos aus der Studienzeit und Grüßen der Familie."
+    ],
+    [
+      "Müssen Gäste etwas installieren, um Fotos zu teilen?",
+      "Nein. Sie scannen den QR-Code und laden im Browser hoch."
+    ],
+    [
+      "Wie lange bleiben die Fotos gespeichert?",
+      "6 Monate ab dem ersten Upload, verlängerbar."
+    ]
+  ],
+  "related": [
+    "maturaball",
+    "abiball",
+    "graduation-party-photo-display-ideas"
+  ],
+  "date": "2026-11-30"
+}

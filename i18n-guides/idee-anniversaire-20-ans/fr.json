@@ -45,11 +45,28 @@
     "btn": "Commencer l'album →"
   },
   "faq": [
-    ["Comment fêter ses 20 ans ?", "À la maison, dans une salle, dans un bar ou dans un gîte entre amis, souvent avec un thème, un quiz et un petit discours."],
-    ["Quel thème pour un anniversaire de 20 ans ?", "Années 2000, soirée blanche, noir et or, casino ou karaoké."],
-    ["Quels jeux prévoir ?", "Un quiz sur la personne fêtée et un « avant/après » avec des photos d'enfance."],
-    ["Comment récupérer les photos des invités ?", "Avec un QR code : chacun envoie photos et vidéos depuis le navigateur dans le même album, et tu peux les valider avant."]
+    [
+      "Comment fêter ses 20 ans ?",
+      "À la maison, dans une salle, dans un bar ou dans un gîte entre amis, souvent avec un thème, un quiz et un petit discours."
+    ],
+    [
+      "Quel thème pour un anniversaire de 20 ans ?",
+      "Années 2000, soirée blanche, noir et or, casino ou karaoké."
+    ],
+    [
+      "Quels jeux prévoir ?",
+      "Un quiz sur la personne fêtée et un « avant/après » avec des photos d'enfance."
+    ],
+    [
+      "Comment récupérer les photos des invités ?",
+      "Avec un QR code : chacun envoie photos et vidéos depuis le navigateur dans le même album, et tu peux les valider avant."
+    ]
   ],
-  "related": ["idee-anniversaire-18-ans", "idee-anniversaire-30-ans", "qr-code-for-photos-at-party"],
+  "related": [
+    "idee-anniversaire-18-ans",
+    "idee-anniversaire-30-ans",
+    "qr-code-for-photos-at-party",
+    "idee-anniversaire-25-ans"
+  ],
   "date": "2026-11-21"
 }
