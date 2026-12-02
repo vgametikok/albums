@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "FR",
+  "query": "cadeau pour mon oncle",
+  "title": "Cadeau pour mon oncle : un album souvenir | Albums.ink",
+  "desc": "Idée cadeau pour votre oncle, pour Noël ou son anniversaire : un album d'histoires avec photos, vidéos et votre voix. Gratuit, dans le navigateur.",
+  "h1": "Cadeau pour mon oncle : des souvenirs plutôt qu'un gadget",
+  "lead": "Google complète « cadeau pour mon oncle » avec « tonton », « Noël », « anniversaire » et « oncle et tante ». Une bouteille ou un gadget, c'est vite trouvé. Mais l'oncle qui vous a appris à pêcher ou emmené à votre premier match sera plus touché par vos souvenirs communs, racontés avec votre voix.",
+  "body": [
+    "## Idées qui plaisent à un tonton",
+    "- <b>Album « Tu te souviens ? » :</b> vacances, repas de famille, premières sorties ensemble.",
+    "- <b>Avec les cousins :</b> chacun enregistre un petit message vocal.",
+    "- <b>Pour un anniversaire rond :</b> un chapitre par décennie, avec des photos de famille anciennes.",
+    "- <b>Petit plus :</b> un produit de sa région préférée ou une sortie ensemble.",
+    "## Des chapitres qui fonctionnent",
+    "1. Quand nous étions petits.",
+    "2. Vacances et fêtes de famille.",
+    "3. Ce que tu nous as appris.",
+    "4. Nos vœux pour toi.",
+    "Sur Albums, vous créez un <b>album d'histoires</b> à partir de photos, vidéos et notes vocales, organisé en chapitres et, si vous le souhaitez, raconté avec votre voix. Les albums sont illimités et restent tant que vous le souhaitez. Les photos gratuites sont enregistrées jusqu'à 2048 px sur le grand côté.",
+    "1. Connectez-vous avec Google et créez un album, par exemple « Pour tonton Patrick ».",
+    "2. Ajoutez photos et vidéos chapitre par chapitre, avec une courte légende.",
+    "3. Enregistrez une note vocale directement dans le navigateur.",
+    "4. Invitez un co-auteur, par exemple votre cousine. Il doit faire partie de vos amis sur Albums.",
+    "5. Choisissez la visibilité : Public, Amis ou Moi seulement. Pour la surprise, utilisez « Amis, sauf… » et excluez votre oncle. Chaque fichier peut avoir sa propre visibilité. « Moi seulement » masque aussi l'album au co-auteur : si quelqu'un vous aide, utilisez « Amis, sauf… ».",
+    "!cta",
+    "## L'offrir",
+    "Regardez-le ensemble sur une tablette au repas de Noël, ou envoyez-lui le lien. Un album public s'ouvre dans le navigateur avec un aperçu de la couverture. « Amis » signifie tous vos amis : pour une seule personne, excluez les autres et vérifiez à nouveau après avoir ajouté de nouveaux amis. Un album « Moi seulement » ne s'ouvre pas par lien. Vous pouvez télécharger tout l'album en un seul fichier ZIP."
+  ],
+  "cta": {
+    "h2": "Créer un album pour votre oncle",
+    "p": "Photos, vidéos et votre voix. Gratuit dans le navigateur.",
+    "btn": "Créer un album d'histoires →"
+  },
+  "cta2": {
+    "h2": "Un nouveau chapitre chaque année",
+    "p": "Les albums restent tant que vous le souhaitez.",
+    "btn": "Commencer gratuitement →"
+  },
+  "faq": [
+    [
+      "Quel cadeau offrir à un oncle qui a tout ?",
+      "Quelque chose de personnel : vos souvenirs communs en album, avec un message vocal."
+    ],
+    [
+      "L'album d'histoires est-il gratuit ?",
+      "Oui. Les albums d'histoires sont gratuits et illimités."
+    ],
+    [
+      "Doit-il créer un compte pour le voir ?",
+      "Pas pour un album public : le lien s'ouvre dans le navigateur."
+    ],
+    [
+      "Les cousins peuvent-ils participer ?",
+      "Oui, avec des messages vocaux. Un co-auteur peut être ajouté s'il fait partie de vos amis."
+    ]
+  ],
+  "related": [
+    "cadeau-pour-ma-tante",
+    "cadeau-pour-parrain",
+    "cadeau-pour-mon-neveu"
+  ],
+  "date": "2026-12-02"
+}

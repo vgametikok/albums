@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "VN",
+  "query": "lễ cưới nhà thờ",
+  "title": "Lễ cưới nhà thờ: chuẩn bị gì và gom ảnh của khách | Albums.ink",
+  "desc": "Chuẩn bị lễ cưới nhà thờ Công giáo: các bước chính, trang phục, lưu ý khi chụp ảnh trong nhà thờ và cách gom toàn bộ ảnh của khách bằng một mã QR.",
+  "h1": "Lễ cưới nhà thờ: những điều cần chuẩn bị",
+  "lead": "Google gợi ý \"lễ cưới nhà thờ\" cùng \"gọi là gì\", \"cô dâu mặc gì\", \"bao lâu\" và \"công giáo\". Với các cặp đôi Công giáo, lễ cưới nhà thờ là thánh lễ hôn phối do linh mục cử hành, thường trước tiệc cưới. Dưới đây là những điểm chính để chuẩn bị và cách gom hết ảnh của người thân sau buổi lễ.",
+  "body": [
+    "## Chuẩn bị trước",
+    "- Liên hệ giáo xứ sớm để đặt ngày và hỏi các giấy tờ, khóa giáo lý hôn nhân cần hoàn thành – mỗi giáo xứ có thể khác nhau.",
+    "- Hỏi nhà thờ quy định về chụp ảnh, quay phim và trang trí trong thánh lễ.",
+    "- Chọn trang phục kín đáo, phù hợp nơi trang nghiêm; nhiều cô dâu chọn váy cưới có tay hoặc khoác thêm voan.",
+    "## Trong ngày lễ",
+    "1. Cô dâu chú rể và hai họ vào nhà thờ.",
+    "2. Thánh lễ hôn phối: trao lời thề hứa và nhẫn cưới.",
+    "3. Chụp ảnh chung với linh mục và gia đình sau lễ, ở sân nhà thờ.",
+    "4. Di chuyển đến tiệc cưới.",
+    "## Gom ảnh của khách bằng một mã QR",
+    "Người thân, bạn bè đều chụp bằng điện thoại, nhưng sau đó ảnh nằm rải rác trong nhiều nhóm chat. Với <b>album sự kiện</b> trên Albums, mọi ảnh về một chỗ:",
+    "1. Tạo album, ví dụ \"Lễ cưới Minh & Thảo\".",
+    "2. In mã QR và đặt ở sân nhà thờ sau lễ hoặc trên bàn tiệc cưới.",
+    "3. Khách quét bằng camera điện thoại và tải ảnh, video lên ngay trên trình duyệt, không cần cài đặt.",
+    "4. Bật <b>\"Tạm giữ ảnh của khách\"</b> để duyệt từng ảnh trước khi hiển thị.",
+    "5. Sau đó tải toàn bộ album về dưới dạng một tệp ZIP.",
+    "Ảnh tải lên khi không đăng nhập sẽ hiển thị ẩn danh. Khách đã đăng nhập còn nhận một bản nháp riêng tư chỉ gồm ảnh của chính họ.",
+    "!cta",
+    "## Bảng giá",
+    "Album sự kiện thanh toán một lần: Small 39,99 USD, Medium 69,99 USD hoặc Large 129,99 USD. Khách dùng miễn phí. Ảnh tối đa 4K; album được lưu 6 tháng kể từ lần tải lên đầu tiên và có thể gia hạn."
+  ],
+  "cta": {
+    "h2": "Tạo album lễ cưới",
+    "p": "Một mã QR, mọi ảnh của khách ở một chỗ.",
+    "btn": "Tạo album sự kiện →"
+  },
+  "cta2": {
+    "h2": "Trọn ngày cưới trong một album",
+    "p": "Mọi người tải lên qua trình duyệt, bạn tải về cả album.",
+    "btn": "Bắt đầu →"
+  },
+  "faq": [
+    [
+      "Lễ cưới nhà thờ gọi là gì?",
+      "Trong Công giáo, đó là thánh lễ hôn phối do linh mục cử hành."
+    ],
+    [
+      "Có được chụp ảnh trong nhà thờ không?",
+      "Tùy quy định của từng giáo xứ, nên hỏi trước khi làm lễ."
+    ],
+    [
+      "Khách có cần cài ứng dụng để gửi ảnh không?",
+      "Không. Khách quét mã QR và tải lên qua trình duyệt."
+    ],
+    [
+      "Ảnh được lưu bao lâu?",
+      "6 tháng kể từ lần tải lên đầu tiên, có thể gia hạn."
+    ]
+  ],
+  "related": [
+    "le-thanh-hon",
+    "le-vu-quy",
+    "anh-dam-hoi"
+  ],
+  "date": "2026-12-02"
+}

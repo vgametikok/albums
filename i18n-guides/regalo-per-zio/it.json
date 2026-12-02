@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "IT",
+  "query": "regalo per zio",
+  "title": "Regalo per zio: un album di ricordi con la tua voce | Albums.ink",
+  "desc": "Un regalo per lo zio, per Natale o per un compleanno importante: un album di storie con foto, video e la tua voce. Gratis, dal browser.",
+  "h1": "Regalo per lo zio: ricordi invece dell'ennesima cravatta",
+  "lead": "Su Google \"regalo per zio\" si completa con \"80 anni\", \"50 anni\", \"natale\", \"da nipote\" e \"giovane\". Una bottiglia o una cravatta si trovano in cinque minuti. Lo zio che ti portava allo stadio o al mare, però, si emozionerà di più davanti ai ricordi che avete in comune, raccontati con la tua voce.",
+  "body": [
+    "## Idee che funzionano",
+    "- <b>Album \"Ti ricordi?\":</b> estati al mare, pranzi della domenica, la prima partita insieme.",
+    "- <b>Dai nipoti:</b> ognuno registra un breve messaggio vocale.",
+    "- <b>Per un compleanno tondo:</b> un capitolo per ogni decennio, con le foto di famiglia.",
+    "- <b>Un piccolo extra:</b> un prodotto tipico che ama o un pranzo insieme.",
+    "## Capitoli consigliati",
+    "1. Quando eravamo piccoli.",
+    "2. Vacanze e feste in famiglia.",
+    "3. Quello che ci hai insegnato.",
+    "4. I nostri auguri per te.",
+    "Su Albums crei un <b>album di storie</b> con foto, video e note vocali, diviso in capitoli e, se vuoi, narrato con la tua voce. Gli album sono illimitati e restano finché vuoi. Le foto gratuite vengono salvate fino a 2048 px sul lato lungo.",
+    "1. Accedi con Google e crea un album, ad esempio \"Per zio Franco, 70 anni\".",
+    "2. Aggiungi foto e video capitolo per capitolo, con una breve didascalia.",
+    "3. Registra una nota vocale direttamente dal browser.",
+    "4. Invita un coautore, ad esempio tua cugina. Deve essere tra i tuoi amici su Albums.",
+    "5. Scegli la visibilità: Pubblico, Amici o Solo io. Per la sorpresa usa \"Amici, tranne…\" ed escludi lo zio. Ogni file può avere anche una visibilità propria. \"Solo io\" nasconde l'album anche al coautore: se qualcuno ti aiuta, usa \"Amici, tranne…\".",
+    "!cta",
+    "## Come regalarlo",
+    "Guardatelo insieme sul tablet al pranzo di Natale o mandagli il link. Un album pubblico si apre nel browser con l'anteprima della copertina. \"Amici\" significa tutti i tuoi amici: per mostrarlo a una sola persona escludi gli altri e ricontrolla dopo aver aggiunto nuovi amici. Un album \"Solo io\" non si apre tramite link. Puoi scaricare l'intero album in un unico file ZIP."
+  ],
+  "cta": {
+    "h2": "Crea un album per lo zio",
+    "p": "Foto, video e la tua voce. Gratis nel browser.",
+    "btn": "Crea un album di storie →"
+  },
+  "cta2": {
+    "h2": "Un nuovo capitolo ogni anno",
+    "p": "Gli album restano finché vuoi.",
+    "btn": "Inizia gratis →"
+  },
+  "faq": [
+    [
+      "Cosa regalare a uno zio che ha tutto?",
+      "Qualcosa di personale: i vostri ricordi in un album, con un tuo messaggio vocale."
+    ],
+    [
+      "L'album di storie è gratis?",
+      "Sì. Gli album di storie sono gratuiti e illimitati."
+    ],
+    [
+      "Lo zio deve avere un account per vederlo?",
+      "Per un album pubblico no: il link si apre nel browser."
+    ],
+    [
+      "I cugini possono partecipare?",
+      "Sì, con messaggi vocali. Un coautore può modificare l'album se è tra i tuoi amici."
+    ]
+  ],
+  "related": [
+    "regalo-per-zia",
+    "regalo-per-nonno",
+    "regalo-per-nipote"
+  ],
+  "date": "2026-12-02"
+}

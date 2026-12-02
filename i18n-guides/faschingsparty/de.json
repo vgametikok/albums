@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "AT",
+  "query": "faschingsparty",
+  "title": "Faschingsparty: Motto-Ideen & Fotos | Albums.ink",
+  "desc": "Faschingsparty zu Hause oder im Verein planen: Motto-Ideen, Krapfen, Spiele für Kinder und Erwachsene – und alle Fotos der Gäste per QR-Code in einem Album.",
+  "h1": "Faschingsparty: Motto, Ablauf und alle Fotos",
+  "lead": "In Österreich ergänzt Google «Faschingsparty» mit «2027», «Motto», «Kinder» und «für Erwachsene». Die Faschingszeit endet mit dem Faschingsdienstag, davor wird verkleidet gefeiert – zu Hause, im Verein, im Kindergarten oder in der Firma. So planen Sie die Feier und sammeln danach alle Bilder.",
+  "body": [
+    "## Motto-Ideen",
+    "- <b>Zeitreise:</b> 80er, 90er oder Wiener Kaffeehaus um 1900.",
+    "- <b>Film und Serien:</b> jede Person kommt als Figur aus ihrem Lieblingsfilm.",
+    "- <b>Bauernhof oder Märchen</b> – gut für Kinder.",
+    "- <b>Ein Farbmotto</b>, z. B. alles in Rot: einfach, auch ohne gekauftes Kostüm.",
+    "## Essen und Trinken",
+    "- Faschingskrapfen gehören dazu – vom Bäcker oder selbst gemacht.",
+    "- Brötchen, Würstel und ein Topf Gulaschsuppe für den späten Abend.",
+    "- Für Kinder Saft und Popcorn, für Erwachsene vielleicht ein Glühmost oder Punsch.",
+    "## Spiele",
+    "- Kostümprämierung: lustigstes, kreativstes, aufwendigstes Kostüm.",
+    "- Reise nach Jerusalem und Luftballontanz für die Kleinen.",
+    "- «Wer bin ich?» mit Zetteln auf der Stirn für Erwachsene.",
+    "## Alle Fotos mit einem QR-Code",
+    "Bei einer Verkleidungsparty fotografiert jede und jeder – nur landen die Bilder in zehn verschiedenen Chats. Mit einem <b>Event-Album</b> auf Albums ist alles an einem Ort:",
+    "1. Ein Album anlegen, z. B. «Fasching 2027 bei Huber».",
+    "2. Den QR-Code ausdrucken und neben das Buffet hängen.",
+    "3. Gäste scannen mit der Handykamera und laden Fotos und Videos im Browser hoch – ohne Installation.",
+    "4. Mit <b>«Gästefotos zurückhalten»</b> geben Sie Uploads vor dem Erscheinen frei.",
+    "5. Danach laden Sie das ganze Album als eine ZIP-Datei herunter.",
+    "Uploads ohne Anmeldung erscheinen anonym. Angemeldete Gäste erhalten zusätzlich einen privaten Entwurf nur mit ihren eigenen Uploads.",
+    "!cta",
+    "## Preise",
+    "Ein Event-Album ist ein Einmalkauf: Small 39,99 USD, Medium 69,99 USD oder Large 129,99 USD. Für Gäste kostenlos. Fotos bis 4K; das Album wird 6 Monate ab dem ersten Upload gespeichert und kann verlängert werden."
+  ],
+  "cta": {
+    "h2": "Album für die Faschingsparty",
+    "p": "Ein QR-Code, alle Kostüme in einem Album.",
+    "btn": "Event-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Die ganze Party in Bildern",
+    "p": "Alle laden im Browser hoch, Sie laden das ganze Album herunter.",
+    "btn": "Jetzt starten →"
+  },
+  "faq": [
+    [
+      "Welches Motto passt zur Faschingsparty?",
+      "Beliebt sind Zeitreisen wie die 80er, Film und Serien oder ein einfaches Farbmotto."
+    ],
+    [
+      "Was isst man auf einer Faschingsparty?",
+      "Faschingskrapfen, dazu Würstel, Brötchen oder eine Gulaschsuppe."
+    ],
+    [
+      "Müssen Gäste etwas installieren?",
+      "Nein. Sie scannen den QR-Code und laden im Browser hoch."
+    ],
+    [
+      "Wie lange bleiben die Fotos gespeichert?",
+      "6 Monate ab dem ersten Upload, verlängerbar."
+    ]
+  ],
+  "related": [
+    "silvesterparty-ideen",
+    "kindergeburtstag-ideen",
+    "weihnachtsfeier-ideen"
+  ],
+  "date": "2026-12-02"
+}

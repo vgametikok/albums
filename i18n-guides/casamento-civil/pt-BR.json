@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "casamento civil",
+  "title": "Casamento civil: ideias para a cerimônia e a comemoração | Albums.ink",
+  "desc": "Casamento civil no cartório ou com celebração em outro local: ideias para comemorar com a família e reunir as fotos de todos os convidados com um QR code.",
+  "h1": "Casamento civil: como comemorar o dia",
+  "lead": "No Brasil, o Google completa \"casamento civil\" com \"valor\", \"gratuito\", \"com efeito religioso\", \"no cartório\" e \"como funciona\". Muitos casais fazem só o civil, com um almoço para os mais próximos, ou o civil antes da festa. Documentos, prazos e custos dependem do cartório e do estado: confirme direto com o cartório de registro civil. Aqui vão ideias para o dia e para juntar todas as fotos.",
+  "body": [
+    "## Onde celebrar",
+    "- No próprio cartório, com poucos convidados.",
+    "- Com celebração em outro local, como um restaurante, um sítio ou a casa da família, se o cartório oferecer essa opção.",
+    "- Cerimônia rápida e depois almoço ou jantar com a família.",
+    "## Ideias para deixar especial",
+    "- Algumas palavras das testemunhas ou dos pais.",
+    "- Um brinde logo na saída do cartório.",
+    "- Bolo pequeno e mesa de doces no lugar de uma festa completa.",
+    "- Uma playlist com as músicas do casal.",
+    "## Todas as fotos com um QR code",
+    "Cada convidado tira fotos com o próprio celular e depois elas ficam espalhadas nos grupos. Com um <b>álbum de evento</b> no Albums, tudo fica num lugar só:",
+    "1. Crie um álbum, por exemplo \"Civil da Júlia e do Rafael\".",
+    "2. Imprima o QR code e coloque nas mesas do almoço.",
+    "3. Os convidados escaneiam com a câmera do celular e enviam fotos e vídeos pelo navegador, sem instalar nada.",
+    "4. Com <b>\"Reter fotos dos convidados\"</b>, você aprova cada envio antes de aparecer.",
+    "5. Depois, você baixa o álbum inteiro em um único arquivo ZIP.",
+    "Envios feitos sem login aparecem como anônimos. Convidados que entram na conta recebem também um rascunho privado só com os próprios envios.",
+    "!cta",
+    "## Preços",
+    "O álbum de evento é uma compra única: Small US$ 39,99, Medium US$ 69,99 ou Large US$ 129,99. Grátis para os convidados. Fotos em até 4K; o álbum fica guardado por 6 meses a partir do primeiro envio e pode ser estendido."
+  ],
+  "cta": {
+    "h2": "Crie o álbum do seu casamento civil",
+    "p": "Um QR code e todas as fotos num lugar só.",
+    "btn": "Criar álbum de evento →"
+  },
+  "cta2": {
+    "h2": "O dia do civil num só álbum",
+    "p": "Todos enviam pelo navegador, você baixa o álbum inteiro.",
+    "btn": "Começar →"
+  },
+  "faq": [
+    [
+      "Como comemorar um casamento civil simples?",
+      "Com um brinde na saída, algumas palavras dos pais e um almoço com os mais próximos."
+    ],
+    [
+      "Onde pode ser feito o casamento civil?",
+      "No cartório ou, quando o cartório oferece, com celebração em outro local."
+    ],
+    [
+      "Os convidados precisam de aplicativo para enviar fotos?",
+      "Não. Eles escaneiam o QR code e enviam pelo navegador."
+    ],
+    [
+      "Por quanto tempo as fotos ficam guardadas?",
+      "6 meses a partir do primeiro envio, com opção de estender."
+    ]
+  ],
+  "related": [
+    "festa-de-noivado",
+    "cha-de-panela",
+    "renovacao-de-votos"
+  ],
+  "date": "2026-12-02"
+}

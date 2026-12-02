@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "MX",
+  "query": "boda civil",
+  "title": "Boda civil: ideas para la ceremonia y la fiesta | Albums.ink",
+  "desc": "Ideas para una boda civil sencilla en México: ceremonia en el Registro Civil o con juez en el lugar, comida con la familia y todas las fotos de los invitados con un código QR.",
+  "h1": "Boda civil sencilla: ideas para el día y la fiesta",
+  "lead": "En México, Google completa «boda civil» con «requisitos», «precio», «sencilla», «vestidos» y ciudades como CDMX, Puebla o Querétaro. Muchas parejas hacen el civil antes de la boda religiosa, o solo el civil con una comida para los más cercanos. Los requisitos y costos cambian según el estado: consúltalos en el Registro Civil de tu municipio. Aquí van ideas para el día y para juntar todas las fotos.",
+  "body": [
+    "## Dónde celebrarla",
+    "- En el juzgado del Registro Civil, con pocos invitados.",
+    "- Con juez a domicilio: en un jardín, una terraza o en casa.",
+    "- Ceremonia corta y después comida en un restaurante o en casa de los papás.",
+    "## Ideas para que se sienta especial",
+    "- Unas palabras de los testigos o de los papás.",
+    "- Un brindis con la familia justo al salir.",
+    "- Mesa de postres o pastel pequeño en lugar de un banquete completo.",
+    "- Una playlist con las canciones de la pareja.",
+    "## Todas las fotos con un código QR",
+    "Tíos, primos y amigos toman fotos con su celular y luego nadie las comparte. Con un <b>álbum de evento</b> en Albums todo queda en un solo lugar:",
+    "1. Crea un álbum, por ejemplo «Civil de Ana y Luis».",
+    "2. Imprime el código QR y ponlo en las mesas de la comida.",
+    "3. Los invitados escanean con la cámara del celular y suben fotos y videos desde el navegador, sin instalar nada.",
+    "4. Con <b>«Retener las fotos de los invitados»</b> apruebas cada foto antes de que aparezca.",
+    "5. Al final descargas el álbum completo en un solo archivo ZIP.",
+    "Las fotos subidas sin iniciar sesión aparecen de forma anónima. Los invitados que inician sesión reciben además un borrador privado solo con lo que ellos subieron.",
+    "!cta",
+    "## Precios",
+    "El álbum de evento es un pago único: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis para los invitados. Fotos hasta 4K; el álbum se guarda 6 meses desde la primera subida y se puede extender."
+  ],
+  "cta": {
+    "h2": "Crea el álbum de tu boda civil",
+    "p": "Un código QR y todas las fotos en un solo lugar.",
+    "btn": "Crear álbum de evento →"
+  },
+  "cta2": {
+    "h2": "El día del civil en un solo álbum",
+    "p": "Todos suben desde el navegador y tú descargas el álbum completo.",
+    "btn": "Empezar →"
+  },
+  "faq": [
+    [
+      "¿Cómo hacer especial una boda civil sencilla?",
+      "Con unas palabras de los testigos o los papás, un brindis y una comida con los más cercanos."
+    ],
+    [
+      "¿Dónde se puede hacer la boda civil?",
+      "En el juzgado del Registro Civil o con juez a domicilio, según las reglas de tu estado."
+    ],
+    [
+      "¿Los invitados tienen que instalar algo para subir fotos?",
+      "No. Escanean el código QR y suben desde el navegador."
+    ],
+    [
+      "¿Cuánto tiempo se guardan las fotos?",
+      "6 meses desde la primera subida, y se puede extender."
+    ]
+  ],
+  "related": [
+    "despedida-de-soltera",
+    "bodas-de-plata",
+    "collect-wedding-photos-from-guests"
+  ],
+  "date": "2026-12-02"
+}

@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "query": "presente para amigo",
+  "title": "Presente para amigo: um álbum de histórias da amizade | Albums.ink",
+  "desc": "Presente para amigo homem, de aniversário ou de Natal: um álbum de histórias com fotos, vídeos e a sua voz. Grátis, direto no navegador.",
+  "h1": "Presente para amigo: a história de vocês em um álbum",
+  "lead": "O Google completa \"presente para amigo\" com \"homem\", \"secreto\" e \"oculto\". Camiseta de time e caneca resolvem, mas o que um amigo de verdade guarda são as histórias: a viagem que deu errado, o churrasco que virou tradição, os anos de escola. Um álbum de histórias com a sua voz transforma isso em presente.",
+  "body": [
+    "## Ideias para o álbum",
+    "- <b>\"Lembra?\":</b> as melhores histórias da amizade, uma por capítulo.",
+    "- <b>Com a galera:</b> cada amigo grava um áudio curto.",
+    "- <b>Aniversário redondo:</b> um capítulo para cada fase, da escola até hoje.",
+    "- <b>Um extra:</b> ingresso para o jogo do time dele ou um churrasco por sua conta.",
+    "## Capítulos que funcionam",
+    "1. Como a gente se conheceu.",
+    "2. Viagens e roubadas.",
+    "3. Os momentos em que você estava lá.",
+    "4. O que eu desejo pra você.",
+    "No Albums você cria um <b>álbum de histórias</b> com fotos, vídeos e áudios, organizado em capítulos e, se quiser, narrado com a sua voz. Os álbuns são ilimitados e ficam pelo tempo que você quiser. Fotos gratuitas são salvas com até 2048 px no lado maior.",
+    "1. Entre com o Google e crie um álbum, por exemplo \"Pro Thiago, 30 anos\".",
+    "2. Adicione fotos e vídeos capítulo por capítulo, com uma legenda curta.",
+    "3. Grave um áudio direto no navegador.",
+    "4. Convide um coautor, por exemplo outro amigo da turma. Ele precisa estar na sua lista de amigos do Albums.",
+    "5. Escolha a visibilidade: Público, Amigos ou Só eu. Para fazer surpresa, use \"Amigos, exceto…\" e exclua o aniversariante. Cada arquivo também pode ter a própria visibilidade. \"Só eu\" esconde o álbum até do coautor: se alguém estiver ajudando, use \"Amigos, exceto…\".",
+    "!cta",
+    "## Como entregar",
+    "Assistam juntos no tablet ou mande o link. Um álbum público abre no navegador com prévia da capa. \"Amigos\" significa todos os seus amigos: para mostrar só para uma pessoa, exclua os outros e confira de novo depois de adicionar novos amigos. Um álbum \"Só eu\" não abre pelo link. Você pode baixar o álbum inteiro em um único arquivo ZIP."
+  ],
+  "cta": {
+    "h2": "Crie um álbum para o seu amigo",
+    "p": "Fotos, vídeos e a sua voz. Grátis no navegador.",
+    "btn": "Criar álbum de histórias →"
+  },
+  "cta2": {
+    "h2": "Um capítulo novo todo ano",
+    "p": "Os álbuns ficam pelo tempo que você quiser.",
+    "btn": "Começar grátis →"
+  },
+  "faq": [
+    [
+      "Qual presente dar para um amigo homem?",
+      "Algo pessoal: um álbum com as histórias de vocês e um áudio seu."
+    ],
+    [
+      "O álbum de histórias é grátis?",
+      "Sim. Álbuns de histórias são grátis e ilimitados."
+    ],
+    [
+      "Ele precisa de conta para ver?",
+      "Se o álbum for público, não: o link abre no navegador."
+    ],
+    [
+      "Outros amigos podem participar?",
+      "Sim, com áudios. E um coautor pode editar, desde que esteja na sua lista de amigos."
+    ]
+  ],
+  "related": [
+    "presente-para-melhor-amiga",
+    "presente-para-irmao",
+    "amigo-secreto"
+  ],
+  "date": "2026-12-02"
+}

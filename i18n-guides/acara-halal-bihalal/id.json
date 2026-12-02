@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ID",
+  "query": "acara halal bihalal keluarga",
+  "title": "Acara Halal Bihalal Keluarga: Susunan Acara & Foto Bersama | Albums.ink",
+  "desc": "Ide acara halal bihalal keluarga besar, kantor, atau RT setelah Idulfitri: susunan acara, hidangan, dan cara mengumpulkan semua foto tamu dengan satu kode QR.",
+  "h1": "Acara Halal Bihalal Keluarga: Susunan Acara dan Foto Tamu",
+  "lead": "Di Google, \"acara halal bihalal\" dilengkapi dengan \"keluarga\", \"keluarga besar\", \"di sekolah\", \"RT\", \"yang menarik\", dan \"seru\". Halal bihalal adalah silaturahmi setelah Idulfitri untuk saling bermaafan, biasanya digelar oleh keluarga besar, kantor, sekolah, atau warga. Berikut ide susunan acara dan cara mengumpulkan semua foto setelahnya.",
+  "body": [
+    "## Contoh susunan acara",
+    "1. Pembukaan oleh pembawa acara dan pembacaan ayat suci Al-Qur'an.",
+    "2. Sambutan dari sesepuh keluarga atau ketua panitia.",
+    "3. Tausiyah singkat tentang makna saling memaafkan.",
+    "4. Sesi bersalaman dan bermaafan.",
+    "5. Makan bersama dan foto keluarga besar.",
+    "## Ide agar lebih berkesan",
+    "- Hidangan khas Lebaran: ketupat, opor ayam, rendang, dan kue kering.",
+    "- Perkenalan anggota keluarga baru: menantu, cucu yang baru lahir.",
+    "- Permainan untuk anak-anak dan sesi berbagi cerita dari para sesepuh.",
+    "## Semua foto tamu dengan satu kode QR",
+    "Semua orang memotret dengan HP masing-masing, lalu fotonya tersebar di banyak grup WhatsApp. Dengan <b>album acara</b> di Albums, semua foto terkumpul di satu tempat:",
+    "1. Buat album, misalnya \"Halal Bihalal Keluarga Besar Pak Harun\".",
+    "2. Cetak kode QR dan letakkan di meja prasmanan atau meja tamu.",
+    "3. Tamu memindai dengan kamera HP lalu mengunggah foto dan video lewat browser, tanpa instal aplikasi.",
+    "4. Aktifkan <b>\"Tahan foto tamu\"</b> untuk menyetujui setiap unggahan sebelum tampil.",
+    "5. Setelah acara, unduh seluruh album sebagai satu file ZIP.",
+    "Unggahan tanpa login tampil secara anonim. Tamu yang login juga mendapat salinan draf pribadi berisi unggahan mereka sendiri.",
+    "!cta",
+    "## Harga",
+    "Album acara dibeli sekali: Small 39,99 USD, Medium 69,99 USD, atau Large 129,99 USD. Gratis untuk tamu. Foto hingga 4K; album disimpan 6 bulan sejak unggahan pertama dan bisa diperpanjang."
+  ],
+  "cta": {
+    "h2": "Buat album halal bihalal",
+    "p": "Satu kode QR, semua foto keluarga di satu tempat.",
+    "btn": "Buat album acara →"
+  },
+  "cta2": {
+    "h2": "Silaturahmi dalam satu album",
+    "p": "Semua mengunggah lewat browser, Anda mengunduh seluruh album.",
+    "btn": "Mulai sekarang →"
+  },
+  "faq": [
+    [
+      "Apa saja susunan acara halal bihalal keluarga?",
+      "Pembukaan, sambutan sesepuh, tausiyah singkat, bersalaman, lalu makan bersama."
+    ],
+    [
+      "Hidangan apa yang cocok untuk halal bihalal?",
+      "Ketupat, opor ayam, rendang, dan kue kering khas Lebaran."
+    ],
+    [
+      "Apakah tamu perlu instal aplikasi?",
+      "Tidak. Tamu memindai kode QR dan mengunggah lewat browser."
+    ],
+    [
+      "Berapa lama foto disimpan?",
+      "6 bulan sejak unggahan pertama, dan bisa diperpanjang."
+    ]
+  ],
+  "related": [
+    "arisan-keluarga",
+    "acara-reuni-sekolah",
+    "acara-gathering-kantor"
+  ],
+  "date": "2026-12-02"
+}

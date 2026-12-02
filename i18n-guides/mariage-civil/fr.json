@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CH",
+  "query": "mariage civil suisse",
+  "title": "Mariage civil en Suisse : idées et photos | Albums.ink",
+  "desc": "Mariage civil en Suisse : cérémonie à l'état civil, apéro avec les proches, idées simples – et toutes les photos des invités réunies grâce à un QR code.",
+  "h1": "Mariage civil : idées pour la cérémonie et l'apéro",
+  "lead": "En Suisse romande, Google complète « mariage civil » avec Vaud, Fribourg, Valais, Genève, Lausanne ou Sion. En Suisse, le mariage civil a toujours lieu avant une éventuelle cérémonie religieuse : beaucoup de couples le célèbrent à part, avec un apéro ou un repas pour les proches. Voici des idées pour la journée et pour réunir toutes les photos.",
+  "body": [
+    "## Le déroulement en bref",
+    "1. Cérémonie à l'office de l'état civil, souvent courte, avec un nombre de places limité – renseignez-vous auprès de votre office.",
+    "2. Photo de groupe devant le bâtiment.",
+    "3. Apéro sur une terrasse, dans un carnotzet ou chez les parents.",
+    "4. Repas avec la famille proche, ou fête plus grande plus tard dans l'année.",
+    "## Idées pour la journée",
+    "- Un mot des parents ou des amis à l'apéro.",
+    "- Un vin de la région et quelques spécialités locales.",
+    "- Un livre d'or où chacun laisse un mot pour le couple.",
+    "## Toutes les photos avec un QR code",
+    "Chaque invité prend des photos avec son téléphone, et elles restent souvent dans les conversations. Avec un <b>album d'événement</b> sur Albums, tout se retrouve au même endroit :",
+    "1. Créez un album, par exemple « Mariage civil Léa & Marc ».",
+    "2. Imprimez le QR code et posez-le sur les tables de l'apéro.",
+    "3. Les invités scannent avec l'appareil photo du téléphone et ajoutent photos et vidéos dans le navigateur, sans rien installer.",
+    "4. Avec <b>« Retenir les photos des invités »</b>, vous validez chaque envoi avant qu'il apparaisse.",
+    "5. Ensuite, vous téléchargez tout l'album en un seul fichier ZIP.",
+    "Les envois sans connexion apparaissent de façon anonyme. Les invités connectés reçoivent en plus un brouillon privé avec uniquement leurs propres envois.",
+    "!cta",
+    "## Tarifs",
+    "L'album d'événement est un achat unique : Small 39,99 USD, Medium 69,99 USD ou Large 129,99 USD. Gratuit pour les invités. Photos jusqu'en 4K ; l'album est conservé 6 mois après le premier envoi, avec prolongation possible."
+  ],
+  "cta": {
+    "h2": "Créer l'album du mariage civil",
+    "p": "Un QR code, toutes les photos au même endroit.",
+    "btn": "Créer un album d'événement →"
+  },
+  "cta2": {
+    "h2": "La journée en images",
+    "p": "Chacun ajoute ses photos dans le navigateur, vous téléchargez tout l'album.",
+    "btn": "Commencer →"
+  },
+  "faq": [
+    [
+      "Le mariage civil est-il obligatoire avant le mariage religieux en Suisse ?",
+      "Oui. En Suisse, le mariage civil précède toujours une éventuelle cérémonie religieuse."
+    ],
+    [
+      "Comment fêter un mariage civil simple ?",
+      "Un apéro avec les proches, un mot des parents et un repas en petit comité suffisent."
+    ],
+    [
+      "Les invités doivent-ils installer une application ?",
+      "Non. Ils scannent le QR code et ajoutent leurs photos dans le navigateur."
+    ],
+    [
+      "Combien de temps les photos sont-elles conservées ?",
+      "6 mois après le premier envoi, avec prolongation possible."
+    ]
+  ],
+  "related": [
+    "apero-de-mariage",
+    "fete-de-fiancailles",
+    "collect-wedding-photos-from-guests"
+  ],
+  "date": "2026-12-02"
+}

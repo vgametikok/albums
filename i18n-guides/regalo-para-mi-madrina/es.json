@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "AR",
+  "query": "regalo para mi madrina",
+  "title": "Regalo para mi madrina: un álbum con su voz y la tuya | Albums.ink",
+  "desc": "Ideas de regalo para tu madrina, para su cumpleaños o para Navidad: un álbum de historias con fotos, videos y tu voz. Gratis, desde el navegador.",
+  "h1": "Regalo para mi madrina: algo que no se compra",
+  "lead": "En Argentina, Google completa «regalo para mi madrina» con «de cumpleaños», «de bautismo», «de confirmación» y «original». La madrina estuvo en tu bautismo, en tus cumpleaños y en las fotos de cada etapa. Un regalo original para ella es devolverle esa historia: las fotos juntas, los videos de la familia y unas palabras tuyas grabadas con tu voz.",
+  "body": [
+    "## Ideas que le van a llegar",
+    "- <b>«Nuestra historia»:</b> desde tu bautismo hasta hoy.",
+    "- <b>Para su cumpleaños:</b> un capítulo por cada etapa de tu vida en la que estuvo.",
+    "- <b>Con la familia:</b> tus viejos y tus hermanos suman un mensaje de voz.",
+    "- <b>Un detalle extra:</b> un almuerzo juntos o unas medialunas con mate para verlo en su casa.",
+    "## Capítulos que funcionan",
+    "1. El día de mi bautismo.",
+    "2. Cumpleaños y fiestas en familia.",
+    "3. Lo que aprendí de vos.",
+    "4. Lo que te deseo.",
+    "En Albums creás un <b>álbum de historias</b> con fotos, videos y notas de voz, ordenado en capítulos y, si querés, narrado con tu voz. Los álbumes son ilimitados y se quedan todo el tiempo que quieras. Las fotos gratuitas se guardan hasta 2048 px en el lado largo.",
+    "1. Entrá con Google y creá un álbum, por ejemplo «Para mi madrina Silvia».",
+    "2. Agregá fotos y videos capítulo por capítulo, con una frase corta en cada uno.",
+    "3. Grabá una nota de voz desde el navegador.",
+    "4. Invitá a una persona como coautora, por ejemplo tu mamá. Tiene que estar en tu lista de amigos de Albums.",
+    "5. Elegí la visibilidad: Público, Amigos o Solo yo. Para la sorpresa, usá «Amigos, excepto…» y excluí a tu madrina. Cada archivo puede tener su propia visibilidad. «Solo yo» oculta el álbum también a la coautora: si alguien te ayuda, usá «Amigos, excepto…».",
+    "!cta",
+    "## Cómo dárselo",
+    "Mírenlo juntos en la tablet o mandale el enlace. Un álbum público se abre en el navegador con vista previa de la portada. «Amigos» significa todos tus amigos: para que lo vea una sola persona, excluí al resto y revisalo cuando agregues amigos nuevos. Un álbum en «Solo yo» no se puede abrir por enlace. Podés descargar el álbum completo en un solo archivo ZIP."
+  ],
+  "cta": {
+    "h2": "Creá un álbum para tu madrina",
+    "p": "Fotos, videos y tu voz. Gratis en el navegador.",
+    "btn": "Crear álbum de historias →"
+  },
+  "cta2": {
+    "h2": "Un capítulo nuevo cada año",
+    "p": "Los álbumes se quedan todo el tiempo que quieras.",
+    "btn": "Empezar gratis →"
+  },
+  "faq": [
+    [
+      "¿Qué le puedo regalar a mi madrina?",
+      "Algo personal: un álbum con la historia que comparten y un mensaje de voz tuyo."
+    ],
+    [
+      "¿El álbum de historias es gratis?",
+      "Sí. Los álbumes de historias son gratis e ilimitados."
+    ],
+    [
+      "¿Necesita una cuenta para verlo?",
+      "Si el álbum es público, no: el enlace se abre en el navegador."
+    ],
+    [
+      "¿Puede ayudarme alguien de la familia?",
+      "Sí. Podés sumar una persona como coautora, que esté en tu lista de amigos."
+    ]
+  ],
+  "related": [
+    "regalo-para-mi-ahijada",
+    "regalo-para-mi-tia",
+    "regalo-para-mi-abuela"
+  ],
+  "date": "2026-12-02"
+}

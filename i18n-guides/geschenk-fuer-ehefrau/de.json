@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "DE",
+  "query": "geschenk für ehefrau",
+  "title": "Geschenk für Ehefrau: Album mit Ihrer Stimme | Albums.ink",
+  "desc": "Persönliches Geschenk für die Ehefrau – zum Geburtstag, zu Weihnachten oder zum Hochzeitstag: ein Story-Album mit Fotos, Videos und Ihrer Stimme. Kostenlos.",
+  "h1": "Geschenk für die Ehefrau: Ihre gemeinsame Geschichte",
+  "lead": "Google ergänzt «Geschenk für Ehefrau» mit «Geburtstag», «zu Weihnachten», «zum 40. Geburtstag» und «zur Silberhochzeit». Schmuck und Gutscheine sind schnell gekauft. Was Ihre Frau sonst nirgends bekommt: Ihre gemeinsamen Jahre, erzählt von Ihnen – mit Fotos, Videos und Ihrer eigenen Stimme.",
+  "body": [
+    "## Ideen für das Album",
+    "- <b>Unsere Geschichte:</b> vom ersten Treffen bis heute.",
+    "- <b>Zum runden Geburtstag:</b> ein Kapitel pro Jahrzehnt, auch mit Fotos aus ihrer Kindheit.",
+    "- <b>Mit den Kindern:</b> jedes Kind nimmt eine kurze Sprachnachricht für Mama auf.",
+    "- <b>Kleines Extra:</b> dazu ein gemeinsamer Abend oder ein Wochenende zu zweit.",
+    "## Kapitel, die funktionieren",
+    "1. Wie alles anfing.",
+    "2. Hochzeit und erste Wohnung.",
+    "3. Urlaube und Alltag.",
+    "4. Was ich an dir liebe.",
+    "Auf Albums erstellen Sie ein <b>Story-Album</b> aus Fotos, Videos und Sprachnachrichten, gegliedert in Kapitel und auf Wunsch mit Ihrer Stimme vertont. Alben sind unbegrenzt und bleiben, solange Sie möchten. Kostenlose Fotos werden mit bis zu 2048 px an der langen Seite gespeichert.",
+    "1. Mit Google anmelden und ein Album anlegen, z. B. «Für Anna – 15 Jahre wir».",
+    "2. Kapitel für Kapitel Fotos und Videos hinzufügen und kurz beschreiben.",
+    "3. Eine Sprachnachricht direkt im Browser aufnehmen.",
+    "4. Eine Mitautorin oder einen Mitautor einladen, z. B. die beste Freundin Ihrer Frau – sie muss bei Albums in Ihrer Freundesliste sein.",
+    "5. Sichtbarkeit wählen: Öffentlich, Freunde oder Nur ich. Für die Überraschung «Freunde, außer…» nutzen und Ihre Frau ausschließen. Einzelne Dateien können eine eigene Sichtbarkeit haben. «Nur ich» blendet das Album auch vor der Mitautorin aus – wenn jemand mitarbeitet, «Freunde, außer…» nutzen.",
+    "!cta",
+    "## Übergeben",
+    "Gemeinsam auf dem Sofa ansehen oder den Link schicken. Ein öffentliches Album öffnet sich im Browser mit Titelbild-Vorschau. «Freunde» bedeutet alle Ihre Freunde – für nur eine Person die anderen ausschließen und nach neuen Freundschaften erneut prüfen. Ein Album mit «Nur ich» lässt sich nicht per Link öffnen. Das ganze Album können Sie als eine ZIP-Datei herunterladen."
+  ],
+  "cta": {
+    "h2": "Album für Ihre Frau erstellen",
+    "p": "Fotos, Videos und Ihre Stimme. Kostenlos im Browser.",
+    "btn": "Story-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Jedes Jahr ein neues Kapitel",
+    "p": "Alben bleiben, solange Sie möchten.",
+    "btn": "Kostenlos starten →"
+  },
+  "faq": [
+    [
+      "Was schenke ich meiner Frau, die alles hat?",
+      "Etwas Persönliches: Ihre gemeinsamen Jahre als Album, mit einer Sprachnachricht von Ihnen."
+    ],
+    [
+      "Ist das Story-Album kostenlos?",
+      "Ja. Story-Alben sind kostenlos und unbegrenzt."
+    ],
+    [
+      "Kann ich es heimlich vorbereiten?",
+      "Ja. Mit «Freunde, außer…» schließen Sie Ihre Frau aus, bis Sie es zeigen."
+    ],
+    [
+      "Können die Kinder mitmachen?",
+      "Ja, mit Sprachnachrichten. Als Mitautor ist eine Person möglich, die in Ihrer Freundesliste ist."
+    ]
+  ],
+  "related": [
+    "geschenk-hochzeitstag",
+    "geschenk-fuer-ehemann",
+    "fotoalbum-fuer-freundin"
+  ],
+  "date": "2026-12-02"
+}
