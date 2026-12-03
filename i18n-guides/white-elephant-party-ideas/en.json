@@ -1,0 +1,69 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "US",
+  "query": "white elephant party ideas",
+  "title": "White Elephant Party Ideas: Rules, Themes & Photos | Albums.ink",
+  "desc": "How to host a white elephant party: simple rules, steal limits, theme ideas, gift price caps – and every guest's photos and videos in one album via a QR code.",
+  "h1": "White Elephant Party Ideas: Rules, Themes and Photos",
+  "lead": "In the US, Google completes «white elephant party» with «rules», «ideas», «themes», «gift ideas» and «invitation». The game is simple: everyone brings one wrapped gift, players draw numbers, and each person either opens a new gift or steals one already opened. Here is how to run it smoothly and keep every laugh on camera.",
+  "body": [
+    "## Basic rules that work",
+    "1. Set a price cap on the invitation, for example $25.",
+    "2. Everyone brings one wrapped, unlabeled gift.",
+    "3. Draw numbers. Player 1 opens a gift from the pile.",
+    "4. Each next player opens a new gift or steals an opened one. Whoever is robbed picks again.",
+    "5. Many groups cap steals: a gift is «frozen» after its third steal.",
+    "6. Optional: player 1 gets one last chance to swap at the end.",
+    "## Theme ideas",
+    "- <b>Regift:</b> only things already in your home.",
+    "- <b>Under $10:</b> the cheaper the cap, the funnier the gifts.",
+    "- <b>Ugly but useful:</b> it has to work, it doesn't have to be pretty.",
+    "- <b>Ornaments only:</b> handy for a holiday party with many guests.",
+    "## Every reaction in one album",
+    "The best moments are the steals, and everyone films them on their own phone. With an <b>event album</b> on Albums, all photos and videos land in one place:",
+    "1. Create an album, for example «White Elephant 2026».",
+    "2. Print the QR code and put it next to the gift pile.",
+    "3. Guests scan with their phone camera and upload photos and videos in the browser – nothing to install.",
+    "4. Turn on <b>«Hold guest photos»</b> to approve uploads before they appear.",
+    "5. After the party, download the whole album as one ZIP file.",
+    "Uploads without sign-in appear anonymously. Signed-in guests also get a private draft copy of only their own uploads.",
+    "!cta",
+    "## Pricing",
+    "An event album is a one-time purchase: Small $39.99, Medium $69.99 or Large $129.99. Free for guests. Photos up to 4K; the album is stored for 6 months from the first upload and can be extended."
+  ],
+  "cta": {
+    "h2": "Create your party album",
+    "p": "One QR code, every guest's photos in one place.",
+    "btn": "Create event album →"
+  },
+  "cta2": {
+    "h2": "Keep the best steals",
+    "p": "Guests upload in the browser, you download the whole album.",
+    "btn": "Get started →"
+  },
+  "faq": [
+    [
+      "What are the basic white elephant rules?",
+      "Everyone brings one wrapped gift, draws a number, then opens a new gift or steals an opened one."
+    ],
+    [
+      "How many times can a gift be stolen?",
+      "It is up to the host. A common house rule is that a gift is frozen after the third steal."
+    ],
+    [
+      "What is a good price limit?",
+      "Pick one number and put it on the invitation, for example $20 or $25."
+    ],
+    [
+      "Do guests need to install anything to share photos?",
+      "No. They scan the QR code and upload in the browser."
+    ]
+  ],
+  "related": [
+    "ugly-sweater-party-ideas",
+    "cookie-exchange-party-ideas",
+    "family-christmas-party-ideas"
+  ],
+  "date": "2026-12-03"
+}

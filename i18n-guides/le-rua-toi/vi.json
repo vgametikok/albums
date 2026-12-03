@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "VN",
+  "query": "lễ rửa tội cho em bé",
+  "title": "Lễ rửa tội cho em bé: chuẩn bị & lưu ảnh | Albums.ink",
+  "desc": "Chuẩn bị lễ rửa tội cho em bé theo Công giáo: tên thánh, cha mẹ đỡ đầu, áo trắng, tiệc mừng sau lễ và gom ảnh của khách vào một album bằng mã QR.",
+  "h1": "Lễ rửa tội cho em bé: chuẩn bị và lưu giữ khoảnh khắc",
+  "lead": "Google gợi ý «lễ rửa tội» với «là gì», «cho em bé», «công giáo» và «có ý nghĩa gì». Với gia đình Công giáo, rửa tội là bí tích đầu tiên, đánh dấu em bé gia nhập Hội Thánh. Dưới đây là những việc cần chuẩn bị và cách gom ảnh cả nhà chụp trong ngày.",
+  "body": [
+    "## Cần chuẩn bị gì?",
+    "1. Liên hệ văn phòng giáo xứ để đăng ký ngày rửa tội và hỏi giấy tờ cần nộp; mỗi giáo xứ có quy định riêng.",
+    "2. Chọn tên thánh cho bé.",
+    "3. Chọn người đỡ đầu (cha đỡ đầu hoặc mẹ đỡ đầu) là người Công giáo theo yêu cầu của giáo xứ.",
+    "4. Áo trắng cho bé, nến rửa tội nếu giáo xứ yêu cầu.",
+    "## Trong ngày lễ",
+    "- Nghi thức do linh mục cử hành tại nhà thờ, cha mẹ và người đỡ đầu đứng bên bé.",
+    "- Hỏi trước giáo xứ về việc chụp ảnh và quay phim trong nhà thờ.",
+    "- Sau lễ, gia đình thường chụp ảnh chung trước nhà thờ.",
+    "## Tiệc mừng sau lễ",
+    "- Bữa cơm thân mật ở nhà hoặc nhà hàng với ông bà, họ hàng và người đỡ đầu.",
+    "- Một góc ảnh của bé từ lúc mới sinh.",
+    "- Lời chúc ngắn từ cha mẹ đỡ đầu.",
+    "## Gom ảnh của mọi người bằng mã QR",
+    "Ai cũng chụp bằng điện thoại của mình. Với <b>album sự kiện</b> trên Albums, ảnh và video về một chỗ:",
+    "1. Tạo album, ví dụ «Rửa tội bé Maria An».",
+    "2. In mã QR đặt trên bàn tiệc hoặc gửi qua Zalo.",
+    "3. Khách quét bằng camera điện thoại và tải ảnh, video lên trên trình duyệt, không cần cài đặt.",
+    "4. Bật <b>«Tạm giữ ảnh của khách»</b> để duyệt trước khi ảnh hiển thị.",
+    "5. Sau đó tải toàn bộ album thành một tệp ZIP.",
+    "Ảnh tải lên khi không đăng nhập sẽ hiển thị ẩn danh. Khách đã đăng nhập còn nhận một bản nháp riêng tư chỉ gồm ảnh của chính họ.",
+    "!cta",
+    "## Giá",
+    "Album sự kiện mua một lần: Small 39,99 USD, Medium 69,99 USD hoặc Large 129,99 USD. Khách dùng miễn phí. Ảnh tối đa 4K; album được lưu 6 tháng kể từ lần tải lên đầu tiên và có thể gia hạn."
+  ],
+  "cta": {
+    "h2": "Tạo album lễ rửa tội",
+    "p": "Một mã QR, mọi tấm ảnh ở một nơi.",
+    "btn": "Tạo album sự kiện →"
+  },
+  "cta2": {
+    "h2": "Ngày đặc biệt đầu tiên của bé",
+    "p": "Mọi người tải lên trên trình duyệt, bạn tải về cả album.",
+    "btn": "Bắt đầu →"
+  },
+  "faq": [
+    [
+      "Lễ rửa tội là gì?",
+      "Là bí tích đầu tiên trong Công giáo, đánh dấu một người gia nhập Hội Thánh. Phần lớn gia đình rửa tội cho con khi còn nhỏ."
+    ],
+    [
+      "Ai có thể làm người đỡ đầu?",
+      "Tùy quy định của giáo xứ; thường là người Công giáo đã lãnh nhận các bí tích cần thiết. Hãy hỏi văn phòng giáo xứ."
+    ],
+    [
+      "Khách có cần cài ứng dụng không?",
+      "Không. Chỉ cần quét mã QR và tải lên trên trình duyệt."
+    ],
+    [
+      "Ảnh được lưu bao lâu?",
+      "6 tháng kể từ lần tải lên đầu tiên, có thể gia hạn."
+    ]
+  ],
+  "related": [
+    "luu-giu-ky-niem-cho-con",
+    "tiec-day-thang",
+    "tiec-thoi-noi"
+  ],
+  "date": "2026-12-03"
+}

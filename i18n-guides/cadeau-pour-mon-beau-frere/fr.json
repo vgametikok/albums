@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BE",
+  "query": "cadeau pour mon beau-frère",
+  "title": "Cadeau pour mon beau-frère : idée perso | Albums.ink",
+  "desc": "Un cadeau pour votre beau-frère à Noël ou pour son anniversaire : un album-récit gratuit avec photos, vidéos et votre voix. Personnel et original.",
+  "h1": "Cadeau pour mon beau-frère : vos souvenirs en album",
+  "lead": "Google complète « cadeau pour mon beau-frère » par « noël » et « drôle ». Pour un beau-frère qui a déjà tout : les années depuis qu’il est entré dans la famille, racontées par vous, avec photos, vidéos et messages vocaux.",
+  "body": [
+    "## Idées d’album",
+    "- <b>Bienvenue dans la famille :</b> du premier dîner chez vos parents à aujourd’hui.",
+    "- <b>Ce que vous partagez :</b> matchs des Diables Rouges, barbecues, balades à vélo.",
+    "- <b>Version drôle :</b> ses meilleures anecdotes de vacances, sans le mettre mal à l’aise.",
+    "- <b>Avec les enfants :</b> neveux et nièces enregistrent un « Joyeux Noël, tonton ! ».",
+    "## Chapitres qui fonctionnent",
+    "1. La première rencontre.",
+    "2. Le mariage avec votre sœur.",
+    "3. Fêtes de famille et vacances.",
+    "4. Ce qu’on fera ensemble l’an prochain.",
+    "Sur Albums, vous créez un <b>album-récit</b> avec photos, vidéos et messages vocaux, en chapitres et raconté avec votre voix. Les albums sont illimités et restent aussi longtemps que vous le souhaitez. Les photos gratuites sont enregistrées jusqu’à 2048 px sur le grand côté.",
+    "1. Connectez-vous avec Google et créez un album, par exemple « Pour Thomas – 10 ans dans la famille ».",
+    "2. Ajoutez photos et vidéos chapitre par chapitre, avec une courte légende.",
+    "3. Enregistrez un message vocal directement dans le navigateur.",
+    "4. Invitez un co-auteur, par exemple votre sœur ; elle doit être dans votre liste d’amis sur Albums.",
+    "5. Choisissez la visibilité : Public, Amis ou Moi seulement. Pour la surprise, utilisez « Amis, sauf… » et excluez votre beau-frère. Chaque fichier peut avoir sa propre visibilité. « Moi seulement » masque aussi l’album à votre co-auteur.",
+    "!cta",
+    "## L’offrir",
+    "Regardez-le ensemble au réveillon ou envoyez le lien. Un album public s’ouvre dans le navigateur avec un aperçu de la couverture. « Amis » signifie tous vos amis : pour le montrer à une seule personne, excluez les autres et revérifiez après chaque nouvel ami. Un album « Moi seulement » ne s’ouvre pas par lien. Vous pouvez télécharger l’album entier en un seul fichier ZIP."
+  ],
+  "cta": {
+    "h2": "Créer un album pour votre beau-frère",
+    "p": "Photos, vidéos et votre voix. Gratuit dans le navigateur.",
+    "btn": "Créer un album-récit →"
+  },
+  "cta2": {
+    "h2": "Un nouveau chapitre chaque année",
+    "p": "Les albums restent aussi longtemps que vous le souhaitez.",
+    "btn": "Commencer gratuitement →"
+  },
+  "faq": [
+    [
+      "Quoi offrir à un beau-frère qui a tout ?",
+      "Quelque chose de personnel : vos années communes en album, avec un message vocal de votre part."
+    ],
+    [
+      "L’album-récit est-il gratuit ?",
+      "Oui. Les albums-récits sont gratuits et illimités."
+    ],
+    [
+      "Puis-je le préparer en secret ?",
+      "Oui. Avec « Amis, sauf… », vous l’excluez jusqu’au moment de le montrer."
+    ],
+    [
+      "Ma sœur peut-elle participer ?",
+      "Oui. Un album accepte un co-auteur, qui doit être dans votre liste d’amis."
+    ]
+  ],
+  "related": [
+    "cadeau-pour-ma-belle-soeur",
+    "cadeau-pour-mon-frere",
+    "cadeau-pour-mon-beau-pere"
+  ],
+  "date": "2026-12-03"
+}

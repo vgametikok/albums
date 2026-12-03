@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "query": "presente para tio",
+  "title": "Presente para tio: ideia especial e grátis | Albums.ink",
+  "desc": "Presente para o tio no aniversário de 50, 60, 70 ou 80 anos ou no Natal: um álbum de histórias grátis com fotos, vídeos e a sua voz.",
+  "h1": "Presente para tio: as histórias de vocês em um álbum",
+  "lead": "O Google completa «presente para tio» com «de 70 anos», «60 anos», «de 80 anos», «50 anos» e «idoso». Para o tio que já tem tudo, o presente que emociona é lembrar o que vocês viveram juntos, com fotos, vídeos e mensagens de voz.",
+  "body": [
+    "## Ideias para o álbum",
+    "- <b>O tio da infância:</b> passeios, viagens de férias, o primeiro jogo no estádio.",
+    "- <b>Aniversário redondo:</b> um capítulo por década da vida dele.",
+    "- <b>Mensagens da família:</b> sobrinhos e primos gravam um recado curto.",
+    "- <b>Fotos antigas:</b> digitalize as fotos de papel que estão com a vó.",
+    "## Capítulos que funcionam",
+    "1. As lembranças de criança.",
+    "2. Festas de família e Natais.",
+    "3. Viagens e churrascos.",
+    "4. O que a gente aprendeu com ele.",
+    "No Albums você cria um <b>álbum de histórias</b> com fotos, vídeos e mensagens de voz, dividido em capítulos e narrado com a sua voz. Os álbuns são ilimitados e ficam pelo tempo que você quiser. As fotos gratuitas são salvas com até 2048 px no lado maior.",
+    "1. Entre com o Google e crie um álbum, por exemplo «Tio Carlos – 70 anos».",
+    "2. Adicione fotos e vídeos capítulo por capítulo, com uma legenda curta.",
+    "3. Grave uma mensagem de voz direto no navegador.",
+    "4. Convide um coautor, por exemplo um primo; ele precisa estar na sua lista de amigos no Albums.",
+    "5. Escolha a visibilidade: Público, Amigos ou Só eu. Para fazer surpresa, use “Amigos, exceto…” e exclua o seu tio. Cada arquivo pode ter visibilidade própria. “Só eu” também esconde o álbum do coautor.",
+    "!cta",
+    "## Como entregar",
+    "Assistam juntos na festa ou mande o link. Um álbum público abre no navegador com prévia da capa. “Amigos” significa todos os seus amigos: para mostrar a uma só pessoa, exclua os outros e confira de novo ao adicionar amigos. Um álbum “Só eu” não abre por link. Você pode baixar o álbum inteiro em um único arquivo ZIP."
+  ],
+  "cta": {
+    "h2": "Crie um álbum para o seu tio",
+    "p": "Fotos, vídeos e a sua voz. Grátis no navegador.",
+    "btn": "Criar álbum de histórias →"
+  },
+  "cta2": {
+    "h2": "Um capítulo novo a cada ano",
+    "p": "Os álbuns ficam pelo tempo que você quiser.",
+    "btn": "Começar grátis →"
+  },
+  "faq": [
+    [
+      "O que dar de presente para um tio idoso?",
+      "Algo afetivo: fotos antigas e recados da família em um álbum que ele pode ver no celular ou na TV com navegador."
+    ],
+    [
+      "O álbum de histórias é grátis?",
+      "Sim. Os álbuns de histórias são gratuitos e ilimitados."
+    ],
+    [
+      "Dá para preparar em segredo?",
+      "Sim. Com “Amigos, exceto…” você exclui o seu tio até a hora de mostrar."
+    ],
+    [
+      "Os primos podem ajudar?",
+      "Sim. Cada álbum aceita um coautor, que precisa estar na sua lista de amigos."
+    ]
+  ],
+  "related": [
+    "presente-para-tia",
+    "presente-para-avo",
+    "festa-de-70-anos"
+  ],
+  "date": "2026-12-03"
+}

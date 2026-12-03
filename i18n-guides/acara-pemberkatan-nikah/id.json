@@ -1,0 +1,69 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ID",
+  "query": "acara pemberkatan nikah",
+  "title": "Acara Pemberkatan Nikah: Susunan & Foto Tamu | Albums.ink",
+  "desc": "Persiapan acara pemberkatan nikah di gereja: susunan acara, hal yang perlu diurus, dan cara mengumpulkan semua foto dan video tamu dalam satu album lewat kode QR.",
+  "h1": "Acara Pemberkatan Nikah: Persiapan dan Kumpulkan Foto Tamu",
+  "lead": "Google melengkapi «acara pemberkatan nikah» dengan «di gereja», «berapa lama», «kristen», «HKBP», «GBI» dan «susunan acara». Bagi pasangan Kristen dan Katolik, pemberkatan di gereja adalah inti hari pernikahan, lalu dilanjutkan pencatatan sipil dan resepsi. Berikut persiapannya dan cara mengumpulkan foto dari semua tamu.",
+  "body": [
+    "## Yang perlu diurus",
+    "1. Daftar ke gereja jauh hari; tiap gereja atau paroki punya syarat sendiri, misalnya katekisasi atau kursus persiapan perkawinan.",
+    "2. Siapkan dokumen yang diminta gereja dan untuk pencatatan sipil.",
+    "3. Tentukan saksi dari kedua keluarga.",
+    "4. Tanyakan aturan foto dan video di dalam gereja.",
+    "## Susunan acara (gambaran umum)",
+    "1. Prosesi masuk mempelai.",
+    "2. Ibadah atau misa, termasuk firman dan doa.",
+    "3. Janji nikah dan pemberkatan oleh pendeta atau pastor.",
+    "4. Penandatanganan dokumen dan doa penutup.",
+    "5. Foto bersama keluarga di depan altar.",
+    "Urutan pastinya mengikuti tata ibadah gereja masing-masing, jadi cek dengan pihak gereja.",
+    "## Semua foto tamu dengan satu kode QR",
+    "Keluarga dan teman memotret dengan ponsel masing-masing. Dengan <b>album acara</b> di Albums, semuanya terkumpul di satu tempat:",
+    "1. Buat album, misalnya «Pemberkatan Yohanes & Maria».",
+    "2. Cetak kode QR dan letakkan di meja penerima tamu dan resepsi, atau kirim lewat grup WhatsApp keluarga.",
+    "3. Tamu memindai dengan kamera ponsel dan mengunggah foto serta video di browser, tanpa instal apa pun.",
+    "4. Aktifkan <b>“Tahan foto tamu”</b> untuk menyetujui unggahan sebelum tampil.",
+    "5. Setelah acara, unduh seluruh album sebagai satu file ZIP.",
+    "Unggahan tanpa login tampil secara anonim. Tamu yang login juga mendapat salinan draf pribadi berisi unggahan mereka sendiri saja.",
+    "!cta",
+    "## Harga",
+    "Album acara dibeli sekali: Small 39,99 USD, Medium 69,99 USD, atau Large 129,99 USD. Gratis untuk tamu. Foto hingga 4K; album disimpan 6 bulan sejak unggahan pertama dan bisa diperpanjang."
+  ],
+  "cta": {
+    "h2": "Buat album pemberkatan",
+    "p": "Satu kode QR, semua foto di satu tempat.",
+    "btn": "Buat album acara →"
+  },
+  "cta2": {
+    "h2": "Hari bahagia dari semua sudut",
+    "p": "Tamu mengunggah di browser, Anda mengunduh seluruh album.",
+    "btn": "Mulai →"
+  },
+  "faq": [
+    [
+      "Berapa lama acara pemberkatan nikah di gereja?",
+      "Tergantung tata ibadah gereja; tanyakan langsung ke gereja atau paroki Anda."
+    ],
+    [
+      "Apa beda pemberkatan dan pencatatan sipil?",
+      "Pemberkatan adalah upacara agama di gereja, sedangkan pencatatan sipil mencatat pernikahan secara negara."
+    ],
+    [
+      "Apakah tamu perlu instal sesuatu?",
+      "Tidak. Cukup pindai kode QR dan unggah di browser."
+    ],
+    [
+      "Berapa lama foto disimpan?",
+      "6 bulan sejak unggahan pertama, bisa diperpanjang."
+    ]
+  ],
+  "related": [
+    "intimate-wedding",
+    "acara-ngunduh-mantu",
+    "collect-wedding-photos-from-guests"
+  ],
+  "date": "2026-12-03"
+}

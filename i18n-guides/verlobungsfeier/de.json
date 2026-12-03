@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CH",
+  "query": "verlobungsfeier",
+  "title": "Verlobungsfeier: Ideen & Fotos | Albums.ink",
+  "desc": "Verlobungsfeier in der Schweiz planen: Apéro oder Essen, Einladung, Deko und Ablauf – und alle Fotos der Gäste per QR-Code in einem Album sammeln.",
+  "h1": "Verlobungsfeier: Ideen für Apéro, Essen und Fotos",
+  "lead": "Google ergänzt «Verlobungsfeier» mit «Ideen», «Deko», «Einladung», «Geschenk» und «Outfit». Eine Verlobungsfeier ist kein Muss – aber ein schöner Anlass, beide Familien und Freunde vor der Hochzeit zusammenzubringen. So planen Sie den Abend und sammeln alle Fotos.",
+  "body": [
+    "## Welche Form passt?",
+    "- <b>Apéro:</b> locker, im Garten, in der Stube oder in einem gemieteten Raum, mit Weisswein und Häppchen.",
+    "- <b>Essen im Restaurant:</b> im kleinen Kreis mit Eltern und Geschwistern.",
+    "- <b>Grössere Feier:</b> mit Freunden, Musik und einer kurzen Rede.",
+    "## Ablauf",
+    "1. Begrüssung und Anstossen auf das Paar.",
+    "2. Kurze Geschichte: Wie war der Antrag?",
+    "3. Essen oder Apéro riche.",
+    "4. Gemeinsames Gruppenbild beider Familien.",
+    "## Ideen",
+    "- Eine Fotowand mit Bildern des Paares aus den ersten Jahren.",
+    "- Eine Karte, auf der Gäste Tipps für die Ehe notieren.",
+    "- Einladung früh genug verschicken, besonders wenn Verwandte anreisen.",
+    "## Alle Fotos mit einem QR-Code",
+    "Jeder fotografiert mit dem eigenen Handy. Mit einem <b>Event-Album</b> auf Albums landen die Bilder an einem Ort:",
+    "1. Ein Album anlegen, z. B. «Verlobung Sara & Luca».",
+    "2. Den QR-Code ausdrucken und auf die Tische stellen.",
+    "3. Gäste scannen mit der Handykamera und laden Fotos und Videos im Browser hoch – ohne Installation.",
+    "4. Mit <b>«Gästefotos zurückhalten»</b> geben Sie Uploads vor dem Erscheinen frei.",
+    "5. Danach laden Sie das ganze Album als eine ZIP-Datei herunter.",
+    "Uploads ohne Anmeldung erscheinen anonym. Angemeldete Gäste erhalten zusätzlich einen privaten Entwurf nur mit ihren eigenen Uploads.",
+    "!cta",
+    "## Preise",
+    "Ein Event-Album ist ein Einmalkauf: Small 39.99 USD, Medium 69.99 USD oder Large 129.99 USD. Für Gäste kostenlos. Fotos bis 4K; das Album wird 6 Monate ab dem ersten Upload gespeichert und kann verlängert werden."
+  ],
+  "cta": {
+    "h2": "Album zur Verlobung erstellen",
+    "p": "Ein QR-Code, alle Fotos an einem Ort.",
+    "btn": "Event-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Der Anfang in Bildern",
+    "p": "Alle laden im Browser hoch, Sie laden das ganze Album herunter.",
+    "btn": "Jetzt starten →"
+  },
+  "faq": [
+    [
+      "Wer organisiert die Verlobungsfeier?",
+      "Meist das Paar selbst, manchmal mit den Eltern. Feste Regeln gibt es nicht."
+    ],
+    [
+      "Bringt man ein Geschenk mit?",
+      "Üblich ist eine Kleinigkeit, z. B. Blumen oder eine Karte. Ein Album mit Fotos des Abends ist ebenfalls eine schöne Idee."
+    ],
+    [
+      "Müssen Gäste etwas installieren, um Fotos zu teilen?",
+      "Nein. Sie scannen den QR-Code und laden im Browser hoch."
+    ],
+    [
+      "Wie lange bleiben die Fotos gespeichert?",
+      "6 Monate ab dem ersten Upload, verlängerbar."
+    ]
+  ],
+  "related": [
+    "polterabend",
+    "collect-wedding-photos-from-guests",
+    "geschenk-hochzeitstag"
+  ],
+  "date": "2026-12-03"
+}

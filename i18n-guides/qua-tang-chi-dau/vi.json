@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "VN",
+  "query": "quà tặng chị dâu",
+  "title": "Quà tặng chị dâu: món quà ý nghĩa, miễn phí | Albums.ink",
+  "desc": "Gợi ý quà tặng chị dâu dịp sinh nhật, Tết hay 20/10: album câu chuyện miễn phí với ảnh, video và giọng nói của bạn. Tạo ngay trên trình duyệt.",
+  "h1": "Quà tặng chị dâu: album kỷ niệm chị em",
+  "lead": "Google gợi ý «quà tặng chị dâu» với «sinh nhật chị dâu» và «tặng quà gì cho chị dâu». Mỹ phẩm hay túi xách ai cũng tặng được. Điều làm chị dâu cảm động là thấy mình được cả nhà yêu quý, qua những tấm ảnh, video và lời chúc bằng giọng nói.",
+  "body": [
+    "## Ý tưởng cho album",
+    "- <b>Ngày chị về làm dâu:</b> từ lễ ăn hỏi đến đám cưới.",
+    "- <b>Chị và các cháu:</b> những khoảnh khắc chị chăm con.",
+    "- <b>Tết và giỗ chạp:</b> những lần cả nhà quây quần.",
+    "- <b>Lời chúc:</b> các cháu nói «Chúc mừng sinh nhật mẹ» bằng giọng nói.",
+    "## Gợi ý chương",
+    "1. Ngày đầu chị về nhà mình.",
+    "2. Đám cưới.",
+    "3. Những cái Tết bên nhau.",
+    "4. Cảm ơn chị.",
+    "Trên Albums, bạn tạo <b>album câu chuyện</b> từ ảnh, video và ghi âm, chia theo chương và có thể thuyết minh bằng giọng của mình. Album không giới hạn và được giữ lâu như bạn muốn. Ảnh miễn phí được lưu với cạnh dài tối đa 2048 px.",
+    "1. Đăng nhập bằng Google và tạo album, ví dụ «Tặng chị Lan – sinh nhật 35».",
+    "2. Thêm ảnh, video theo từng chương kèm chú thích ngắn.",
+    "3. Ghi âm lời chúc ngay trên trình duyệt.",
+    "4. Mời một đồng tác giả, ví dụ anh trai bạn; người đó cần có trong danh sách bạn bè của bạn trên Albums.",
+    "5. Chọn chế độ hiển thị: Công khai, Bạn bè hoặc Chỉ mình tôi. Muốn giữ bí mật thì dùng «Bạn bè, trừ…» và loại chị ra. Mỗi tệp có thể có chế độ hiển thị riêng. «Chỉ mình tôi» cũng ẩn album với đồng tác giả.",
+    "!cta",
+    "## Trao quà",
+    "Cùng xem trong bữa tiệc sinh nhật hoặc gửi link qua Zalo. Album công khai mở trên trình duyệt với ảnh bìa xem trước. «Bạn bè» nghĩa là tất cả bạn bè của bạn: muốn chỉ một người xem thì loại những người khác và kiểm tra lại khi kết bạn mới. Album «Chỉ mình tôi» không mở được bằng link. Bạn có thể tải toàn bộ album thành một tệp ZIP."
+  ],
+  "cta": {
+    "h2": "Tạo album tặng chị dâu",
+    "p": "Ảnh, video và giọng nói của bạn. Miễn phí trên trình duyệt.",
+    "btn": "Tạo album câu chuyện →"
+  },
+  "cta2": {
+    "h2": "Mỗi năm thêm một chương",
+    "p": "Album được giữ lâu như bạn muốn.",
+    "btn": "Bắt đầu miễn phí →"
+  },
+  "faq": [
+    [
+      "Tặng quà gì cho chị dâu ý nghĩa?",
+      "Một món quà có tình cảm: album kỷ niệm gia đình kèm lời chúc bằng giọng nói."
+    ],
+    [
+      "Album câu chuyện có miễn phí không?",
+      "Có. Album câu chuyện miễn phí và không giới hạn."
+    ],
+    [
+      "Có thể chuẩn bị bí mật không?",
+      "Có. Dùng «Bạn bè, trừ…» để loại chị ra cho đến lúc tặng."
+    ],
+    [
+      "Anh trai có thể cùng làm không?",
+      "Có. Mỗi album có một đồng tác giả, người đó cần là bạn bè của bạn."
+    ]
+  ],
+  "related": [
+    "qua-tang-chi-gai",
+    "qua-tang-anh-trai",
+    "qua-tang-me-chong"
+  ],
+  "date": "2026-12-03"
+}

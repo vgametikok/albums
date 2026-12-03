@@ -1,0 +1,69 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "bodas de rubi",
+  "title": "Bodas de rubi: 40 anos de casados | Albums.ink",
+  "desc": "Bodas de rubi são 40 anos de casamento. Ideias de festa, decoração simples, renovação de votos e todas as fotos dos convidados em um álbum com QR code.",
+  "h1": "Bodas de rubi: como comemorar 40 anos de casados",
+  "lead": "O Google completa «bodas de rubi» com «quantos anos», «decoração», «significado», «mensagem» e «bolo». No Brasil, bodas de rubi são os 40 anos de casamento (45 anos são as bodas de safira). Veja ideias para a festa e um jeito simples de juntar todas as fotos.",
+  "body": [
+    "## Formatos de festa",
+    "- <b>Almoço em família:</b> em casa ou em um restaurante, com filhos e netos.",
+    "- <b>Renovação de votos:</b> na igreja ou em uma cerimônia simples no salão.",
+    "- <b>Festa à noite:</b> com amigos de longa data e a música do casamento.",
+    "## Decoração simples",
+    "- Vermelho rubi com branco ou dourado: flores, guardanapos e bolo.",
+    "- Um varal com fotos de cada década do casal.",
+    "- O vestido ou o convite do casamento em destaque.",
+    "## Ideias para o dia",
+    "1. Filhos ou netos contam a história do casal em poucos minutos.",
+    "2. O casal dança de novo a música do casamento.",
+    "3. Foto de família com todas as gerações.",
+    "## Todas as fotos com um QR code",
+    "Cada convidado fotografa com o próprio celular. Com um <b>álbum de evento</b> no Albums, tudo fica em um só lugar:",
+    "1. Crie um álbum, por exemplo «Bodas de rubi – Maria e José».",
+    "2. Imprima o QR code e coloque nas mesas.",
+    "3. Os convidados apontam a câmera do celular e enviam fotos e vídeos pelo navegador, sem instalar nada.",
+    "4. Com <b>“Reter fotos dos convidados”</b> você aprova cada envio antes de aparecer.",
+    "5. Depois, baixe o álbum inteiro em um único arquivo ZIP.",
+    "Envios sem login aparecem como anônimos. Convidados logados recebem também um rascunho privado só com os próprios envios.",
+    "!cta",
+    "## Preços",
+    "Um álbum de evento é uma compra única: Small US$ 39,99, Medium US$ 69,99 ou Large US$ 129,99. Grátis para os convidados. Fotos em até 4K; o álbum fica guardado por 6 meses a partir do primeiro envio e pode ser estendido."
+  ],
+  "cta": {
+    "h2": "Crie o álbum das bodas",
+    "p": "Um QR code, todas as fotos em um só lugar.",
+    "btn": "Criar álbum de evento →"
+  },
+  "cta2": {
+    "h2": "40 anos em fotos",
+    "p": "Todos enviam pelo navegador, você baixa o álbum inteiro.",
+    "btn": "Começar →"
+  },
+  "faq": [
+    [
+      "Bodas de rubi são quantos anos?",
+      "40 anos de casamento."
+    ],
+    [
+      "Qual a cor das bodas de rubi?",
+      "Vermelho rubi, muitas vezes combinado com branco ou dourado."
+    ],
+    [
+      "Os convidados precisam instalar algo?",
+      "Não. Eles leem o QR code e enviam pelo navegador."
+    ],
+    [
+      "Por quanto tempo as fotos ficam guardadas?",
+      "6 meses a partir do primeiro envio, com opção de estender."
+    ]
+  ],
+  "related": [
+    "bodas-de-ouro",
+    "bodas-de-prata",
+    "renovacao-de-votos"
+  ],
+  "date": "2026-12-03"
+}

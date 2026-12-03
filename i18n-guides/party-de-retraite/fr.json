@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CA",
+  "query": "party de retraite",
+  "title": "Party de retraite : idées et photos | Albums.ink",
+  "desc": "Organiser un party de retraite au Québec : formule, déroulement, jeux, discours et décoration – et toutes les photos des invités réunies grâce à un code QR.",
+  "h1": "Party de retraite : idées pour souligner le départ",
+  "lead": "Au Québec, Google complète « party de retraite » par « idées », « jeux », « décoration » et « organiser un party de retraite ». Après des années au travail, on veut un party à l’image de la personne. Voici comment l’organiser et réunir toutes les photos.",
+  "body": [
+    "## Quelle formule choisir ?",
+    "- <b>5 à 7 au bureau ou au resto :</b> simple, les collègues passent après le travail.",
+    "- <b>Souper :</b> avec la famille et les collègues proches.",
+    "- <b>Party à la maison :</b> plus intime, organisé par le conjoint ou les enfants.",
+    "## Déroulement",
+    "1. Accueil et petit discours du patron ou d’un collègue.",
+    "2. Anecdotes : chacun raconte un souvenir en une minute.",
+    "3. Remise du cadeau du groupe.",
+    "4. Mot de la personne qui part à la retraite.",
+    "## Idées et jeux",
+    "- Un quiz sur sa carrière : première journée, surnoms, projets marquants.",
+    "- Une table de photos de toutes les années de travail.",
+    "- Une carte où chacun écrit ce qu’il lui souhaite pour la retraite.",
+    "## Toutes les photos avec un code QR",
+    "Tout le monde prend des photos avec son cellulaire. Avec un <b>album d’événement</b> sur Albums, tout se retrouve au même endroit :",
+    "1. Créez un album, par exemple « Retraite de Sylvie ».",
+    "2. Imprimez le code QR et placez-le sur les tables.",
+    "3. Les invités le scannent avec la caméra du cellulaire et téléversent photos et vidéos dans le navigateur, sans rien installer.",
+    "4. Avec <b>« Retenir les photos des invités »</b>, vous approuvez chaque photo avant qu’elle apparaisse.",
+    "5. Ensuite, téléchargez l’album complet en un seul fichier ZIP.",
+    "Les photos envoyées sans connexion apparaissent de façon anonyme. Les invités connectés reçoivent en plus un brouillon privé avec seulement leurs propres photos.",
+    "!cta",
+    "## Prix",
+    "Un album d’événement est un achat unique : Small 39,99 $ US, Medium 69,99 $ US ou Large 129,99 $ US. Gratuit pour les invités. Photos jusqu’en 4K ; l’album est conservé 6 mois à partir du premier envoi et peut être prolongé."
+  ],
+  "cta": {
+    "h2": "Créer l’album du party",
+    "p": "Un code QR, toutes les photos au même endroit.",
+    "btn": "Créer un album d’événement →"
+  },
+  "cta2": {
+    "h2": "Un beau souvenir de départ",
+    "p": "Tout le monde téléverse dans le navigateur, vous téléchargez l’album complet.",
+    "btn": "Commencer →"
+  },
+  "faq": [
+    [
+      "Qui organise le party de retraite ?",
+      "Souvent les collègues ou l’employeur, parfois la famille. L’important est de s’entendre tôt sur la date."
+    ],
+    [
+      "Quel cadeau offrir pour une retraite ?",
+      "Un cadeau de groupe, accompagné d’un album avec les photos du party et des années au travail."
+    ],
+    [
+      "Les invités doivent-ils installer quelque chose ?",
+      "Non. Ils scannent le code QR et téléversent dans le navigateur."
+    ],
+    [
+      "Combien de temps les photos sont-elles conservées ?",
+      "6 mois à partir du premier envoi, avec possibilité de prolonger."
+    ]
+  ],
+  "related": [
+    "party-de-noel-bureau",
+    "cadeau-depart-collegue",
+    "souper-des-fetes"
+  ],
+  "date": "2026-12-03"
+}

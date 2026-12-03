@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "ES",
+  "query": "regalo para mi cuñado",
+  "title": "Regalo para mi cuñado: una idea original | Albums.ink",
+  "desc": "Regalo original para tu cuñado por Navidad o por su cumpleaños: un álbum de historias gratis con fotos, vídeos y tu voz. Personal y sin gastar de más.",
+  "h1": "Regalo para mi cuñado: vuestra historia en un álbum",
+  "lead": "En España, Google completa «regalo para mi cuñado» con «en su cumpleaños», «en Navidad» y «original». Para el cuñado que ya lo tiene todo: los años desde que entró en la familia, contados por ti con fotos, vídeos y notas de voz.",
+  "body": [
+    "## Ideas para el álbum",
+    "- <b>Bienvenido a la familia:</b> desde la primera comida de domingo hasta hoy.",
+    "- <b>Lo que compartís:</b> partidos, barbacoas, rutas en bici.",
+    "- <b>Con humor:</b> sus mejores anécdotas de las vacaciones, sin dejarle en evidencia.",
+    "- <b>Con los sobrinos:</b> los niños graban un «¡Feliz Navidad, tito!».",
+    "## Capítulos que funcionan",
+    "1. El día que le conocimos.",
+    "2. La boda con tu hermana.",
+    "3. Navidades y veranos en familia.",
+    "4. Lo que nos queda por hacer.",
+    "En Albums creas un <b>álbum de historias</b> con fotos, vídeos y notas de voz, dividido en capítulos y narrado con tu voz. Los álbumes son ilimitados y se quedan el tiempo que tú quieras. Las fotos gratuitas se guardan con hasta 2048 px en el lado largo.",
+    "1. Inicia sesión con Google y crea un álbum, por ejemplo «Para Javi – 10 años en la familia».",
+    "2. Añade fotos y vídeos capítulo a capítulo con un pie de foto.",
+    "3. Graba una nota de voz desde el navegador.",
+    "4. Invita a un coautor, por ejemplo a tu hermana; tiene que estar en tu lista de amigos en Albums.",
+    "5. Elige la visibilidad: Público, Amigos o Solo yo. Para la sorpresa usa «Amigos excepto» y excluye a tu cuñado. Cada archivo puede tener su propia visibilidad. «Solo yo» también oculta el álbum al coautor.",
+    "!cta",
+    "## Cómo dárselo",
+    "Veadlo juntos en la comida de Navidad o envíale el enlace. Un álbum público se abre en el navegador con vista previa de la portada. «Amigos» significa todos tus amigos: para mostrarlo a una sola persona excluye a los demás y revísalo cuando añadas amigos nuevos. Un álbum en «Solo yo» no se puede abrir con un enlace. Puedes descargar el álbum completo en un solo archivo ZIP."
+  ],
+  "cta": {
+    "h2": "Crea un álbum para tu cuñado",
+    "p": "Fotos, vídeos y tu voz. Gratis en el navegador.",
+    "btn": "Crear álbum de historias →"
+  },
+  "cta2": {
+    "h2": "Un capítulo nuevo cada año",
+    "p": "Los álbumes se quedan el tiempo que tú quieras.",
+    "btn": "Empezar gratis →"
+  },
+  "faq": [
+    [
+      "¿Qué le regalo a mi cuñado que lo tiene todo?",
+      "Algo personal: los años compartidos en un álbum, con una nota de voz tuya."
+    ],
+    [
+      "¿El álbum de historias es gratis?",
+      "Sí. Los álbumes de historias son gratuitos e ilimitados."
+    ],
+    [
+      "¿Puedo prepararlo en secreto?",
+      "Sí. Con «Amigos excepto» le excluyes hasta que se lo enseñes."
+    ],
+    [
+      "¿Puede ayudarme mi hermana?",
+      "Sí. Cada álbum admite un coautor, que debe estar en tu lista de amigos."
+    ]
+  ],
+  "related": [
+    "regalo-para-mi-cunada",
+    "regalo-para-mi-hermano",
+    "regalo-para-mi-suegro"
+  ],
+  "date": "2026-12-03"
+}

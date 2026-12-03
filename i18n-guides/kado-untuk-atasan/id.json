@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "ID",
+  "query": "kado untuk atasan",
+  "title": "Kado untuk Atasan: Pensiun, Pindah Tugas, Ultah | Albums.ink",
+  "desc": "Ide kado untuk atasan yang pensiun, resign, pindah tugas atau ulang tahun: album cerita gratis berisi foto, video dan pesan suara dari tim.",
+  "h1": "Kado untuk Atasan: Album Kenangan dari Tim",
+  "lead": "Google melengkapi «kado untuk atasan» dengan «perempuan», «laki laki», «yang resign», «pensiun», «yang pindah tugas» dan «ulang tahun». Kado untuk atasan sebaiknya sopan, tidak berlebihan, dan berkesan. Album kenangan bersama tim memenuhi ketiganya.",
+  "body": [
+    "## Ide album",
+    "- <b>Pensiun:</b> perjalanan karier dari foto lama sampai acara perpisahan.",
+    "- <b>Pindah tugas atau resign:</b> proyek, rapat, gathering dan buka puasa bersama tim.",
+    "- <b>Ulang tahun:</b> foto bersama tim dan ucapan singkat.",
+    "- <b>Pesan suara:</b> narasi dari Anda yang mewakili tim.",
+    "## Contoh bab",
+    "1. Hari pertama bersama Bapak/Ibu.",
+    "2. Proyek yang kita selesaikan.",
+    "3. Gathering dan acara kantor.",
+    "4. Terima kasih dari tim.",
+    "Di Albums, Anda membuat <b>album cerita</b> dari foto, video dan catatan suara, dibagi per bab dan bisa dinarasikan dengan suara sendiri. Album tidak terbatas dan tersimpan selama Anda mau. Foto gratis disimpan hingga 2048 px pada sisi panjang.",
+    "1. Masuk dengan Google dan buat album, misalnya «Terima kasih, Pak Budi».",
+    "2. Kumpulkan foto dari rekan tim, lalu tambahkan per bab dengan keterangan singkat.",
+    "3. Rekam pesan suara langsung di browser.",
+    "4. Undang satu rekan penulis, misalnya rekan satu tim; ia harus ada di daftar teman Anda di Albums.",
+    "5. Pilih visibilitas: Publik, Teman, atau Hanya saya. Untuk kejutan, gunakan “Teman, kecuali…” dan kecualikan atasan Anda. Tiap file bisa punya visibilitas sendiri. “Hanya saya” juga menyembunyikan album dari rekan penulis.",
+    "!cta",
+    "## Cara memberikan",
+    "Putar bersama di acara perpisahan atau kirim link lewat WhatsApp. Album publik terbuka di browser dengan pratinjau sampul. “Teman” berarti semua teman Anda: untuk satu orang saja, kecualikan yang lain dan cek lagi setelah menambah teman. Album “Hanya saya” tidak bisa dibuka lewat link. Seluruh album bisa diunduh sebagai satu file ZIP."
+  ],
+  "cta": {
+    "h2": "Buat album untuk atasan",
+    "p": "Foto, video dan suara Anda. Gratis di browser.",
+    "btn": "Buat album cerita →"
+  },
+  "cta2": {
+    "h2": "Kenangan tim dalam satu album",
+    "p": "Album tersimpan selama Anda mau.",
+    "btn": "Mulai gratis →"
+  },
+  "faq": [
+    [
+      "Kado apa yang pantas untuk atasan yang pensiun?",
+      "Yang personal tapi sopan, misalnya album kenangan bersama tim dengan pesan suara."
+    ],
+    [
+      "Apakah album cerita gratis?",
+      "Ya. Album cerita gratis dan tidak terbatas."
+    ],
+    [
+      "Bisa disiapkan diam-diam?",
+      "Bisa. Gunakan “Teman, kecuali…” untuk mengecualikan atasan sampai hari H."
+    ],
+    [
+      "Bisakah rekan tim ikut mengedit?",
+      "Satu rekan penulis per album, dan ia harus ada di daftar teman Anda. Rekan lain bisa mengirim foto ke Anda."
+    ]
+  ],
+  "related": [
+    "kado-perpisahan-rekan-kerja",
+    "acara-pelepasan-pensiun",
+    "acara-gathering-kantor"
+  ],
+  "date": "2026-12-03"
+}

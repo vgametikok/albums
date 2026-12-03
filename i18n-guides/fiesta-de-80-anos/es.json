@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CL",
+  "query": "fiesta de 80 años",
+  "title": "Fiesta de 80 años: ideas para celebrar | Albums.ink",
+  "desc": "Ideas para una fiesta de 80 años en Chile: almuerzo o once con la familia, decoración, saludos de los nietos y todas las fotos de los invitados con un código QR.",
+  "h1": "Fiesta de 80 años: ideas para la mamá, el papá o los tatas",
+  "lead": "En Chile, Google completa «fiesta de 80 años» con «mujer», «hombre», «decoración», «abuela» e «invitación». A los 80 lo que más importa es reunir a la familia sin cansar al festejado. Aquí tienes ideas para el día y una forma simple de juntar todas las fotos.",
+  "body": [
+    "## Formatos que funcionan",
+    "- <b>Almuerzo familiar:</b> un asado o un almuerzo en la casa, con horario cómodo para el festejado.",
+    "- <b>Once:</b> torta, sándwiches y té en la tarde, ideal si la familia es grande.",
+    "- <b>Restaurante:</b> sin preocuparse de cocinar ni de ordenar.",
+    "## Ideas para el día",
+    "- Un mesón con fotos antiguas: el matrimonio, los hijos chicos, el primer auto.",
+    "- Saludos breves de hijos y nietos, uno por familia.",
+    "- Una canción que le guste para el momento de la torta.",
+    "- Sillas cómodas, buena luz y poco ruido para que pueda conversar con todos.",
+    "## Todas las fotos con un código QR",
+    "Cada uno saca fotos con su celular. Con un <b>álbum de evento</b> en Albums todo queda en un solo lugar:",
+    "1. Crea un álbum, por ejemplo «Los 80 de la tata Rosa».",
+    "2. Imprime el código QR y déjalo en las mesas.",
+    "3. Los invitados escanean con la cámara del celular y suben fotos y videos desde el navegador, sin instalar nada.",
+    "4. Con <b>«Retener fotos de invitados»</b> apruebas cada foto antes de que aparezca.",
+    "5. Después descargas el álbum completo en un solo archivo ZIP.",
+    "Las fotos subidas sin iniciar sesión aparecen como anónimas. Los invitados con sesión iniciada reciben además un borrador privado solo con sus propias fotos.",
+    "!cta",
+    "## Precios",
+    "Un álbum de evento es un pago único: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis para los invitados. Fotos hasta 4K; el álbum se guarda 6 meses desde la primera subida y se puede extender."
+  ],
+  "cta": {
+    "h2": "Crea el álbum de los 80",
+    "p": "Un código QR, todas las fotos en un lugar.",
+    "btn": "Crear álbum de evento →"
+  },
+  "cta2": {
+    "h2": "Ocho décadas en fotos",
+    "p": "Todos suben desde el navegador y tú descargas el álbum completo.",
+    "btn": "Empezar →"
+  },
+  "faq": [
+    [
+      "¿Cómo celebrar 80 años de forma sencilla?",
+      "Un almuerzo u once con la familia, fotos antiguas en una mesa y saludos cortos de hijos y nietos."
+    ],
+    [
+      "¿Qué regalar en unos 80 años?",
+      "Algo personal, por ejemplo un álbum con las fotos de la fiesta y saludos de la familia."
+    ],
+    [
+      "¿Los invitados tienen que instalar algo?",
+      "No. Escanean el código QR y suben desde el navegador."
+    ],
+    [
+      "¿Cuánto tiempo se guardan las fotos?",
+      "6 meses desde la primera subida, con opción de extender."
+    ]
+  ],
+  "related": [
+    "fiesta-de-70-anos",
+    "fiesta-de-60-anos",
+    "regalo-para-mi-abuela"
+  ],
+  "date": "2026-12-03"
+}
