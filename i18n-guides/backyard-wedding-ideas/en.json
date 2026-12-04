@@ -1,0 +1,72 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "AU",
+  "query": "backyard wedding ideas",
+  "title": "Backyard Wedding Ideas: Small, Simple & on a Budget | Albums.ink",
+  "desc": "Backyard wedding ideas for Australia: marquee or no marquee, shade, lighting, hire checklist and a simple run sheet – plus one QR code to collect every guest photo.",
+  "h1": "Backyard Wedding Ideas: Plan a Relaxed Wedding at Home",
+  "lead": "In Australia, Google completes «backyard wedding ideas» with «on a budget», «small», «with tent», «simple» and «with pool». A backyard wedding feels personal and can save on venue hire, but you take on the venue job yourself. Here is what to plan, and how to get every guest photo in one place.",
+  "body": [
+    "## Before you commit",
+    "- <b>Guest numbers:</b> measure the yard and count seats, tables and a dance space.",
+    "- <b>Marquee or open sky:</b> in summer, plan shade for the ceremony; have a wet-weather plan either way.",
+    "- <b>Neighbours:</b> let them know the date and finish time.",
+    "- <b>Paperwork:</b> your celebrant lodges the Notice of Intended Marriage with you at least one month before the wedding.",
+    "## Hire checklist",
+    "- Chairs, tables and linen.",
+    "- Festoon lights and extra power.",
+    "- Portable toilets if you expect a bigger crowd.",
+    "- Eskies or a cool room for drinks, plus plenty of water.",
+    "## Simple run sheet",
+    "1. Guests arrive, drinks and nibbles.",
+    "2. Ceremony with your celebrant.",
+    "3. Group photos while the light is soft.",
+    "4. Dinner, speeches and the first dance.",
+    "## Every guest photo with one QR code",
+    "Everyone takes pictures on their own phone. With an <b>event album</b> on Albums, they all end up in one place:",
+    "1. Create an album, for example «Our backyard wedding – Sam & Mia».",
+    "2. Print the QR code and put it on the tables, the bar and the welcome sign.",
+    "3. Guests scan with their phone camera and upload photos and videos in the browser – nothing to install.",
+    "4. Turn on <b>«Hold guest photos»</b> to approve uploads before they appear.",
+    "5. Afterwards, download the whole album as one ZIP file.",
+    "Uploads without signing in appear anonymously. Signed-in guests also get a private draft copy with only their own uploads.",
+    "!cta",
+    "## Pricing",
+    "An event album is a one-time purchase: Small $39.99, Medium $69.99 or Large $129.99. Free for guests. Photos up to 4K; the album is stored for 6 months from the first upload and can be extended."
+  ],
+  "cta": {
+    "h2": "Create your wedding album",
+    "p": "One QR code, every photo in one place.",
+    "btn": "Create an event album →"
+  },
+  "cta2": {
+    "h2": "Your day from every angle",
+    "p": "Everyone uploads in the browser, you download the whole album.",
+    "btn": "Get started →"
+  },
+  "faq": [
+    [
+      "Is a backyard wedding cheaper?",
+      "It can save on venue hire, but budget for hire items such as a marquee, furniture, lighting and toilets."
+    ],
+    [
+      "What if it rains?",
+      "Book a marquee or have an indoor or covered fallback ready."
+    ],
+    [
+      "Do guests need to install anything to share photos?",
+      "No. They scan the QR code and upload in the browser."
+    ],
+    [
+      "How long are the photos stored?",
+      "6 months from the first upload, and you can extend it."
+    ]
+  ],
+  "related": [
+    "collect-wedding-photos-from-guests",
+    "wedding-qr-code-table-signs",
+    "engagement-party-ideas"
+  ],
+  "date": "2026-12-04"
+}

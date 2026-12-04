@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "AR",
+  "query": "regalo para mi tío",
+  "title": "Regalo para mi tío: original y personalizado | Albums.ink",
+  "desc": "Regalo para tu tío favorito, de cumpleaños o para las fiestas: un álbum de historias con fotos, videos y tu voz. Original, personalizado y gratis.",
+  "h1": "Regalo para mi tío: un álbum con nuestras historias",
+  "lead": "En Argentina, Google completa «regalo para mi tío» con «favorito», «original», «de cumpleaños», «ideas» y «personalizado». El tío de los asados, de la cancha y de las vacaciones en la costa merece algo que nadie más le puede dar: esas historias juntas, con fotos, videos y tu voz.",
+  "body": [
+    "## Ideas para el álbum",
+    "- <b>Los asados del domingo:</b> el tío en la parrilla, la sobremesa, los mates.",
+    "- <b>La cancha:</b> partidos que vieron juntos, en la tribuna o en la tele.",
+    "- <b>Las vacaciones:</b> la costa, las sierras, el auto cargado hasta el techo.",
+    "- <b>Lo que te enseñó:</b> a andar en bici, a manejar, a no rendirte.",
+    "## Capítulos que funcionan",
+    "1. Cuando era chico.",
+    "2. Nuestros asados.",
+    "3. Viajes y vacaciones.",
+    "4. Gracias, tío.",
+    "En Albums creás un <b>álbum de historias</b> con fotos, videos y notas de voz, dividido en capítulos y narrado con tu voz. Los álbumes son ilimitados y se quedan el tiempo que quieras. Las fotos gratuitas se guardan con hasta 2048 px en el lado largo.",
+    "1. Entrá con Google y creá un álbum, por ejemplo «Para el tío Carlos».",
+    "2. Sumá fotos y videos capítulo por capítulo, con una frase corta.",
+    "3. Grabá una nota de voz directamente en el navegador.",
+    "4. Invitá a una persona como coautora, por ejemplo tu prima. Tiene que estar en tu lista de amigos de Albums.",
+    "5. Elegí la visibilidad: Público, Amigos o Solo yo. Para la sorpresa, usá «Amigos, excepto…» y excluí a tu tío. Cada archivo puede tener su propia visibilidad. «Solo yo» oculta el álbum también a la coautora.",
+    "!cta",
+    "## Cómo dárselo",
+    "Mírenlo juntos en el cumpleaños o mandale el link por WhatsApp. Un álbum público se abre en el navegador con vista previa de la portada. «Amigos» significa todos tus amigos: para mostrarlo a una sola persona, excluí a los demás y revisalo cuando sumes amigos nuevos. Un álbum en «Solo yo» no se abre con un link. Podés descargar el álbum completo en un solo archivo ZIP."
+  ],
+  "cta": {
+    "h2": "Creá un álbum para tu tío",
+    "p": "Fotos, videos y tu voz. Gratis en el navegador.",
+    "btn": "Crear álbum de historias →"
+  },
+  "cta2": {
+    "h2": "Un capítulo nuevo cada año",
+    "p": "Los álbumes se quedan el tiempo que quieras.",
+    "btn": "Empezar gratis →"
+  },
+  "faq": [
+    [
+      "¿Qué le regalo a mi tío que tiene todo?",
+      "Algo personal: las historias que vivieron juntos, en un álbum con tu voz."
+    ],
+    [
+      "¿El álbum de historias es gratis?",
+      "Sí. Los álbumes de historias son gratis e ilimitados."
+    ],
+    [
+      "¿Puedo prepararlo en secreto?",
+      "Sí. Con «Amigos, excepto…» lo excluís hasta que se lo muestres."
+    ],
+    [
+      "¿Alguien más puede sumar fotos?",
+      "Sí. Cada álbum admite una persona coautora, que tiene que estar en tu lista de amigos."
+    ]
+  ],
+  "related": [
+    "regalo-para-mi-tia",
+    "regalo-para-mi-sobrino",
+    "regalo-para-mi-abuelo"
+  ],
+  "date": "2026-12-04"
+}

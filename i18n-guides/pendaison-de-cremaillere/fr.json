@@ -1,0 +1,66 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CH",
+  "query": "pendaison de crémaillère",
+  "title": "Pendaison de crémaillère : idées & photos | Albums.ink",
+  "desc": "Pendaison de crémaillère en Suisse : origine, invitations, apéro, voisins et cadeau – et toutes les photos des invités réunies avec un code QR.",
+  "h1": "Pendaison de crémaillère : organiser la fête du nouveau logement",
+  "lead": "En Suisse, Google complète « pendaison de crémaillère » par « origine », « définition », « signification » et « cadeau ». On fête l’entrée dans un nouveau logement avec ceux qui ont aidé au déménagement, la famille et les amis. Voici comment l’organiser et réunir toutes les photos.",
+  "body": [
+    "## D’où vient l’expression ?",
+    "Autrefois, la crémaillère était la tige de fer accrochée dans la cheminée pour suspendre la marmite. On la posait en dernier, puis on invitait ceux qui avaient aidé à construire ou à emménager à partager un repas.",
+    "## Organiser la fête",
+    "- <b>Le moment :</b> quelques semaines après l’emménagement, quand les cartons sont vidés.",
+    "- <b>La formule :</b> apéro dînatoire, raclette ou fondue selon la saison.",
+    "- <b>Les voisins :</b> prévenez-les ou invitez-les, et respectez le règlement de maison, notamment les heures de repos le soir.",
+    "- <b>La visite :</b> faites le tour du logement au début, avant que la fête batte son plein.",
+    "## Le cadeau",
+    "Une plante, une bouteille, quelque chose pour la cuisine ou une carte pour le nouveau chez-soi.",
+    "## Toutes les photos avec un code QR",
+    "Chacun prend des photos avec son téléphone. Avec un <b>album d’événement</b> sur Albums, tout arrive au même endroit :",
+    "1. Créez un album, par exemple « Crémaillère chez Léa et Marc ».",
+    "2. Imprimez le code QR et posez-le à l’entrée et sur la table de l’apéro.",
+    "3. Les invités le scannent avec l’appareil photo du téléphone et envoient photos et vidéos dans le navigateur, sans rien installer.",
+    "4. Avec <b>« Retenir les photos des invités »</b>, vous approuvez chaque envoi avant qu’il apparaisse.",
+    "5. Ensuite, téléchargez l’album complet en un seul fichier ZIP.",
+    "Les photos envoyées sans connexion apparaissent de façon anonyme. Les invités connectés reçoivent en plus un brouillon privé avec seulement leurs propres envois.",
+    "!cta",
+    "## Prix",
+    "Un album d’événement est un achat unique : Small 39,99 USD, Medium 69,99 USD ou Large 129,99 USD. Gratuit pour les invités. Photos jusqu’en 4K ; l’album est conservé 6 mois à partir du premier envoi et peut être prolongé."
+  ],
+  "cta": {
+    "h2": "Créer l’album de la crémaillère",
+    "p": "Un code QR, toutes les photos au même endroit.",
+    "btn": "Créer un album d’événement →"
+  },
+  "cta2": {
+    "h2": "Le nouveau chez-vous en photos",
+    "p": "Tout le monde envoie dans le navigateur, vous téléchargez l’album complet.",
+    "btn": "Commencer →"
+  },
+  "faq": [
+    [
+      "Que veut dire pendre la crémaillère ?",
+      "Fêter son installation dans un nouveau logement avec ses proches."
+    ],
+    [
+      "Que faut-il apporter ?",
+      "Une plante, une bouteille ou un petit objet pour la maison. Demandez aux hôtes s’ils ont besoin de quelque chose."
+    ],
+    [
+      "Les invités doivent-ils installer quelque chose ?",
+      "Non. Ils scannent le code QR et envoient leurs photos dans le navigateur."
+    ],
+    [
+      "Combien de temps les photos sont-elles conservées ?",
+      "6 mois à partir du premier envoi, avec possibilité de prolonger."
+    ]
+  ],
+  "related": [
+    "soiree-raclette",
+    "qr-code-for-photos-at-party",
+    "fete-de-fiancailles"
+  ],
+  "date": "2026-12-04"
+}

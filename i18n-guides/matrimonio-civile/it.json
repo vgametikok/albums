@@ -1,0 +1,68 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "IT",
+  "query": "matrimonio civile come funziona",
+  "title": "Matrimonio civile: come funziona e idee | Albums.ink",
+  "desc": "Matrimonio civile in Comune: pubblicazioni, testimoni, cerimonia e festa dopo il rito – e tutte le foto degli invitati raccolte con un QR code.",
+  "h1": "Matrimonio civile: come funziona, passo per passo",
+  "lead": "Google completa «matrimonio civile» con «come funziona», «in comune», «quanti testimoni» e «Roma». Il rito civile è breve, ma va preparato con un po’ di anticipo. Ecco i passaggi principali e un’idea per raccogliere le foto di tutti.",
+  "body": [
+    "## Come funziona",
+    "1. <b>Pubblicazioni:</b> si richiedono all’Ufficio di Stato Civile del Comune e restano affisse almeno 8 giorni.",
+    "2. <b>Data:</b> il matrimonio si può celebrare dal quarto giorno dopo la fine delle pubblicazioni ed entro 180 giorni.",
+    "3. <b>Testimoni:</b> ne servono due, maggiorenni.",
+    "4. <b>Cerimonia:</b> l’ufficiale di stato civile legge gli articoli del Codice civile, gli sposi dicono il loro sì e firmano.",
+    "## Dove",
+    "- In sala comunale, oppure in una delle location autorizzate dal Comune, come ville o palazzi storici.",
+    "- Chiedete in Comune le regole su riso, petali e coriandoli all’uscita.",
+    "## Dopo il rito",
+    "- Rinfresco, pranzo o cena con gli invitati.",
+    "- Una foto di gruppo con tutti, prima di andare al ristorante.",
+    "## Tutte le foto con un QR code",
+    "Ognuno fotografa con il proprio telefono. Con un <b>album evento</b> su Albums, tutto arriva in un unico posto:",
+    "1. Crea un album, per esempio «Matrimonio Giulia e Marco».",
+    "2. Stampa il QR code e mettilo sui tavoli del ricevimento o mandalo nel gruppo WhatsApp.",
+    "3. Gli invitati lo inquadrano con la fotocamera del telefono e caricano foto e video nel browser, senza installare nulla.",
+    "4. Con <b>«Trattieni le foto degli invitati»</b> approvi ogni contenuto prima che compaia.",
+    "5. Dopo la festa scarichi l’intero album in un unico file ZIP.",
+    "I caricamenti senza accesso compaiono in forma anonima. Gli invitati che hanno effettuato l’accesso ricevono anche una bozza privata solo con i propri caricamenti.",
+    "!cta",
+    "## Prezzi",
+    "Un album evento è un acquisto unico: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis per gli invitati. Foto fino a 4K; l’album resta salvato 6 mesi dal primo caricamento e si può prolungare."
+  ],
+  "cta": {
+    "h2": "Crea l’album del matrimonio",
+    "p": "Un QR code, tutte le foto in un posto.",
+    "btn": "Crea un album evento →"
+  },
+  "cta2": {
+    "h2": "Il vostro sì da ogni angolo",
+    "p": "Tutti caricano dal browser, tu scarichi l’intero album.",
+    "btn": "Inizia →"
+  },
+  "faq": [
+    [
+      "Quanti testimoni servono per il matrimonio civile?",
+      "Due testimoni maggiorenni."
+    ],
+    [
+      "Quanto dura la cerimonia?",
+      "In genere è breve, spesso meno di mezz’ora. Chiedete i tempi al vostro Comune."
+    ],
+    [
+      "Gli invitati devono installare qualcosa?",
+      "No. Inquadrano il QR code e caricano dal browser."
+    ],
+    [
+      "Per quanto tempo restano salvate le foto?",
+      "6 mesi dal primo caricamento, e si può prolungare."
+    ]
+  ],
+  "related": [
+    "addio-al-nubilato",
+    "nozze-d-argento",
+    "collect-wedding-photos-from-guests"
+  ],
+  "date": "2026-12-04"
+}

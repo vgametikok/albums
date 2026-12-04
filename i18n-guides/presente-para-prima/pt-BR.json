@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "query": "presente para prima",
+  "title": "Presente para prima: especial e personalizado | Albums.ink",
+  "desc": "Presente para prima de aniversário, 15, 40 ou 50 anos: um álbum de histórias com fotos, vídeos e a sua voz, das férias na casa da vó até hoje. Grátis.",
+  "h1": "Presente para prima: as histórias que só vocês têm",
+  "lead": "O Google completa «presente para prima» com «de aniversário», «especial», «de 15 anos», «de 40 anos» e «50 anos». Prima é quase irmã: férias na casa da vó, Natal em família, segredos de infância. Um presente especial é contar essa história em um álbum, com fotos, vídeos e a sua voz.",
+  "body": [
+    "## Ideias para o álbum",
+    "- <b>Infância:</b> férias na casa da vó, piscina de plástico, festa junina.",
+    "- <b>Adolescência:</b> os 15 anos, as viagens, as músicas da época.",
+    "- <b>Datas redondas:</b> para os 40 ou 50 anos, um capítulo por década.",
+    "- <b>A família toda:</b> tios e primos mandam uma mensagem de voz.",
+    "## Capítulos que funcionam",
+    "1. Quando éramos pequenas.",
+    "2. Natais e férias.",
+    "3. As grandes fases.",
+    "4. O que eu desejo para você.",
+    "No Albums você cria um <b>álbum de histórias</b> com fotos, vídeos e mensagens de voz, dividido em capítulos e narrado com a sua voz. Os álbuns são ilimitados e ficam pelo tempo que você quiser. As fotos gratuitas são salvas com até 2048 px no lado maior.",
+    "1. Entre com o Google e crie um álbum, por exemplo «Para a prima Ju – 40 anos».",
+    "2. Adicione fotos e vídeos capítulo por capítulo, com uma legenda curta.",
+    "3. Grave uma mensagem de voz direto no navegador.",
+    "4. Convide um coautor, por exemplo outro primo; a pessoa precisa estar na sua lista de amigos no Albums.",
+    "5. Escolha a visibilidade: Público, Amigos ou Só eu. Para fazer surpresa, use “Amigos, exceto…” e exclua a sua prima. Cada arquivo pode ter visibilidade própria. “Só eu” também esconde o álbum do coautor.",
+    "!cta",
+    "## Como entregar",
+    "Assistam juntas na festa ou mande o link pelo WhatsApp. Um álbum público abre no navegador com prévia da capa. “Amigos” significa todos os seus amigos: para mostrar a uma só pessoa, exclua os outros e confira de novo ao adicionar amigos. Um álbum “Só eu” não abre por link. Você pode baixar o álbum inteiro em um único arquivo ZIP."
+  ],
+  "cta": {
+    "h2": "Crie um álbum para a sua prima",
+    "p": "Fotos, vídeos e a sua voz. Grátis no navegador.",
+    "btn": "Criar álbum de histórias →"
+  },
+  "cta2": {
+    "h2": "Um capítulo novo a cada ano",
+    "p": "Os álbuns ficam pelo tempo que você quiser.",
+    "btn": "Começar grátis →"
+  },
+  "faq": [
+    [
+      "Que presente especial dar para uma prima?",
+      "Algo personalizado: as lembranças de vocês em um álbum com a sua voz."
+    ],
+    [
+      "Serve para os 15 anos?",
+      "Sim. Junte fotos da infância e mensagens da família."
+    ],
+    [
+      "O álbum de histórias é grátis?",
+      "Sim. Os álbuns de histórias são grátis e ilimitados."
+    ],
+    [
+      "Outra pessoa pode ajudar?",
+      "Sim. Cada álbum pode ter um coautor, que precisa estar na sua lista de amigos."
+    ]
+  ],
+  "related": [
+    "presente-para-irma",
+    "presente-para-melhor-amiga",
+    "presente-para-tia"
+  ],
+  "date": "2026-12-04"
+}

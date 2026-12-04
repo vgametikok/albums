@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "FR",
+  "query": "cadeau pour ma belle-fille",
+  "title": "Cadeau pour ma belle-fille : idée perso | Albums.ink",
+  "desc": "Idée cadeau pour votre belle-fille, pour ses 30 ou 40 ans ou pour Noël : un album-récit avec photos, vidéos et votre voix. Original, personnalisé, gratuit.",
+  "h1": "Cadeau pour ma belle-fille : une idée personnelle",
+  "lead": "Google complète « cadeau pour ma belle-fille » par « de 30 ans », « de 40 ans », « de 20 ans », « original » et « personnalisé ». Belle-fille de votre fils ou fille de votre conjoint, le plus difficile est de trouver le ton juste. Un album de vos moments en famille, avec quelques mots enregistrés, dit simplement : vous comptez pour nous.",
+  "body": [
+    "## Idées pour l’album",
+    "- <b>Bienvenue dans la famille :</b> du premier repas chez vous au mariage ou à aujourd’hui.",
+    "- <b>Pour ses 30 ou 40 ans :</b> un chapitre par grand moment partagé.",
+    "- <b>Avec les petits-enfants :</b> leurs dessins et un message vocal pour leur maman.",
+    "- <b>Les vacances ensemble :</b> la maison de famille, la plage, les fêtes de fin d’année.",
+    "## Chapitres qui fonctionnent",
+    "1. Notre première rencontre.",
+    "2. Les grandes étapes.",
+    "3. Les fêtes en famille.",
+    "4. Ce que nous te souhaitons.",
+    "Sur Albums, vous créez un <b>album-récit</b> avec photos, vidéos et messages vocaux, en chapitres et raconté avec votre voix. Les albums sont illimités et restent aussi longtemps que vous le souhaitez. Les photos gratuites sont enregistrées jusqu’à 2048 px sur le grand côté.",
+    "1. Connectez-vous avec Google et créez un album, par exemple « Pour Camille – 30 ans ».",
+    "2. Ajoutez photos et vidéos chapitre par chapitre, avec une courte légende.",
+    "3. Enregistrez un message vocal directement dans le navigateur.",
+    "4. Invitez un co-auteur, par exemple votre fils ; la personne doit être dans votre liste d’amis sur Albums.",
+    "5. Choisissez la visibilité : Public, Amis ou Moi seulement. Pour la surprise, utilisez « Amis, sauf… » et excluez votre belle-fille. Chaque fichier peut avoir sa propre visibilité. « Moi seulement » masque aussi l’album à votre co-auteur.",
+    "!cta",
+    "## L’offrir",
+    "Regardez-le ensemble le jour de la fête ou envoyez le lien. Un album public s’ouvre dans le navigateur avec un aperçu de la couverture. « Amis » signifie tous vos amis : pour le montrer à une seule personne, excluez les autres et revérifiez après chaque nouvel ami. Un album « Moi seulement » ne s’ouvre pas par lien. Vous pouvez télécharger l’album entier en un seul fichier ZIP."
+  ],
+  "cta": {
+    "h2": "Créer un album pour votre belle-fille",
+    "p": "Photos, vidéos et votre voix. Gratuit dans le navigateur.",
+    "btn": "Créer un album-récit →"
+  },
+  "cta2": {
+    "h2": "Un nouveau chapitre chaque année",
+    "p": "Les albums restent aussi longtemps que vous le souhaitez.",
+    "btn": "Commencer gratuitement →"
+  },
+  "faq": [
+    [
+      "Quel cadeau original pour ma belle-fille ?",
+      "Un cadeau personnalisé : vos moments en famille dans un album, avec votre voix."
+    ],
+    [
+      "Et s’il s’agit de la fille de mon conjoint ?",
+      "L’idée fonctionne aussi : racontez les moments partagés depuis votre rencontre, sans forcer."
+    ],
+    [
+      "L’album-récit est-il gratuit ?",
+      "Oui. Les albums-récits sont gratuits et illimités."
+    ],
+    [
+      "Quelqu’un peut-il m’aider ?",
+      "Oui. Chaque album peut avoir un co-auteur, qui doit être dans votre liste d’amis."
+    ]
+  ],
+  "related": [
+    "cadeau-pour-ma-belle-mere",
+    "cadeau-pour-ma-fille",
+    "cadeau-pour-mon-fils"
+  ],
+  "date": "2026-12-04"
+}

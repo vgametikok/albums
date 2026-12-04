@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "CO",
+  "query": "pedida de mano ideas",
+  "title": "Pedida de mano: ideas originales y sorpresa | Albums.ink",
+  "desc": "Ideas para una pedida de mano sorpresa en Colombia: playa, cena o en casa con la familia, decoración y cómo reunir todas las fotos y videos con un código QR.",
+  "h1": "Pedida de mano: ideas originales para la sorpresa",
+  "lead": "En Colombia, Google completa «pedida de mano» con «en la playa», «en Cartagena», «ideas originales», «decoración», «cena» y «sorpresa». Si la familia y los amigos están escondidos para ver el momento, cada uno lo graba desde su celular. Así planeas la sorpresa y reúnes todo después.",
+  "body": [
+    "## Ideas originales",
+    "- <b>En la playa:</b> al atardecer, con un camino de velas o flores en la arena.",
+    "- <b>En una cena:</b> en el restaurante donde tuvieron su primera cita o en una terraza.",
+    "- <b>En casa con la familia:</b> la sorpresa en una reunión con los papás y los hermanos.",
+    "- <b>En un viaje:</b> en un mirador o en la ciudad que siempre quisieron conocer.",
+    "## Cómo organizarla",
+    "1. Elige el lugar y la hora, con un plan B si llueve.",
+    "2. Pon de acuerdo a una o dos personas de confianza para la logística.",
+    "3. Ubica a los invitados donde no se vean y define una señal.",
+    "4. Después del sí, brindis, abrazos y celebración.",
+    "## Decoración",
+    "- Letras luminosas o un letrero con la pregunta.",
+    "- Flores, velas y fotos de la pareja.",
+    "## Todas las fotos con un código QR",
+    "Cada quien toma fotos con su celular. Con un <b>álbum de evento</b> en Albums, todas quedan en un solo lugar:",
+    "1. Crea un álbum, por ejemplo «Pedida de mano Laura y Andrés».",
+    "2. Imprime el código QR y déjalo en las mesas de la celebración o compártelo por WhatsApp.",
+    "3. Los invitados escanean con la cámara del celular y suben fotos y videos desde el navegador, sin instalar nada.",
+    "4. Con <b>«Retener fotos de invitados»</b> apruebas cada foto antes de que aparezca.",
+    "5. Después descargas el álbum completo en un solo archivo ZIP.",
+    "Las fotos subidas sin iniciar sesión aparecen como anónimas. Los invitados con sesión iniciada reciben además un borrador privado solo con sus propias fotos.",
+    "!cta",
+    "## Precios",
+    "Un álbum de evento es un pago único: Small 39,99 USD, Medium 69,99 USD o Large 129,99 USD. Gratis para los invitados. Fotos hasta 4K; el álbum se guarda 6 meses desde la primera subida y se puede extender."
+  ],
+  "cta": {
+    "h2": "Crea el álbum de la pedida",
+    "p": "Un código QR, todas las fotos en un lugar.",
+    "btn": "Crear álbum de evento →"
+  },
+  "cta2": {
+    "h2": "El sí, desde todos los ángulos",
+    "p": "Todos suben desde el navegador y tú descargas el álbum completo.",
+    "btn": "Empezar →"
+  },
+  "faq": [
+    [
+      "¿Quién va a una pedida de mano?",
+      "Depende de la pareja: puede ser solo los dos o con la familia y los amigos más cercanos."
+    ],
+    [
+      "¿Cómo junto los videos de todos?",
+      "Con un álbum de evento: cada invitado escanea el código QR y sube sus fotos y videos."
+    ],
+    [
+      "¿Los invitados tienen que instalar algo?",
+      "No. Escanean el código QR y suben las fotos desde el navegador."
+    ],
+    [
+      "¿Cuánto tiempo se guardan las fotos?",
+      "6 meses desde la primera subida, y se puede extender."
+    ]
+  ],
+  "related": [
+    "despedida-de-soltera",
+    "collect-wedding-photos-from-guests",
+    "qr-code-for-photos-at-party"
+  ],
+  "date": "2026-12-04"
+}

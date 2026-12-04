@@ -1,0 +1,71 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "casamento na praia",
+  "title": "Casamento na praia: simples e barato | Albums.ink",
+  "desc": "Casamento na praia simples: horário, vento, roupa dos convidados, autorização e roteiro – e todas as fotos dos convidados reunidas com um QR code.",
+  "h1": "Casamento na praia: como organizar um dia simples e bonito",
+  "lead": "O Google completa «casamento na praia» com «simples», «vestido», «RJ», «simples e barato», «SP» e «roupa masculina». Pé na areia e pôr do sol encantam, mas exigem planejamento com vento, maré e calor. Veja o essencial e como juntar as fotos de todos.",
+  "body": [
+    "## Antes de marcar",
+    "- <b>Local:</b> pousada, quiosque ou clube de praia facilitam a estrutura. Em praia pública, consulte a prefeitura sobre autorização.",
+    "- <b>Horário:</b> o fim da tarde é mais fresco e tem a luz do pôr do sol.",
+    "- <b>Plano B:</b> tenda ou espaço coberto para chuva e vento forte.",
+    "- <b>Civil:</b> a parte legal é feita no cartório; a cerimônia na praia pode ser simbólica ou religiosa.",
+    "## Roupa e conforto",
+    "- Convidados: tecidos leves; para homens, linho e camisa clara.",
+    "- Rasteirinha ou chinelo personalizado para quem quiser tirar o salto.",
+    "- Água, leque e protetor solar à mão.",
+    "## Roteiro simples",
+    "1. Recepção com água de coco.",
+    "2. Cerimônia pé na areia.",
+    "3. Foto de todos os convidados.",
+    "4. Jantar, brinde e festa.",
+    "## Todas as fotos com um QR code",
+    "Cada convidado tira fotos com o próprio celular. Com um <b>álbum de evento</b> no Albums, tudo fica em um só lugar:",
+    "1. Crie um álbum, por exemplo «Casamento Bia & Rafa – Búzios».",
+    "2. Imprima o QR code e coloque nas mesas e na entrada, ou mande no grupo do WhatsApp.",
+    "3. Os convidados apontam a câmera do celular e enviam fotos e vídeos pelo navegador, sem instalar nada.",
+    "4. Com <b>“Reter fotos dos convidados”</b> você aprova cada envio antes de aparecer.",
+    "5. Depois, baixe o álbum inteiro em um único arquivo ZIP.",
+    "Envios sem login aparecem como anônimos. Convidados logados recebem também um rascunho privado só com os próprios envios.",
+    "!cta",
+    "## Preços",
+    "Um álbum de evento é uma compra única: Small US$ 39,99, Medium US$ 69,99 ou Large US$ 129,99. Grátis para os convidados. Fotos em até 4K; o álbum fica guardado por 6 meses a partir do primeiro envio e pode ser estendido."
+  ],
+  "cta": {
+    "h2": "Crie o álbum do casamento",
+    "p": "Um QR code, todas as fotos em um só lugar.",
+    "btn": "Criar álbum de evento →"
+  },
+  "cta2": {
+    "h2": "O pôr do sol de todos os ângulos",
+    "p": "Todos enviam pelo navegador, você baixa o álbum inteiro.",
+    "btn": "Começar →"
+  },
+  "faq": [
+    [
+      "Como fazer um casamento na praia simples e barato?",
+      "Poucos convidados, cerimônia ao pôr do sol e recepção numa pousada ou quiosque reduzem a estrutura."
+    ],
+    [
+      "Precisa de autorização?",
+      "Em praias públicas, consulte a prefeitura da cidade antes de fechar a data."
+    ],
+    [
+      "Os convidados precisam instalar algo?",
+      "Não. Eles escaneiam o QR code e enviam pelo navegador."
+    ],
+    [
+      "Por quanto tempo as fotos ficam guardadas?",
+      "6 meses a partir do primeiro envio, e dá para estender."
+    ]
+  ],
+  "related": [
+    "festa-de-noivado",
+    "renovacao-de-votos",
+    "cha-bar"
+  ],
+  "date": "2026-12-04"
+}

@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "VN",
+  "query": "quà tặng bạn đi du học",
+  "title": "Quà tặng bạn đi du học: ý nghĩa, mang theo được | Albums.ink",
+  "desc": "Quà tặng bạn thân sắp đi du học: một album câu chuyện với ảnh, video và lời nhắn của cả nhóm, mở được ở bất cứ đâu trên trình duyệt. Miễn phí.",
+  "h1": "Quà tặng bạn đi du học: kỷ niệm mang theo khắp nơi",
+  "lead": "Google gợi ý «quà tặng bạn đi du học» với «sắp đi du học», «bạn nữ», «bạn nam», «bạn thân» và «chia tay». Vali đã chật, quà to khó mang. Một album kỷ niệm với ảnh, video và giọng nói của cả nhóm thì bạn mở được ngay cả khi ở bên kia nửa vòng trái đất.",
+  "body": [
+    "## Ý tưởng cho album",
+    "- <b>Những năm cấp ba, đại học:</b> lớp học, kỷ yếu, những buổi trà sữa.",
+    "- <b>Những chuyến đi chung:</b> Đà Lạt, Vũng Tàu, phượt cuối tuần.",
+    "- <b>Lời nhắn của cả nhóm:</b> mỗi người ghi âm một câu chúc.",
+    "- <b>Một chút quê nhà:</b> ảnh quán quen, món ăn, con đường hay đi.",
+    "## Các chương gợi ý",
+    "1. Ngày đầu quen nhau.",
+    "2. Những chuyến đi.",
+    "3. Lời chúc của mọi người.",
+    "4. Hẹn ngày về.",
+    "Trên Albums, bạn tạo <b>album câu chuyện</b> từ ảnh, video và ghi âm, chia theo chương và có thể thuyết minh bằng giọng của mình. Album không giới hạn và được giữ lâu như bạn muốn. Ảnh miễn phí được lưu với cạnh dài tối đa 2048 px.",
+    "1. Đăng nhập bằng Google và tạo album, ví dụ «Gửi Linh – đi du học bình an».",
+    "2. Thêm ảnh và video theo từng chương kèm một dòng chú thích.",
+    "3. Ghi âm lời nhắn ngay trên trình duyệt.",
+    "4. Mời một đồng tác giả, ví dụ một người bạn trong nhóm; người đó cần có trong danh sách bạn bè của bạn trên Albums.",
+    "5. Chọn chế độ hiển thị: Công khai, Bạn bè hoặc Chỉ mình tôi. Muốn giữ bí mật thì dùng «Bạn bè, trừ…» và loại bạn ấy ra. Mỗi tệp có thể có chế độ hiển thị riêng. «Chỉ mình tôi» cũng ẩn album với đồng tác giả.",
+    "!cta",
+    "## Cách tặng",
+    "Cùng xem trong buổi tiệc chia tay hoặc gửi link qua Zalo, Messenger trước ngày bay. Album công khai mở trên trình duyệt với ảnh bìa xem trước. «Bạn bè» nghĩa là tất cả bạn bè của bạn: muốn chỉ một người xem thì loại những người khác và kiểm tra lại khi kết bạn mới. Album «Chỉ mình tôi» không mở được bằng link. Bạn có thể tải toàn bộ album thành một tệp ZIP."
+  ],
+  "cta": {
+    "h2": "Tạo album tặng bạn đi du học",
+    "p": "Ảnh, video và giọng nói của bạn. Miễn phí trên trình duyệt.",
+    "btn": "Tạo album câu chuyện →"
+  },
+  "cta2": {
+    "h2": "Thêm chương mới mỗi lần gặp lại",
+    "p": "Album được giữ lâu như bạn muốn.",
+    "btn": "Bắt đầu miễn phí →"
+  },
+  "faq": [
+    [
+      "Tặng gì cho bạn sắp đi du học mà không chiếm chỗ trong vali?",
+      "Một album trực tuyến: bạn ấy mở bằng link trên trình duyệt ở bất cứ đâu."
+    ],
+    [
+      "Cả nhóm có thể cùng góp lời chúc không?",
+      "Mỗi album có một đồng tác giả. Những người khác có thể gửi ảnh và đoạn ghi âm để bạn thêm vào."
+    ],
+    [
+      "Album câu chuyện có miễn phí không?",
+      "Có. Album câu chuyện miễn phí và không giới hạn."
+    ],
+    [
+      "Có thể làm chung với bạn khác không?",
+      "Có. Mỗi album có một đồng tác giả, người đó cần là bạn bè của bạn trên Albums."
+    ]
+  ],
+  "related": [
+    "qua-tang-ban-than",
+    "lam-album-anh-ky-niem",
+    "tiec-chia-tay-dong-nghiep"
+  ],
+  "date": "2026-12-04"
+}

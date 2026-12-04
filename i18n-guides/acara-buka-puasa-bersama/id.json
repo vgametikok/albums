@@ -1,0 +1,71 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ID",
+  "query": "susunan acara buka puasa bersama",
+  "title": "Susunan Acara Buka Puasa Bersama & Ide Seru | Albums.ink",
+  "desc": "Contoh susunan acara buka puasa bersama di kantor, sekolah atau keluarga: rundown, MC, doa, ide games – dan semua foto peserta terkumpul lewat kode QR.",
+  "h1": "Susunan Acara Buka Puasa Bersama: Rundown dan Ide",
+  "lead": "Google melengkapi «acara buka puasa bersama» dengan «perusahaan», «susunan acara», «doa», «rundown», «MC» dan «di kantor». Bukber adalah momen silaturahmi saat Ramadan. Berikut contoh rundown yang bisa disesuaikan, plus cara mengumpulkan foto semua peserta.",
+  "body": [
+    "## Contoh rundown",
+    "1. Peserta datang dan registrasi.",
+    "2. Pembukaan oleh MC, sambutan singkat panitia atau pimpinan.",
+    "3. Tilawah dan kultum menjelang magrib.",
+    "4. Doa berbuka, lalu berbuka dengan takjil.",
+    "5. Salat Magrib berjamaah.",
+    "6. Makan bersama, foto bersama dan penutup.",
+    "## Ide supaya lebih seru",
+    "- <b>Kantor:</b> santunan anak yatim atau berbagi takjil ke sekitar kantor.",
+    "- <b>Sekolah atau reuni:</b> kuis kenangan dan doorprize.",
+    "- <b>Keluarga:</b> masak bersama dan foto keluarga besar.",
+    "## Tips panitia",
+    "- Pastikan tempat salat dan air wudu tersedia.",
+    "- Atur waktu sambutan agar tidak mepet azan.",
+    "## Semua foto lewat satu kode QR",
+    "Setiap orang memotret dengan ponselnya sendiri. Dengan <b>album acara</b> di Albums, semuanya terkumpul di satu tempat:",
+    "1. Buat album, misalnya «Bukber Tim Marketing».",
+    "2. Cetak kode QR dan letakkan di meja registrasi dan meja makan, atau kirim lewat grup WhatsApp.",
+    "3. Peserta memindai dengan kamera ponsel dan mengunggah foto serta video di browser, tanpa instal apa pun.",
+    "4. Aktifkan <b>“Tahan foto tamu”</b> untuk menyetujui unggahan sebelum tampil.",
+    "5. Setelah acara, unduh seluruh album sebagai satu file ZIP.",
+    "Unggahan tanpa login tampil secara anonim. Tamu yang login juga mendapat salinan draf pribadi berisi unggahan mereka sendiri saja.",
+    "!cta",
+    "## Harga",
+    "Album acara dibeli sekali: Small 39,99 USD, Medium 69,99 USD, atau Large 129,99 USD. Gratis untuk tamu. Foto hingga 4K; album disimpan 6 bulan sejak unggahan pertama dan bisa diperpanjang."
+  ],
+  "cta": {
+    "h2": "Buat album bukber",
+    "p": "Satu kode QR, semua foto di satu tempat.",
+    "btn": "Buat album acara →"
+  },
+  "cta2": {
+    "h2": "Kebersamaan Ramadan dari semua sudut",
+    "p": "Peserta mengunggah di browser, Anda mengunduh seluruh album.",
+    "btn": "Mulai →"
+  },
+  "faq": [
+    [
+      "Apa saja susunan acara buka puasa bersama?",
+      "Umumnya pembukaan, sambutan, kultum, doa berbuka, salat Magrib, lalu makan bersama dan penutup."
+    ],
+    [
+      "Bagaimana mengumpulkan foto dari semua peserta?",
+      "Dengan album acara: peserta memindai kode QR dan mengunggah dari browser."
+    ],
+    [
+      "Apakah peserta perlu menginstal sesuatu?",
+      "Tidak. Cukup pindai kode QR dan unggah di browser."
+    ],
+    [
+      "Berapa lama foto disimpan?",
+      "6 bulan sejak unggahan pertama, dan bisa diperpanjang."
+    ]
+  ],
+  "related": [
+    "acara-gathering-kantor",
+    "arisan-keluarga",
+    "acara-reuni-sekolah"
+  ],
+  "date": "2026-12-04"
+}

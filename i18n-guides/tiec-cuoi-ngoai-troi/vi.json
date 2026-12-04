@@ -1,0 +1,71 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "VN",
+  "query": "tiệc cưới ngoài trời",
+  "title": "Tiệc cưới ngoài trời: kinh nghiệm tổ chức | Albums.ink",
+  "desc": "Kinh nghiệm tổ chức tiệc cưới ngoài trời ở TP.HCM, Đà Nẵng: chọn thời điểm, phương án mưa, ánh sáng, muỗi – và gom ảnh của khách bằng một mã QR.",
+  "h1": "Tiệc cưới ngoài trời: chuẩn bị gì để không bị động",
+  "lead": "Google gợi ý «tiệc cưới ngoài trời» với «giá TP.HCM», «đồng xanh», «gọi là gì», «Sài Gòn» và «Đà Nẵng». Tiệc cưới ngoài trời (garden hay beach wedding) thoáng và gần gũi, nhưng phụ thuộc nhiều vào thời tiết. Đây là những điều cần chuẩn bị.",
+  "body": [
+    "## Chọn thời điểm",
+    "- <b>Mùa khô:</b> ở miền Nam, khoảng tháng 12 đến tháng 4 ít mưa hơn.",
+    "- <b>Giờ tiệc:</b> buổi chiều muộn hoặc tối để tránh nắng gắt.",
+    "- <b>Phương án mưa:</b> luôn có lều, mái che hoặc sảnh trong nhà dự phòng.",
+    "## Danh sách cần lo",
+    "- Đèn trang trí và nguồn điện đủ cho âm thanh.",
+    "- Xịt chống muỗi, quạt, nước uống.",
+    "- Lối đi cho người lớn tuổi, tránh cỏ ướt và cát lún.",
+    "- Phần lễ gia tiên vẫn làm tại nhà; tiệc ngoài trời là phần đãi khách.",
+    "## Trình tự tiệc gợi ý",
+    "1. Đón khách, chụp ảnh ở backdrop.",
+    "2. Cô dâu chú rể bước vào, phát biểu của hai họ.",
+    "3. Rót rượu, cắt bánh, khai tiệc.",
+    "4. Đi chào từng bàn và chụp ảnh cùng khách.",
+    "## Gom ảnh của khách bằng một mã QR",
+    "Ai cũng chụp bằng điện thoại của mình. Với <b>album sự kiện</b> trên Albums, mọi ảnh về một nơi:",
+    "1. Tạo album, ví dụ «Tiệc cưới Minh & Thảo».",
+    "2. In mã QR đặt trên bàn tiệc, bàn đón khách hoặc gửi qua Zalo.",
+    "3. Khách quét bằng camera điện thoại và tải ảnh, video lên trên trình duyệt, không cần cài đặt.",
+    "4. Bật <b>«Tạm giữ ảnh của khách»</b> để duyệt trước khi ảnh hiển thị.",
+    "5. Sau đó tải toàn bộ album thành một tệp ZIP.",
+    "Ảnh tải lên khi không đăng nhập sẽ hiển thị ẩn danh. Khách đã đăng nhập còn nhận một bản nháp riêng tư chỉ gồm ảnh của chính họ.",
+    "!cta",
+    "## Giá",
+    "Album sự kiện mua một lần: Small 39,99 USD, Medium 69,99 USD hoặc Large 129,99 USD. Khách dùng miễn phí. Ảnh tối đa 4K; album được lưu 6 tháng kể từ lần tải lên đầu tiên và có thể gia hạn."
+  ],
+  "cta": {
+    "h2": "Tạo album tiệc cưới",
+    "p": "Một mã QR, mọi tấm ảnh ở một nơi.",
+    "btn": "Tạo album sự kiện →"
+  },
+  "cta2": {
+    "h2": "Ngày vui từ mọi góc nhìn",
+    "p": "Mọi người tải lên trên trình duyệt, bạn tải về cả album.",
+    "btn": "Bắt đầu →"
+  },
+  "faq": [
+    [
+      "Tiệc cưới ngoài trời gọi là gì?",
+      "Thường gọi là garden wedding (tiệc trên bãi cỏ, sân vườn) hoặc beach wedding (tiệc trên bãi biển)."
+    ],
+    [
+      "Trời mưa thì sao?",
+      "Hãy thuê lều hoặc chọn địa điểm có sảnh trong nhà dự phòng."
+    ],
+    [
+      "Khách có phải cài đặt gì không?",
+      "Không. Khách quét mã QR và tải ảnh lên trên trình duyệt."
+    ],
+    [
+      "Ảnh được lưu bao lâu?",
+      "6 tháng kể từ lần tải lên đầu tiên, có thể gia hạn."
+    ]
+  ],
+  "related": [
+    "dam-cuoi-nho-gon",
+    "le-vu-quy",
+    "collect-wedding-photos-from-guests"
+  ],
+  "date": "2026-12-04"
+}

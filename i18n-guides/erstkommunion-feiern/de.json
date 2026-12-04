@@ -1,0 +1,70 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "AT",
+  "query": "erstkommunion feiern",
+  "title": "Erstkommunion feiern: Ideen & Fotos | Albums.ink",
+  "desc": "Erstkommunion feiern in Österreich: zuhause oder im Gasthaus, Ablauf, Deko und Ideen – und alle Fotos der Verwandten per QR-Code in einem Album.",
+  "h1": "Erstkommunion feiern: zuhause oder im Gasthaus",
+  "lead": "Google ergänzt «Erstkommunion feiern» mit «Ideen», «in der Nähe», «Wien», «Tirol», «einfach» und «zuhause». In Österreich gehen die Kinder meist in der 2. Klasse Volksschule zur Erstkommunion; den Termin legt die Pfarre fest. So planen Sie die Feier danach.",
+  "body": [
+    "## Wo feiern?",
+    "- <b>Gasthaus:</b> Mittagessen nach der Messe, früh reservieren – an Kommuniontagen sind die Lokale rund um die Kirche schnell voll.",
+    "- <b>Zuhause:</b> Buffet, Kuchen und Torte, im Garten, wenn das Wetter passt.",
+    "- <b>Einfach:</b> Kaffee und Kuchen nur mit Paten, Großeltern und Geschwistern.",
+    "## Ablauf",
+    "1. Festmesse in der Pfarrkirche.",
+    "2. Gruppenbild der Erstkommunionkinder vor der Kirche.",
+    "3. Mittagessen mit der Familie.",
+    "4. Kaffee, Torte und Zeit für Spiele.",
+    "## Ideen",
+    "- Die Kommunionkerze und die Fotos aus der Vorbereitung bei der Tischmutter auf einem eigenen Tisch.",
+    "- Ein kleines Gästebuch, in das Verwandte Wünsche schreiben.",
+    "- Fragen Sie vorab in der Pfarre, ob in der Messe fotografiert werden darf.",
+    "## Alle Fotos mit einem QR-Code",
+    "Jeder fotografiert mit dem eigenen Handy. Mit einem <b>Event-Album</b> auf Albums landen die Bilder an einem Ort:",
+    "1. Ein Album anlegen, z. B. «Erstkommunion Lena».",
+    "2. Den QR-Code ausdrucken und auf die Tische stellen oder in die Familiengruppe schicken.",
+    "3. Gäste scannen mit der Handykamera und laden Fotos und Videos im Browser hoch – ohne Installation.",
+    "4. Mit <b>«Gästefotos zurückhalten»</b> geben Sie Uploads vor dem Erscheinen frei.",
+    "5. Danach laden Sie das ganze Album als eine ZIP-Datei herunter.",
+    "Uploads ohne Anmeldung erscheinen anonym. Angemeldete Gäste erhalten zusätzlich einen privaten Entwurf nur mit ihren eigenen Uploads.",
+    "!cta",
+    "## Preise",
+    "Ein Event-Album ist ein Einmalkauf: Small 39.99 USD, Medium 69.99 USD oder Large 129.99 USD. Für Gäste kostenlos. Fotos bis 4K; das Album wird 6 Monate ab dem ersten Upload gespeichert und kann verlängert werden."
+  ],
+  "cta": {
+    "h2": "Album zur Erstkommunion erstellen",
+    "p": "Ein QR-Code, alle Fotos an einem Ort.",
+    "btn": "Event-Album erstellen →"
+  },
+  "cta2": {
+    "h2": "Der große Tag aus jedem Blickwinkel",
+    "p": "Alle laden im Browser hoch, Sie laden das ganze Album herunter.",
+    "btn": "Jetzt starten →"
+  },
+  "faq": [
+    [
+      "Wann ist die Erstkommunion in Österreich?",
+      "Meist im Frühjahr, oft in der 2. Klasse Volksschule. Den genauen Termin legt die Pfarre fest."
+    ],
+    [
+      "Wer wird eingeladen?",
+      "Meist Eltern, Geschwister, Großeltern und Paten. Größere Feiern mit Tanten, Onkeln und Freunden sind ebenso üblich."
+    ],
+    [
+      "Müssen Gäste etwas installieren, um Fotos zu teilen?",
+      "Nein. Sie scannen den QR-Code und laden im Browser hoch."
+    ],
+    [
+      "Wie lange bleiben die Fotos gespeichert?",
+      "6 Monate ab dem ersten Upload, verlängerbar."
+    ]
+  ],
+  "related": [
+    "firmung-feiern",
+    "taufe-feiern",
+    "konfirmation-feiern"
+  ],
+  "date": "2026-12-04"
+}
