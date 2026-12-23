@@ -2,8 +2,8 @@
 // Лайки (059): счётчик и флаг «лайкнул автор» лежат в самой строке comments,
 // свои лайки — в comment_likes. opts.creator = { name, avatar } — автор альбома
 // или поста: его аватар с сердечком рисуется у лайкнутого им комментария.
-import { sb, currentUser, currentProfile } from './sb.js?v=ink261223c';
-import { el, clear, avatarImg, timeAgo, toast, needAuth, icon, t, fmtCount } from './ui.js?v=ink261223c';
+import { sb, currentUser, currentProfile } from './sb.js?v=ink261223d';
+import { el, clear, avatarImg, timeAgo, toast, needAuth, icon, t, fmtCount } from './ui.js?v=ink261223d';
 
 const C_COLS = 'id,body,created_at,parent_id,author_id,author:profiles!comments_author_id_fkey(username,display_name,avatar_url,plan)';
 

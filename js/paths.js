@@ -1,10 +1,10 @@
-import { sb, currentUser } from './sb.js?v=ink261223c';
-import { initI18n, t } from './i18n.js?v=ink261223c';
-import { mountHeader, el, icon } from './ui.js?v=ink261223c';
-import { formatUsd } from './money.js?v=ink261223c';
-import { TIERS } from './checkout.js?v=ink261223c';
-import { qrSvg } from './qr.js?v=ink261223c';
-import { trackLandingVisit } from './landing-funnel.js?v=ink261223c';
+import { sb, currentUser } from './sb.js?v=ink261223d';
+import { initI18n, t } from './i18n.js?v=ink261223d';
+import { mountHeader, el, icon } from './ui.js?v=ink261223d';
+import { formatUsd } from './money.js?v=ink261223d';
+import { TIERS } from './checkout.js?v=ink261223d';
+import { qrSvg } from './qr.js?v=ink261223d';
+import { trackLandingVisit } from './landing-funnel.js?v=ink261223d';
 
 const hub = !!document.getElementById('path-qr');
 

@@ -3,11 +3,11 @@
 // Экран личный и живёт в кабинете (ссылка — в профиле): calendar_albums после
 // миграции 050 отдаёт только альбомы вызывающего. Дата берётся из date_from
 // альбома (если владелец её задал), иначе из даты публикации.
-import { sb, currentProfile } from './sb.js?v=ink261223c';
+import { sb, currentProfile } from './sb.js?v=ink261223d';
 import {
   el, $, clear, mountShell, signUrls, albumCard, emptyState, icon, t, currentLang, proSet,
   showLogin,
-} from './ui.js?v=ink261223c';
+} from './ui.js?v=ink261223d';
 
 const app = $('#app');
 let year = null;   // null = все годы

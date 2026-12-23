@@ -8,7 +8,7 @@
 // Отличия площадок задаются через opts:
 //   refresh(el, path)            — переподпись протухшей ссылки (на сайте есть, в панели своя);
 //   onImageClick(items, i, urls) — что делать по клику на фото (лайтбокс или новая вкладка).
-import { el, clear, icon, playTriangle, dur, t } from './ui.js?v=ink261223c';
+import { el, clear, icon, playTriangle, dur, t } from './ui.js?v=ink261223d';
 
 /** Соотношение сторон медиа; null, если размеры неизвестны. */
 export function ratioOf(m) {

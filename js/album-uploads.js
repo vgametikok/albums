@@ -1,8 +1,8 @@
 // Positions are reserved at selection time. A slow transfer must never move
 // its photo behind a later one, even when a second batch joins the queue.
-import { sb, currentUser } from './sb.js?v=ink261223c';
-import { el, $, t, icon, thumbEl } from './ui.js?v=ink261223c';
-import { uploadMedia, kindOf, localPreview } from './upload.js?v=ink261223c';
+import { sb, currentUser } from './sb.js?v=ink261223d';
+import { el, $, t, icon, thumbEl } from './ui.js?v=ink261223d';
+import { uploadMedia, kindOf, localPreview } from './upload.js?v=ink261223d';
 
 const stages = {
   converting: 'stage_heic',

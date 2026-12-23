@@ -8,8 +8,8 @@
 //
 // Опрашиваем свою же строку профиля: plan виден владельцу по обычной политике
 // чтения, отдельная RPC не нужна.
-import { sb } from './sb.js?v=ink261223c';
-import { initI18n, t } from './i18n.js?v=ink261223c';
+import { sb } from './sb.js?v=ink261223d';
+import { initI18n, t } from './i18n.js?v=ink261223d';
 
 const DEADLINE = 120000;   // столько ждём активации, дальше показываем «ещё идёт»
 const STEP = 2500;

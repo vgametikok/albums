@@ -1,17 +1,17 @@
 // Страница альбома: обложка, главы, медиа, голосовые заметки, сайдбар, комментарии.
-import { sb, currentUser } from './sb.js?v=ink261223c';
+import { sb, currentUser } from './sb.js?v=ink261223d';
 import {
   el, $, clear, mountShell, signUrls, attachMediaRefresh, icon, playTriangle, toast, needAuth,
   currentLang, composition, fmtCount, timeAgo, dur, avatarImg, emptyState, albumCard, t,
   modal, thumbEl, moreButton, proSet, rejectedBadge,
-} from './ui.js?v=ink261223c';
+} from './ui.js?v=ink261223d';
 
 // am_id кадров события, отклонённых модератором (060)
 const REJECTED = new Set();
-import { mountComments } from './comments.js?v=ink261223c';
-import { trackAlbumView } from './stats.js?v=ink261223c';
-import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223c';
-import { downloadAlbumArchive } from './export.js?v=ink261223c';
+import { mountComments } from './comments.js?v=ink261223d';
+import { trackAlbumView } from './stats.js?v=ink261223d';
+import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223d';
+import { downloadAlbumArchive } from './export.js?v=ink261223d';
 
 const app = $('#app');
 const id = new URLSearchParams(location.search).get('id');
@@ -53,11 +53,11 @@ async function render(d) {
   // The editor and the fallback cover use the same snapshot.
   const signed = signUrls(paths);
   let story;
-  const getStory = () => story ??= import('./slideshow.js?v=ink261223c')
+  const getStory = () => story ??= import('./slideshow.js?v=ink261223d')
     .then(async module => ({ module, data: await module.publishedStory(d, all, signed) }))
     .catch(err => { story = null; throw err; });
   const entry = !a.is_event && all.some(m => m.kind === 'photo')
-    ? Promise.all([import('./album-entry.js?v=ink261223c'), getStory()])
+    ? Promise.all([import('./album-entry.js?v=ink261223d'), getStory()])
         .then(([module, { data }]) => ({ mount: module.mountAlbumEntry, data }))
         .catch(() => null)
     : null;
