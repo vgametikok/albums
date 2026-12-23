@@ -255,6 +255,7 @@ export default {
   search_ph: 'Buscar álbuns e criadores',
   nav_home: 'Início',
   nav_profile: 'Perfil',
+  create_new_album: 'Criar novo álbum',
   nav_posts: 'Posts',
   nav_friends: 'Amigos',
   new_album: "Álbum",

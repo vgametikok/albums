@@ -254,6 +254,7 @@
   search_ph: 'Поиск альбомов и авторов',
   nav_home: 'Главная',
   nav_profile: 'Профиль',
+  create_new_album: 'Создать новый альбом',
   nav_posts: 'Посты',
   nav_friends: 'Друзья',
   new_album: "Альбом",

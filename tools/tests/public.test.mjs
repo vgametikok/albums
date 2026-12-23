@@ -49,7 +49,7 @@ for (const lang of locales) {
         assert(sitemap.has(target),target);
       }
       assert(html.includes('class="ink-brand" href="'+publicPath('/',lang)+'"'),path);
-      assert(html.includes('class="ink-feed" href="/social/">'+dict.feed_short+'</a>'),path);
+      assert(html.includes('class="ink-feed" href="/social/">'+dict.feed_short+'</a><a class="ink-posts" href="/posts.html">'+dict.nav_posts+'</a>'),path);
       assert.equal(html.match(/\/css\/navigation\.css\?v=/g)?.length,1,path);
       const body = html.split('<body')[1];
       for (const [,key,value] of body.matchAll(/data-i18n="(\w+)"[^>]*>([^<]*)/g)) {

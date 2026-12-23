@@ -255,6 +255,7 @@ export default {
   search_ph: 'Cari album dan kreator',
   nav_home: 'Beranda',
   nav_profile: 'Profil',
+  create_new_album: 'Buat album baru',
   nav_posts: 'Postingan',
   nav_friends: 'Teman',
   new_album: "Album",

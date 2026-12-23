@@ -253,6 +253,7 @@
   search_ph: '앨범과 만든 사람 검색',
   nav_home: '홈',
   nav_profile: '프로필',
+  create_new_album: '새 앨범 만들기',
   nav_posts: '게시물',
   nav_friends: '친구',
   new_album: "앨범",

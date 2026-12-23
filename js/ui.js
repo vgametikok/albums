@@ -68,6 +68,7 @@ const I = {
   expand: '<path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="2"/>',
+  posts: '<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
   grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/>',
   // Три «глаза» QR-кода и пара модулей: узнаётся с 18px, в отличие от
@@ -368,8 +369,8 @@ export function needAuth(reason) {
 }
 
 /* ---------------- шапка ---------------- */
-// The logo always returns to the two products. Only the community has a
-// second level (albums/posts/friends). A private invitation stays in its tab.
+// Feed and Posts share one navigation row. Album creation belongs to the
+// community pages. Keep the private invitation and editor flows focused.
 export async function mountHeader(active, opts = {}) {
   await Promise.all([ready(), initI18n()]);
   const host = $('#shell');
@@ -383,17 +384,19 @@ export async function mountHeader(active, opts = {}) {
   const guides = (lang === 'en' ? '' : '/' + lang) + '/guides/';
   const workspace = active === 'editor' ? '/start.html?overview=1' : '/start.html';
   const social = ['home','posts','friends','profile','album','stats'].includes(active) && !focused;
-  const group = social ? 'community' : active;
+  const group = ['home','album'].includes(active) ? 'community' : active;
   const links = [
     ['qr', '/qr/', 'path_qr', 'qr'],
     ['personal', '/personal/', 'path_free', 'mic'],
     ['community', '/social/', 'feed_short', 'grid'],
+    ['posts', '/posts.html', 'nav_posts', 'posts'],
     ['guides', guides, 'foot_guides', 'book'],
     ['pricing','/pricing.html','foot_pricing','tag'],
   ];
   const item = ([k, href, label, glyph], showIcon = false) => el('a', {
     href:publicPath(href), 'aria-current': location.pathname === publicPath(href) ? 'page' : null,
-    class:[group === k && 'is-current', k === 'community' && 'ink-feed'].filter(Boolean).join(' '),
+    class:[group === k && 'is-current', k === 'community' && 'ink-feed',
+      k === 'posts' && 'ink-posts', k === 'create' && 'ink-mobile-create'].filter(Boolean).join(' '),
   }, (showIcon || k === 'community') && icon(glyph,18), t(label));
   const wide = el('nav', {class:'ink-links', 'aria-label':t('path_menu')}, links.map(link=>item(link)));
   const menu = el('details', {class:'ink-menu'});
@@ -401,7 +404,7 @@ export async function mountHeader(active, opts = {}) {
   const panel = el('nav', {class:'ink-panel','aria-label':t('path_menu')},
     links.filter(([k])=>k !== 'community').map(link=>item(link,true)),
     el('hr'),
-    item(['posts','/posts.html','nav_posts','grid'],true),
+    social && item(['create','/editor.html','create_new_album','plus'],true),
     me && item(['friends','/friends.html','nav_friends','users'],true),
     me && item(['stats','/stats.html','st_title','chart'],true),
     me && item(['workspace',workspace,'my_albums','book'],true),
@@ -422,6 +425,8 @@ export async function mountHeader(active, opts = {}) {
     actions.append(el('a', {class:'ink-work', href:workspace}, t('my_albums')));
   }
   actions.append(language);
+  const create = social && el('a', {class:'ink-create', href:'/editor.html'},
+    icon('plus',17), t('create_new_album'));
   if (me) {
     if (!focused && !opts.quiet) {
       const bell = el('span', {class:'ink-bell'});
@@ -430,9 +435,11 @@ export async function mountHeader(active, opts = {}) {
         if (bell.isConnected) bell.append(notifButton());
       }).catch(()=>bell.remove());
     }
+    if (create) actions.append(create);
     actions.append(el('a', {class:'ink-avatar', href:profile, 'aria-label':t('nav_profile'), title:t('nav_profile')},
       avatarImg(opts.quiet ? null : me.avatar_url, me.display_name || me.username, 37)));
   } else if (!focused) {
+    if (create) actions.append(create);
     const signing = ['workspace','editor'].includes(active);
     actions.append(el('a', {class:'ink-login', id:'account', href:signing ? '#signin' : active === 'personal' ? '/editor.html' : workspace,
       onclick:signing ? e=>{
@@ -453,15 +460,6 @@ export async function mountHeader(active, opts = {}) {
   clear(host).append(el('header',{class:'ink-head'+(opts.compact || focused ? ' compact-header' : '')},row));
   if (host.parentElement.classList.contains('wrap')) document.body.prepend(host);
   host.classList.add('ink-shell');
-  if (social) {
-    const sub = [
-      ['home','/social/','nav_albums','home'],['posts','/posts.html','nav_posts','grid'],
-      ...(me ? [['friends','/friends.html','nav_friends','users'],['stats','/stats.html','st_title','chart']] : []),
-    ];
-    host.after(el('nav',{class:'community-nav','aria-label':t('path_feed')},
-      sub.map(([k,href,label,glyph])=>el('a',{href,'aria-current':k===active?'page':null},icon(glyph,18),t(label))),
-      el('a',{class:'community-add',href:'/editor.html'}, icon('plus',17),t('new_album_title'))));
-  }
   return me;
 }
 
@@ -511,8 +509,8 @@ function mountMobileNav(active, me, onCreatePost) {
   }, icon(iconName, 22, { sw: active === key ? 2.2 : 1.8 }), el('span', { text: label }));
 
   document.body.appendChild(el('nav', { class: 'mobnav', 'aria-label':t('path_feed') },
-    item('home', '/social/', 'home', t('nav_albums')),
-    item('posts', '/posts.html', 'grid', t('nav_posts')),
+    item('home', '/social/', 'home', t('feed_short')),
+    item('posts', '/posts.html', 'posts', t('nav_posts')),
     // Скринридеру нужна полная формулировка: у кнопки только «+», и короткое
     // «Альбом» из шапки здесь не объясняло бы, что она делает.
     el(onCreatePost ? 'button' : 'a', {

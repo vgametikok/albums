@@ -253,6 +253,7 @@
   search_ph: 'アルバムや作成者を検索',
   nav_home: 'ホーム',
   nav_profile: 'プロフィール',
+  create_new_album: '新しいアルバムを作成',
   nav_posts: '投稿',
   nav_friends: '友だち',
   new_album: "アルバム",

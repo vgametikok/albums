@@ -253,6 +253,7 @@
   search_ph: 'Buscar álbumes y autores',
   nav_home: 'Inicio',
   nav_profile: 'Perfil',
+  create_new_album: 'Crear un álbum nuevo',
   nav_posts: 'Publicaciones',
   nav_friends: 'Amigos',
   new_album: "Álbum",

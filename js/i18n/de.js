@@ -253,6 +253,7 @@
   search_ph: 'Alben und Urheber suchen',
   nav_home: 'Start',
   nav_profile: 'Profil',
+  create_new_album: 'Neues Album erstellen',
   nav_posts: 'Beiträge',
   nav_friends: 'Freunde',
   new_album: "Album",

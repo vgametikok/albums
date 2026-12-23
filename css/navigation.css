@@ -5,26 +5,32 @@ html { scroll-padding-top:calc(var(--ink-height) + 14px) }
 #shell.ink-shell { display:block; position:sticky; top:0; z-index:62; width:100%; background:var(--ink-paper); border-bottom:1px solid var(--ink-border) }
 .site-shell:has(.ink-shell) { border:0; z-index:62 }
 #shell .ink-head { display:block; color:var(--ink-text); width:100%; padding:0; margin:0; min-height:0; max-width:none; border:none; font:600 15px/1.35 Manrope,system-ui,sans-serif; text-align:left; letter-spacing:normal }
-.ink-head *, .ink-shell, .community-nav * { box-sizing:border-box }
+.ink-head *, .ink-shell { box-sizing:border-box }
 .ink-head button, .ink-head summary { appearance:none; padding:0; background:none; border:0; font:inherit; cursor:pointer; color:inherit }
-.ink-head a,.ink-head a:visited,.community-nav a { color:inherit; text-decoration:none }
-.ink-head a:hover,.community-nav a:hover,.ink-head .is-current { color:var(--ink-red) }
+.ink-head a,.ink-head a:visited { color:inherit; text-decoration:none }
+.ink-head a:hover,.ink-head .is-current { color:var(--ink-red) }
 .ink-head .ink-row,.ink-tools,.ink-brand,.ink-head .ink-links,.ink-language,.ink-head .ink-login,.ink-menu summary,.ink-avatar,.ink-bell,.ink-head .ink-work,.ink-head .notif-btn { display:flex; align-items:center }
 .ink-head .ink-row { position:relative; min-height:var(--ink-height); gap:clamp(16px,2.5vw,44px); padding:7px clamp(16px,3.1vw,44px); margin:auto; max-width:1440px }
 .ink-brand { font-size:24px; letter-spacing:-.06em; gap:7px; flex:none; font-weight:800; min-height:42px }
 .ink-head .ink-brand img { width:1.36em; height:auto; margin:0; border-radius:0 }
 .ink-head .ink-links { gap:clamp(14px,1.65vw,28px); margin:0; flex:1; justify-content:center; text-align:center; min-width:0; line-height:1.25 }
-.ink-head .ink-links a,.ink-head .ink-work { font-size:14px; font-weight:750; padding:11px 0 }
+.ink-head .ink-links a,.ink-head .ink-work { font-size:14px; font-weight:750; padding:11px 0; white-space:nowrap }
 .ink-head .ink-links .is-current { color:#b13014; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px }
 .ink-tools { margin-left:auto; gap:14px; flex:none }
 .ink-head .ink-work { gap:6px; color:var(--ink-deep) }
 .ink-head .ink-login,.ink-head .ink-login:visited { background:#20231e; color:white; font-weight:750; font-size:14px; padding:10px 19px; min-height:44px; line-height:1.25; text-align:center; border-radius:100px; justify-content:center }
 .ink-head .ink-login:hover { background:#41463e; color:white }
+.ink-head .ink-create,.ink-head .ink-create:visited {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px;
+  padding:10px 16px; border-radius:30px; font:750 14px/1.25 Manrope,system-ui,sans-serif;
+  color:#15483f; background:#e3eee8; white-space:nowrap
+}
+.ink-head .ink-create:hover { background:#d3e7de; color:#0c3c32 }
 .ink-head .ink-avatar { border-radius:50%; overflow:hidden; justify-content:center; min-width:40px; height:42px }
 .ink-head .avatar { display:grid; place-items:center; color:#175445; background:#e3eee8; border-radius:50%; object-fit:cover; font-weight:800; margin:0 }
 .ink-head .ink-language { position:relative; gap:5px; font-weight:750; min-width:42px; height:44px; font-size:13px; justify-content:center }
 #shell .ink-language select.lang-select { position:absolute; inset:0; margin:0; border:0; padding:0; width:100%; min-width:0; height:100%; opacity:0; cursor:pointer }
-.ink-head .ink-language:focus-within,.ink-head :focus-visible,.community-nav :focus-visible { outline:3px solid #086394; outline-offset:3px; border-radius:8px }
+.ink-head .ink-language:focus-within,.ink-head :focus-visible { outline:3px solid #086394; outline-offset:3px; border-radius:8px }
 .ink-head .notif-btn { width:42px; height:42px; position:relative; justify-content:center; border-radius:50% }
 .ink-head .notif-btn:hover,.ink-head .ink-menu summary:hover { background:#f2efe8 }
 .ink-head .notif-badge { position:absolute; inset:0 0 auto auto; background:#bb3215; color:white; border-radius:40px; padding:2px 5px; font-size:11px }
@@ -38,37 +44,74 @@ html { scroll-padding-top:calc(var(--ink-height) + 14px) }
 .ink-head .ink-panel a { display:flex; align-items:center; gap:14px; min-height:47px; padding:10px 15px; border-radius:11px; font-size:15px; font-weight:700; text-align:left }
 .ink-head .ink-panel svg { flex:none }
 .ink-head .ink-panel a:hover,.ink-head .ink-panel .is-current { background:#f5f3ec }
+.ink-head .ink-panel hr:last-child { display:none }
 .ink-head .ink-panel hr { border:none; border-top:1px solid var(--ink-border); margin:6px 14px }
 .ink-shell + .wrap { padding-top:23px }
-.community-nav { display:flex; align-items:center; gap:28px; padding:10px clamp(20px,3.1vw,44px); margin:auto; max-width:1440px; font-size:14px; font-weight:750; color:#515e53; border-bottom:1px solid var(--ink-border) }
-.community-nav a { display:inline-flex; align-items:center; gap:7px; min-height:40px }
-.community-nav a[aria-current=page] { color:#a82c14 }
-.community-nav .community-add { margin-left:auto; padding:9px 17px; background:#e3eee8; border-radius:50px; color:var(--ink-deep) }
-.community-nav .community-add:hover { background:#d2e7de; color:var(--ink-deep) }
 .ink-head .ink-links .ink-feed { display:inline-flex; gap:6px; align-items:center; justify-content:center; white-space:nowrap; min-height:44px }
+@media(min-width:561px) { .ink-head .ink-panel .ink-posts { display:none } }
+@media(min-width:721px) {
+  .ink-head .ink-panel .ink-mobile-create,.ink-head .ink-panel hr:has(+ .ink-mobile-create:last-child) { display:none }
+}
+@media(min-width:1141px) and (max-width:1390px) {
+  .ink-head .ink-row { gap:18px; padding-inline:24px }
+  .ink-tools { gap:10px }
+  .ink-head .ink-links { gap:16px }
+  .ink-head .ink-create { padding-inline:13px }
+}
+@media(min-width:1141px) and (max-width:1250px) {
+  .ink-head .ink-row { padding-inline:18px; gap:16px }
+  .ink-head .ink-brand { font-size:22px }
+  .ink-head .ink-links { gap:14px }
+  .ink-tools { gap:8px }
+  .ink-head .ink-links a,.ink-head .ink-work,.ink-head .ink-create { font-size:13px }
+  .ink-head .ink-create { padding-inline:11px }
+}
 @media(max-width:1140px) {
   .ink-head .ink-links { flex:none; margin-left:auto }
-  .ink-head .ink-links a:not(.ink-feed) { display:none }
-  .ink-head .ink-links .ink-feed { padding:0 12px; color:var(--ink-deep); border-radius:22px }
-  .ink-head .ink-links .ink-feed:hover,.ink-head .ink-links .ink-feed.is-current { background:#e3eee8; text-decoration:none }
+  .ink-head .ink-links a:not(.ink-feed,.ink-posts) { display:none }
+  .ink-head .ink-links { gap:2px }
+  .ink-head .ink-links :is(.ink-feed,.ink-posts) { display:inline-flex; align-items:center; min-height:44px; padding:0 12px; color:var(--ink-deep); border-radius:22px }
+  .ink-head .ink-links :is(.ink-feed,.ink-posts):is(:hover,.is-current) { background:#e3eee8; text-decoration:none }
   .ink-head .ink-links + .ink-tools { margin-left:0 }
   .ink-head .ink-menu { display:block; margin-left:-7px }
   .ink-head .ink-row { gap:9px }
 }
+@media(max-width:1010px) {
+  .ink-head:has(.ink-create) .ink-work { display:none }
+  .ink-head .ink-links :is(.ink-feed,.ink-posts) { padding-inline:8px }
+  .ink-tools { gap:9px }
+  .ink-head .ink-create { font-size:13px; padding-inline:13px }
+}
+@media(min-width:721px) and (max-width:850px) {
+  .ink-head .ink-brand { font-size:20px }
+  .ink-head .ink-row { padding-inline:16px }
+  .ink-head .ink-links :is(.ink-feed,.ink-posts) { padding-inline:6px }
+  .ink-head .ink-tools { gap:6px }
+  .ink-head .ink-login { padding-inline:13px }
+}
+@media(min-width:721px) and (max-width:795px) {
+  .ink-head .ink-links .ink-feed svg,.ink-head .ink-language svg { display:none!important }
+  .ink-head .ink-language { min-width:36px }
+  .ink-head .ink-create { padding-inline:11px }
+  .ink-head .ink-links a,.ink-head .ink-login { font-size:13px }
+}
 @media(max-width:720px) {
   :root { --ink-height:62px }
   .ink-head .ink-row { padding-inline:13px; gap:5px }
-  .ink-head .ink-work,.community-nav { display:none }
+  .ink-head .ink-work,.ink-head .ink-create { display:none }
   .ink-tools { gap:7px }
   .ink-head .ink-brand { gap:5px; font-size:20.5px }
   .ink-head .ink-login { min-height:41px; padding:9px 15px; font-size:13px }
-  .ink-shell + .wrap,.community-nav + .wrap { padding-top:17px }
+  .ink-shell + .wrap { padding-top:17px }
   .ink-head .ink-language { min-width:38px }
   .ink-head .ink-language svg { display:none!important }
   .ink-head .ink-avatar img,.ink-head .ink-avatar .avatar-ph { width:34px!important; height:34px!important }
   .ink-head .ink-menu summary,.ink-head .notif-btn,.ink-head .ink-avatar,.ink-bell:empty { width:39px; min-width:39px; height:42px }
   .ink-head .ink-menu { margin-left:-6px }
   .ink-head .ink-links .ink-feed { padding-inline:9px }
+}
+@media(max-width:560px) {
+  .ink-head .ink-links .ink-posts { display:none }
 }
 @media(max-width:480px) {
   .ink-head .ink-links .ink-feed { font-size:13.5px; min-width:42px; padding-inline:6px }
@@ -87,4 +130,4 @@ html { scroll-padding-top:calc(var(--ink-height) + 14px) }
   .ink-head .ink-row { padding-inline:8px }
   .ink-head .ink-login { padding-inline:10px }
 }
-@media print { #shell.ink-shell,.mobnav,.community-nav { display:none!important } }
+@media print { #shell.ink-shell,.mobnav { display:none!important } }

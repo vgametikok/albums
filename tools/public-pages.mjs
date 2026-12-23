@@ -66,7 +66,7 @@ function translate(source,path,lang,t) {
   const header = `<div id="shell" class="ink-shell">
   <header class="ink-head"><div class="ink-row">
     <a class="ink-brand" href="/"><img src="/icon.svg" width="33" height="33" alt="">albums.ink</a>
-    <nav class="ink-links"><a href="/qr/">${escape(t('path_qr'))}</a><a class="ink-feed" href="/social/">${escape(t('feed_short'))}</a><a href="/personal/">${escape(t('path_free'))}</a><a href="/guides/">${escape(t('foot_guides'))}</a></nav>
+    <nav class="ink-links"><a href="/qr/">${escape(t('path_qr'))}</a><a href="/personal/">${escape(t('path_free'))}</a><a class="ink-feed" href="/social/">${escape(t('feed_short'))}</a><a class="ink-posts" href="/posts.html">${escape(t('nav_posts'))}</a><a href="/guides/">${escape(t('foot_guides'))}</a><a href="/pricing.html">${escape(t('foot_pricing'))}</a></nav>
     <div class="ink-tools"><a class="ink-login" href="${path==='/personal/'?'/editor.html':'/start.html'}">${escape(t('sign_in'))}</a></div>
   </div></header>
 </div>`;

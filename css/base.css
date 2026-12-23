@@ -986,7 +986,6 @@ button, a { touch-action:manipulation }
 .replace-link .btn:disabled { opacity:.58; cursor:not-allowed }
 
 /* Community. The photo and the controls always occupy separate grid cells. */
-.community-nav + .wrap { padding-top:clamp(20px,2.5vw,32px) }
 .community-head { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-bottom:26px; justify-content:space-between }
 .community-head .social-h1 { margin:0; font:800 clamp(28px,3.7vw,48px)/1.13 var(--font-display); letter-spacing:-.046em; overflow-wrap:anywhere }
 .community-head p { margin:10px 0 0; max-width:620px; line-height:1.55; font-size:16px; color:#515b52 }
@@ -1059,7 +1058,6 @@ button, a { touch-action:manipulation }
   .album-cols { margin-top:20px }
 }
 @media(max-width:720px) {
-  .community-nav + .wrap { padding-top:16px }
   .community-head { align-items:stretch; gap:15px; margin:6px 0 14px }
   .community-head p { font-size:15px; margin-top:7px }
   .community-search { max-width:none }
