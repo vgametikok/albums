@@ -22,14 +22,16 @@ const id = new URLSearchParams(location.search).get('id');
 
   app.appendChild(el('div', { class: 'skel', style: 'height:440px;border-radius:22px' }));
   const { data, error } = await sb.rpc('get_album', { p_id: id });
-  clear(app);
+  if (!data || error) clear(app);
 
   if (error) { app.appendChild(emptyState(t('album_load_error'), error.message)); return; }
   if (!data) {
     app.appendChild(emptyState(t('album_unavailable'), t('album_unavailable_text')));
     return;
   }
-  render(data);
+  render(data).catch(() => {
+    clear(app).append(emptyState(t('album_load_error'), t('net_error_text')));
+  });
   // Просмотр и удержание. Раньше здесь был вызов log_album_view без await —
   // supabase-js ленив, запрос не уходил, и просмотры не считались вообще.
   trackAlbumView(id);
@@ -38,7 +40,7 @@ const id = new URLSearchParams(location.search).get('id');
 async function render(d) {
   const a = d.album, author = d.author;
   document.title = `${a.title} — Albums`;
-  const pro = await proSet([author?.username]);
+
 
   // все медиа-пути одним батчем (включая голосовые кадров и галерей)
   const paths = [a.cover_path];
@@ -47,7 +49,21 @@ async function render(d) {
     .sort((x, y) => (x.position ?? 0) - (y.position ?? 0));
   all.forEach(m => { paths.push(m.path, m.thumb); if (m.voice_path) paths.push(m.voice_path); });
   (d.galleries || []).forEach(g => { if (g.voice_path) paths.push(g.voice_path); });
-  const urls = await signUrls(paths);
+  // Fetch the authorised media, author badge and story metadata in parallel.
+  // The editor and the fallback cover use the same snapshot.
+  const signed = signUrls(paths);
+  let story;
+  const getStory = () => story ??= import('./slideshow.js?v=ink261223c')
+    .then(async module => ({ module, data: await module.publishedStory(d, all, signed) }))
+    .catch(err => { story = null; throw err; });
+  const entry = !a.is_event && all.some(m => m.kind === 'photo')
+    ? Promise.all([import('./album-entry.js?v=ink261223c'), getStory()])
+        .then(([module, { data }]) => ({ mount: module.mountAlbumEntry, data }))
+        .catch(() => null)
+    : null;
+  const [pro, urls, ready] = await Promise.all([proSet([author?.username]), signed, entry]);
+  const show = ready?.data.show;
+
   // 060: отклонённые модератором кадры события — с пометкой (колонки до миграции нет — тихо пусто)
   if (a.is_event) {
     const { data: rj } = await sb.from('album_media').select('id').eq('album_id', a.id).eq('mod_rejected', true);
@@ -56,8 +72,9 @@ async function render(d) {
 
   clear(app);
   const mine = d.is_author && !a.is_event;
-  app.appendChild(el('a', { class: 'back', href: mine ? '/start.html' : '/social/' },
-    icon('back', 16, { sw: 2 }), t(mine ? 'my_albums' : 'back_to_feed')));
+  const back = el('a', { class: 'back', href: mine ? '/start.html' : '/social/' },
+    icon('back', 16, { sw: 2 }), t(mine ? 'my_albums' : 'back_to_feed'));
+  app.append(back);
   const sharedDraft = !a.is_event && !a.published_at && a.visibility === 'friends';
   const canShare = !!a.published_at && ['friends', 'public'].includes(a.visibility) && a.moderation_status === 'approved';
   if (d.is_author && (!canShare || a.visibility === 'friends')) {
@@ -74,7 +91,7 @@ async function render(d) {
 
   // Keep the cover independent of the title, audio player and owner controls.
   // Neither long translations nor a second row of tools should crop the card.
-  const visual = all.filter(m => m.kind !== 'audio' && urls[m.path]);
+  const visual = all.filter(m => m.kind !== 'audio' && (urls[m.path] || (m.kind === 'photo' && urls[m.thumb])));
   const firstPhoto = all.find(m => m.kind === 'photo' && (urls[m.path] || urls[m.thumb]));
   const cover = urls[a.cover_path] || (firstPhoto && (urls[firstPhoto.path] || urls[firstPhoto.thumb]));
   const date = a.published_at
@@ -89,16 +106,23 @@ async function render(d) {
     el('div', { class: 'album-count', text: composition(a) }),
     (!d.is_author && a.published_at && a.moderation_status === 'pending')
       ? el('div', { class: 'pill', text: t('album_on_review') }) : null);
-  const hero = el('section', { class: 'album-hero' + (cover ? '' : ' no-cover') },
-    cover && el('div', { class: 'album-photo' }, el('img', { src: cover, alt: '', fetchpriority:'high' })),
-    details);
+  const eligible = !!firstPhoto && !a.is_event;
+  const hero = el('section', { class: 'album-hero' + (cover ? '' : ' no-cover') }, details);
   app.appendChild(hero);
 
   const actions = el('div', { class: 'album-actions' });
-  if ((d.has_narration || d.has_voices) && firstPhoto && !a.is_event) {
+  function fallback() {
+    if (cover) hero.prepend(el('div', { class: 'album-photo' },
+      el('img', { src: cover, alt: '', fetchpriority: 'high' })));
+    if (!(d.has_narration || d.has_voices) || !eligible) return;
     const sound = el('div', { class: 'album-sound' });
     details.append(sound);
-    mountStoryEntry(sound, d, actions, all, urls);
+    getStory().then(({ module, data }) => {
+      if (module.mountSlideshow(sound, data)) {
+        actions.querySelector('.btn-primary')?.remove();
+        if (!actions.childElementCount) actions.remove();
+      }
+    }).catch(() => sound.remove());
   }
 
   if (visual.length) actions.append(el('button', { class: 'btn btn-primary', onclick: watch },
@@ -111,7 +135,7 @@ async function render(d) {
   const tools = el('div', { class: 'album-tools' });
   // The access notice already has a direct link to resume a draft.
   if (d.can_edit && (!d.is_author || a.published_at || a.is_event)) {
-    tools.append(el('a', { class:'album-edit', href:'/editor.html?id=' + encodeURIComponent(a.id) },
+    tools.append(el('a', { class:'album-edit', 'aria-label':t('edit'), href:'/editor.html?id=' + encodeURIComponent(a.id) },
       icon('edit',17), t('edit')));
   }
   const menu = el('details', { class: 'album-more' },
@@ -128,7 +152,12 @@ async function render(d) {
     };
     menu.append(dl);
   }
-  if (menu.childElementCount > 1) tools.append(menu);
+  if (menu.childElementCount > 1) {
+    const items = el('div', { class: 'album-menu-items' });
+    items.append(...Array.from(menu.querySelectorAll('button')));
+    menu.append(items);
+    tools.append(menu);
+  }
   if (tools.childElementCount) details.append(tools);
 
   const left = el('div', {});
@@ -138,18 +167,29 @@ async function render(d) {
 
   /* ---- переключатель вида ---- */
   const body = el('div', {});
+  let setMosaic;
   if (all.length) {
     const modeRow = el('div', { style: 'margin-top:32px' });
     const toggle = el('div', { class: 'view-toggle' });
-    const setMode = (m) => {
-      try { localStorage.setItem('albumView', m); } catch { /* optional */ }
+    let overview = false, view, layout;
+    try { view = localStorage.getItem('albumView'); } catch { /* optional */ }
+    const setMode = (m, remember = false) => {
+      if (remember) {
+        view = m;
+        try { localStorage.setItem('albumView', m); } catch { /* optional */ }
+      }
       for (const button of toggle.children) {
         const active = button.dataset.mode === m;
         button.classList.toggle('on', active);
         button.setAttribute('aria-pressed', String(active));
       }
+      layout = m;
       clear(body);
-      if (m === 'grid') renderGrid(body, all, urls, d.can_edit);
+      // The mosaic already contains the visual grid. Keep standalone
+      // audio and the chapter view available without repeating the photos.
+      if (m === 'grid' && overview) {
+        for (const item of all) if (item.kind === 'audio') body.append(audioRow(item, urls, VIEW));
+      } else if (m === 'grid') renderGrid(body, all, urls, d.can_edit);
       else renderStory(body, d, urls, VIEW);
     };
     // Свой придержанный кадр в сторис-режиме: загрузившему говорим, что кадр
@@ -159,14 +199,25 @@ async function render(d) {
       : null);
     [['story', t('view_story')], ['grid', t('view_grid')]].forEach(([m, label]) => {
       toggle.appendChild(el('button', {
-        'data-mode': m, onclick: () => setMode(m),
+        'data-mode': m,
+        onclick: () => {
+          setMode(m, true);
+          if (overview && m === 'grid') app.querySelector('.deck-board')?.scrollIntoView({ block: 'start' });
+        },
       }, label));
     });
     modeRow.appendChild(toggle);
     left.append(modeRow, body);
-    let view;
-    try { view = localStorage.getItem('albumView'); } catch { /* optional */ }
-    setMode(view === 'grid' ? 'grid' : 'story');
+    const preferred = () => view === 'grid' ? 'grid' : 'story';
+    setMosaic = (active, compact = false) => {
+      const target = compact ? preferred() : 'grid';
+      if (active === overview && layout === target) return;
+      overview = active;
+      setMode(target);
+    };
+    // The player or mosaic picks its own initial view. Do not start
+    // downloading every full-size photo while the first frame loads.
+    if (!show) setMode(preferred());
   } else {
     left.appendChild(el('p', { class: 'muted', style: 'margin-top:32px', text: t('album_no_media') }));
   }
@@ -194,24 +245,37 @@ async function render(d) {
   mountComments(cHost, 'album', a.id, { isOwner: d.is_author, creator: { name: author?.name || author?.username, avatar: author?.avatar } });
 
   async function watch() {
-    if (!firstPhoto || a.is_event) return lightbox(visual, urls, 0);
+    if (!eligible) return lightbox(visual, urls, 0);
     try {
-      const { viewSlideshow } = await import('./slideshow.js?v=ink261223c');
-      await viewSlideshow(d,all,urls);
+      const { module, data } = await getStory();
+      module.viewSlideshow(data);
     } catch { toast(t('net_error_text')); lightbox(visual,urls,0); }
   }
-}
 
-// Replace the generic slideshow action only once the voice track is ready.
-// The grid and media lightbox keep playing uploaded videos normally.
-async function mountStoryEntry(host, d, actions, all, urls) {
+  if (!show) return fallback();
+  const access = app.querySelector('.album-access');
+  const pending = details.querySelector('.pill');
+  const slot = el('div', { class: 'album-entry' });
+  app.prepend(slot);
   try {
-    const { mountSlideshow } = await import('./slideshow.js?v=ink261223c');
-    if (await mountSlideshow(host,d,all,urls)) {
-      actions.querySelector('.btn-primary')?.remove();
-      if (!actions.childElementCount) actions.remove();
-    }
-  } catch { host.remove(); }
+    // One viewer stays mounted through rotation, resize and fullscreen.
+    // Move the actual controls so no sharing or owner rules are duplicated.
+    document.body.classList.add('album-presenting');
+    ready.mount(slot, {
+      data: ready.data, album: a, author, date, pro: pro.has(author.username),
+      back, access, pending, actions, tools, setMosaic, mark: VIEW.mark, lightbox,
+    });
+    hero.remove();
+    actions.querySelector('.btn-primary')?.remove();
+  } catch {
+    document.body.classList.remove('album-presenting');
+    slot.remove();
+    app.prepend(back, ...[access].filter(Boolean));
+    if (pending) details.append(pending);
+    details.append(actions, tools);
+    setMosaic(false, true);
+    fallback();
+  }
 }
 
 /* ---- пост из альбома ---- */

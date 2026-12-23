@@ -216,17 +216,18 @@ await runSuite(async check => {
     await check('album controls ' + (isOwner?'owner':'reader'),{user:'owner',locale:'ru',width:390,
       rpc:{get_album:makeAlbum(isOwner,'Monkey Island Hiking'),narration_get}}, async ({p,go})=>{
       await go('/album.html?id='+id);
-      await p.waitForSelector('.album-hero .narr-play');
+      await p.waitForSelector('.deck-viewer.playing');
       assert.equal(await p.locator('.album-actions .btn-primary').count(),0);
       assert.equal(await p.locator('.album-edit').count(),isOwner?1:0);
       assert.equal(await p.locator('.album-actions [aria-pressed]').count(),isOwner?0:2);
+      await p.click('.deck-toggle');
       if (isOwner) await p.click('.album-more summary');
       for (const width of [320,360,390,768,1280]) {
         await p.setViewportSize({width,height:720});
-        await p.locator('.album-details h1').evaluate((h,width)=>{
+        await p.locator('.deck-credit h1').evaluate((h,width)=>{
           h.textContent=width===360?'Monkey Island Hiking':'Утро'.repeat(30);
         },width);
-        for (const loc of await p.locator('.album-hero :is(a,summary,button):visible').all()) await reachable(loc);
+        for (const loc of await p.locator('.deck-head :is(a,summary,button):visible,.deck-toggle,.deck-expand,.deck-sound').all()) await reachable(loc);
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       }
     });
@@ -241,7 +242,9 @@ await runSuite(async check => {
     assert.equal(await p.locator('.continue-album').count(),1);
     assert.equal(await p.locator('.ev-tile,.ev-feature').count(),0);
     await p.click('.ink-menu summary');
-    await reachable(p.locator('.ink-panel a[href="/personal/"]'));
+    await reachable(p.locator('.ink-panel .ink-qr[href="/qr/"]'));
+    await reachable(p.locator('.ink-panel a[href="/editor.html"]'));
+    assert.equal(await p.locator('.ink-panel a[href="/personal/"], .ink-panel a[href="/pricing.html"]').count(),0);
     await p.keyboard.press('Escape');
     assert.equal(await p.locator('.ink-menu[open]').count(),0);
     await p.click('[data-mode=trending]');
@@ -333,8 +336,9 @@ await runSuite(async check => {
   await check('legacy voice without cues plays only for a visible photo',
     {rpc:{get_album:makeAlbum(false,'Kotor'),narration_get:{...narration_get,cues:[]}}},async({p,go})=>{
       await go('/album.html?id='+id);
-      await p.click('.album-sound .narr-play');
-      await p.waitForSelector('.narr-stage');
+      await p.waitForSelector('.deck-viewer.playing');
+      assert.equal(await p.locator('.deck-thumb').count(),2);
+      assert.equal(await p.getAttribute('.deck-seek','max'),'45');
     });
   await check('empty albums have no play or post buttons',{user:'owner',
     rpc:{get_album:{...makeAlbum(true,'No photos','private'),loose:[],has_narration:false}}},async ({go,p})=>{

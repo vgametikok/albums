@@ -16,6 +16,14 @@ html { scroll-padding-top:calc(var(--ink-height) + 14px) }
 .ink-head .ink-links { gap:clamp(14px,1.65vw,28px); margin:0; flex:1; justify-content:center; text-align:center; min-width:0; line-height:1.25 }
 .ink-head .ink-links a,.ink-head .ink-work { font-size:14px; font-weight:750; padding:11px 0; white-space:nowrap }
 .ink-head .ink-links .is-current { color:#b13014; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px }
+.ink-head .ink-links .ink-qr,.ink-head .ink-panel .ink-qr {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; padding:10px 16px; border-radius:24px;
+  color:white; background:#10574d; text-decoration:none
+}
+.ink-head .ink-panel .ink-qr { width:100%; border-radius:12px }
+.ink-head .ink-qr:is(:hover,:focus-visible) { background:#093e37; color:white }
+.ink-head .ink-qr svg { flex:none }
 .ink-tools { margin-left:auto; gap:14px; flex:none }
 .ink-head .ink-work { gap:6px; color:var(--ink-deep) }
 .ink-head .ink-login,.ink-head .ink-login:visited { background:#20231e; color:white; font-weight:750; font-size:14px; padding:10px 19px; min-height:44px; line-height:1.25; text-align:center; border-radius:100px; justify-content:center }
@@ -43,7 +51,7 @@ html { scroll-padding-top:calc(var(--ink-height) + 14px) }
 .ink-head .ink-panel { position:absolute; top:calc(100% - 1px); left:12px; width:min(336px,calc(100vw - 24px)); max-height:calc(100dvh - var(--ink-height) - 20px); overflow:auto; overscroll-behavior:contain; padding:10px; background:#fff; border:1px solid var(--ink-border); border-radius:18px; box-shadow:0 15px 50px #18262720; z-index:1 }
 .ink-head .ink-panel a { display:flex; align-items:center; gap:14px; min-height:47px; padding:10px 15px; border-radius:11px; font-size:15px; font-weight:700; text-align:left }
 .ink-head .ink-panel svg { flex:none }
-.ink-head .ink-panel a:hover,.ink-head .ink-panel .is-current { background:#f5f3ec }
+.ink-head .ink-panel a:not(.ink-qr):is(:hover,.is-current) { background:#f5f3ec }
 .ink-head .ink-panel hr:last-child { display:none }
 .ink-head .ink-panel hr { border:none; border-top:1px solid var(--ink-border); margin:6px 14px }
 .ink-shell + .wrap { padding-top:23px }
@@ -75,6 +83,22 @@ html { scroll-padding-top:calc(var(--ink-height) + 14px) }
   .ink-head .ink-links + .ink-tools { margin-left:0 }
   .ink-head .ink-menu { display:block; margin-left:-7px }
   .ink-head .ink-row { gap:9px }
+}
+@media(min-width:1011px) and (max-width:1140px) {
+  .ink-head .ink-links a.ink-qr { display:inline-flex; padding-inline:12px; font-size:13px }
+  .ink-head .ink-panel .ink-qr { display:none }
+  .ink-head .ink-links :is(.ink-feed,.ink-posts) { padding-inline:8px }
+  .ink-head .ink-row { padding-inline:16px }
+  .ink-head .ink-brand { font-size:21px }
+  .ink-head .ink-tools { gap:8px }
+  .ink-head .ink-create { padding-inline:12px; font-size:13px }
+}
+@media(min-width:1011px) and (max-width:1090px) {
+  .ink-head .ink-links .ink-feed svg,.ink-head .ink-language svg { display:none!important }
+  .ink-head .ink-language { min-width:34px }
+  .ink-head .ink-brand { font-size:20px }
+  .ink-head .ink-links a,.ink-head .ink-work { font-size:13px }
+  .ink-head .ink-links :is(.ink-feed,.ink-posts) { padding-inline:6px }
 }
 @media(max-width:1010px) {
   .ink-head:has(.ink-create) .ink-work { display:none }

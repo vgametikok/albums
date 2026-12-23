@@ -50,6 +50,10 @@ for (const lang of locales) {
       }
       assert(html.includes('class="ink-brand" href="'+publicPath('/',lang)+'"'),path);
       assert(html.includes('class="ink-feed" href="/social/">'+dict.feed_short+'</a><a class="ink-posts" href="/posts.html">'+dict.nav_posts+'</a>'),path);
+      const nav=html.split('class="ink-row"')[1].split('</header>')[0];
+      assert(nav.includes('class="ink-qr" href="'+publicPath('/qr/',lang)+'">'+dict.nav_qr_events+'</a>'),path);
+      assert(nav.includes('class="ink-create" href="/editor.html"') && nav.includes(dict.create_new_album),path);
+      assert.doesNotMatch(nav,/href="[^"]*\/(personal|pricing)(?:\/|\.|")/);
       assert.equal(html.match(/\/css\/navigation\.css\?v=/g)?.length,1,path);
       const body = html.split('<body')[1];
       for (const [,key,value] of body.matchAll(/data-i18n="(\w+)"[^>]*>([^<]*)/g)) {

@@ -1,20 +1,9 @@
 // One audio element across the whole show, including iOS. A clip's clock
 // follows actual playback. Silent slides and the outro use elapsed time.
-import { sb } from './sb.js?v=ink261223c';
+import { storyClock } from './story-clock.js?v=ink261223c';
 import { el, icon, t, playTriangle, resignUrl } from './ui.js?v=ink261223c';
-import { country, lang } from './stats.js?v=ink261223c';
-import {
-  END,
-  asPhoto,
-  atTime,
-  clamp,
-  clock,
-  fontFor,
-  fontString,
-  geometry,
-} from './story-layout.js?v=ink261223c';
+import { asPhoto, atTime, clamp, clock, fontFor, fontString, geometry } from './story-layout.js?v=ink261223c';
 import { makeRenderer } from './story-canvas.js?v=ink261223c';
-import { setDuration } from './story-timing.js?v=ink261223c';
 
 export function makeCanvas(w, h) {
   const canvas = document.createElement('canvas');
@@ -108,7 +97,10 @@ function pictures(show, urls, author, changed) {
       const thumb = get(thumbs, m.thumb || m.path, 12);
       const full = m.thumb ? get(cache, m.path, 2) : null;
       if (next) get(thumbs, next.thumb || next.path, 12);
-      return { ready: !!(thumb?.pic || full?.pic), failed: (!thumb || thumb.failed) && (!full || full.failed) };
+      return {
+        ready: !!(thumb?.pic || full?.pic),
+        failed: (!thumb || thumb.failed) && (!full || full.failed),
+      };
     },
     portrait: () => avatar,
     dispose() {
@@ -127,7 +119,7 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
   const stage = el('canvas', { class: 'narr-stage', role: 'img', 'aria-label': t('studio_preview') });
   const screen = el('button', { type: 'button', class: 'studio-screen', onclick: clickScreen }, stage);
   const note = el('div', { class: 'screen-notice', role: 'status', hidden: true });
-  const button = el('button', { class: 'player-toggle', type: 'button', onclick: toggle });
+  const button = el('button', { class: 'player-toggle', type: 'button', onclick: () => playback.toggle() });
   const time = el('span', { class: 'player-clock' });
   const seek = el('input', {
     type: 'range',
@@ -157,26 +149,27 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
     caption,
     el('div', { class: 'player-controls' }, button, seek, time, larger)
   );
-  const audio = el('audio', { preload: 'auto' });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer = null,
-    track = null,
-    playing = false,
-    ended = false,
     disposed = false,
-    silent = false;
-  let pos = 0,
-    last = 0,
-    raf = 0,
     redraw = 0,
     paintAt = -1,
     version = 0,
     previous = -1;
-  let listened = 0,
-    reported = false,
-    playId = 0,
-    stalled = false;
-  const duration = () => show.duration + END;
+  const playback = storyClock({
+    show,
+    albumId,
+    paint,
+    buttons,
+    onDuration() {
+      total();
+      build();
+    },
+    onError() {
+      announce(t('studio_play_error'));
+    },
+  });
+  const { duration, jump } = playback;
   const refresh = () => {
     if (disposed || redraw) return;
     redraw = requestAnimationFrame(() => {
@@ -227,6 +220,7 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
     note.hidden = !text;
   }
   function buttons() {
+    const playing = playback.playing;
     button.replaceChildren(playing ? icon('pause', 19) : playTriangle(19));
     const label = t(playing ? 'voice_pause' : 'studio_play');
     button.setAttribute('aria-label', label);
@@ -236,6 +230,7 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
   }
   function paint(force = false) {
     if (disposed || !renderer) return;
+    const pos = playback.position;
     if (!force && Math.abs(paintAt - pos) < 1 / 30) return;
     paintAt = pos;
     const frame = atTime(show.times, show.duration, pos).current;
@@ -253,7 +248,8 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
       caption.hidden = !caption.textContent;
       previous = i;
     }
-    if (!stalled) announce(state.failed ? t('studio_no_image') : state.ready ? '' : t('studio_loading'));
+    if (!playback.stalled)
+      announce(state.failed ? t('studio_no_image') : state.ready ? '' : t('studio_loading'));
     renderer.draw(pos);
     if (force && onTitle) onTitle(renderer.title, stage, renderer.g, credits);
     seek.value = String(pos);
@@ -263,122 +259,8 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
       seek.setAttribute('aria-valuetext', label);
     }
   }
-  function count(delta) {
-    if (!albumId || reported || silent || !track?.src) return;
-    listened += Math.max(0, Math.min(0.5, delta));
-    if (listened >= 5) {
-      reported = true;
-      sb.rpc('stat_listen', { p_album: albumId, p_country: country(), p_lang: lang() }).then(
-        () => {},
-        () => {}
-      );
-    }
-  }
-  function pause() {
-    playing = false;
-    ++playId;
-    audio.pause();
-    cancelAnimationFrame(raf);
-    buttons();
-  }
-  function fail() {
-    if (disposed) return;
-    pause();
-    stalled = true;
-    announce(t('studio_play_error'));
-  }
-  async function playAudio() {
-    const id = ++playId;
-    try {
-      await audio.play();
-    } catch (err) {
-      if (id !== playId || disposed || !playing || err.name === 'AbortError') return;
-      if (err.name === 'NotAllowedError' || !audio.error) fail();
-    }
-  }
-  function sync() {
-    ++playId;
-    audio.pause();
-    const idx = show.tracks.findIndex((s) => pos >= s.start && pos < s.start + s.duration);
-    track = show.tracks[idx] || null;
-    last = performance.now();
-    if (track?.src && !silent) {
-      if (audio.src !== track.src || audio.error) audio.src = track.src;
-      try {
-        audio.currentTime = Math.max(0, pos - track.start);
-      } catch {
-        /* start from metadata */
-      }
-      if (playing) playAudio();
-    }
-  }
-  function jump(seconds) {
-    pos = clamp(seconds, 0, duration());
-    ended = pos >= duration();
-    stalled = false;
-    if (ended) pause();
-    sync();
-    paint(true);
-  }
-  function advance() {
-    if (!track) return;
-    const i = show.tracks.indexOf(track);
-    jump(show.tracks[i + 1]?.start ?? show.duration);
-  }
-  function tick(now) {
-    if (!playing || disposed) return;
-    const before = pos;
-    if (track?.src && !silent) {
-      pos = track.start + Math.min(audio.currentTime, track.duration);
-      count(pos - before);
-      if (audio.ended || (!track.estimate && pos >= track.start + track.duration)) advance();
-    } else {
-      pos += Math.max(0, (now - last) / 1000);
-      if (track && pos >= track.start + track.duration) advance();
-    }
-    last = now;
-    if (pos >= duration()) {
-      pos = duration();
-      ended = true;
-      pause();
-      paint(true);
-      return;
-    }
-    paint();
-    if (playing) raf = requestAnimationFrame(tick);
-  }
-  function play() {
-    if (disposed || playing) return;
-    if (ended) pos = 0;
-    ended = stalled = false;
-    playing = true;
-    sync();
-    // Unlock the single element on the first gesture, even if the first
-    // few frames are silent. Do not play the beginning of a later note.
-    if (!track?.src && !audio.src && !silent) {
-      const first = show.tracks.find((s) => s.src);
-      if (first) {
-        audio.src = first.src;
-        audio.muted = true;
-        audio
-          .play()
-          .then(() => {
-            if (!track?.src) audio.pause();
-            audio.muted = false;
-          })
-          .catch(() => {
-            audio.muted = false;
-          });
-      }
-    }
-    buttons();
-    paint(true);
-    raf = requestAnimationFrame(tick);
-  }
-  function toggle() {
-    playing ? pause() : play();
-  }
   function clickScreen(e) {
+    const pos = playback.position;
     const g = renderer.g,
       r = stage.getBoundingClientRect();
     const x = ((e.clientX - r.left) * g.w) / r.width,
@@ -398,79 +280,32 @@ export function storyPlayer({ show, urls, author, albumId, design, onExpand, onT
         return;
       }
     }
-    toggle();
+    playback.toggle();
   }
-  audio.ondurationchange = () => {
-    if (
-      track?.src &&
-      audio.src === track.src &&
-      track.estimate &&
-      Number.isFinite(audio.duration) &&
-      audio.duration > 0
-    ) {
-      setDuration(show, track, audio.duration);
-      total();
-      build();
-    }
-  };
-  audio.onended = () => {
-    if (playing && track?.src && !silent && audio.ended) advance();
-  };
-  audio.onerror = async () => {
-    const s = track;
-    if (disposed || !s?.path || silent || !audio.error || audio.src !== s.src) return;
-    if (Date.now() - (s.retryAt || 0) < 30000) return fail();
-    s.retryAt = Date.now();
-    const url = await resignUrl(s.path).catch(() => null);
-    if (disposed || s !== track || silent) return;
-    if (!url) return fail();
-    s.src = url;
-    sync();
-  };
-  const hide = () => {
-    if (document.hidden) pause();
-  };
-  document.addEventListener('visibilitychange', hide);
-  window.addEventListener('pagehide', pause);
   function dispose() {
     disposed = true;
-    pause();
+    playback.dispose();
     cancelAnimationFrame(redraw);
-    document.removeEventListener('visibilitychange', hide);
-    window.removeEventListener('pagehide', pause);
-    audio.onerror = audio.ondurationchange = audio.onended = null;
-    audio.removeAttribute('src');
-    audio.load();
     resources.dispose();
     renderer?.dispose();
     stage.width = stage.height = 1;
   }
   buttons();
   configure(design);
+  const { play, pause, toggle, mute, next, ending } = playback;
   return {
     node,
     play,
-    toggle,
     pause,
+    toggle,
     jump,
+    mute,
+    next,
+    ending,
     dispose,
     configure,
     get position() {
-      return pos;
-    },
-    ending: () => {
-      jump(show.duration);
-      play();
-    },
-    mute(value) {
-      silent = value;
-      stalled = false;
-      sync();
-      paint(true);
-    },
-    next(step) {
-      const i = atTime(show.times, show.duration, pos).current;
-      jump(show.times[clamp(i + step, 0, show.times.length - 1)]);
+      return playback.position;
     },
   };
 }

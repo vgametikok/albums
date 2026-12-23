@@ -22,19 +22,19 @@ const btn = (label, cls, onclick, ...content) =>
     ...(content.length ? content : [t(label)])
   );
 
-async function published(d, all, urls) {
+export async function publishedStory(d, all, signed) {
   const id = d.album.id;
   const [settings, audio] = await Promise.all([readDesign(id), d.has_narration ? readAudio(id) : null]);
   const narration = audio?.data;
-  if (narration?.path) Object.assign(urls, await signUrls([narration.path]));
+  const [urls, narrationUrls] = await Promise.all([signed, narration?.path ? signUrls([narration.path]) : null]);
+  if (narrationUrls) Object.assign(urls, narrationUrls);
   const author = settings.data?.username ? settings.data : d.author;
   const input = { media: all, galleries: d.galleries || [], narration, urls, mode: d.album.story_mode };
   const show = slidesFor(input);
   return { albumId: id, author, settings: settings.data, input, show, title: d.album.title };
 }
 
-export async function mountSlideshow(host, d, all, urls) {
-  const data = await published(d, all, urls);
+export function mountSlideshow(host, data) {
   if (!host.isConnected || !data.show?.tracks.some((track) => track.src)) {
     host.remove();
     return;
@@ -56,8 +56,8 @@ export async function mountSlideshow(host, d, all, urls) {
   );
   return true;
 }
-export async function viewSlideshow(d, all, urls) {
-  studio(await published(d, all, urls));
+export function viewSlideshow(data) {
+  studio(data);
 }
 
 export async function editSlideshow(ctx, mode) {

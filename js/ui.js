@@ -65,6 +65,13 @@ const I = {
   calendar: '<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/>',
   mic: '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+  shrink: '<path d="M8 4v5H3m18 0h-5V4M8 20v-5H3m18 0h-5v5"/>',
+  down: '<path d="m5 9 7 7 7-7"/>',
+  timer: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  muted: '<path d="M11 4 6 8H3v8h3l5 4ZM16 9l6 6m0-6-6 6"/>',
+  sound: '<path d="M11 4 6 8H3v8h3l5 4ZM15 8q4 4 0 8m3-11q7 7 0 14"/>',
+  captions: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 12h4m3 0h6m-13 4h7m3 0h3"/>',
+  replay: '<path d="M3.4 10a9 9 0 1 1 .6 6M3.4 4v6H9"/>',
   expand: '<path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="2"/>',
@@ -369,8 +376,8 @@ export function needAuth(reason) {
 }
 
 /* ---------------- шапка ---------------- */
-// Feed and Posts share one navigation row. Album creation belongs to the
-// community pages. Keep the private invitation and editor flows focused.
+// Keep the same navigation across the site. Avoid a second create action
+// while editing, choosing an album or managing a private event.
 export async function mountHeader(active, opts = {}) {
   await Promise.all([ready(), initI18n()]);
   const host = $('#shell');
@@ -383,28 +390,26 @@ export async function mountHeader(active, opts = {}) {
   const profile = me && '/profile.html?u=' + encodeURIComponent(me.username);
   const guides = (lang === 'en' ? '' : '/' + lang) + '/guides/';
   const workspace = active === 'editor' ? '/start.html?overview=1' : '/start.html';
-  const social = ['home','posts','friends','profile','album','stats'].includes(active) && !focused;
+  const offerCreate = !focused && !['workspace', 'editor', 'events', 'join'].includes(active);
   const group = ['home','album'].includes(active) ? 'community' : active;
   const links = [
-    ['qr', '/qr/', 'path_qr', 'qr'],
-    ['personal', '/personal/', 'path_free', 'mic'],
+    ['qr', '/qr/', 'nav_qr_events', 'qr'],
     ['community', '/social/', 'feed_short', 'grid'],
     ['posts', '/posts.html', 'nav_posts', 'posts'],
     ['guides', guides, 'foot_guides', 'book'],
-    ['pricing','/pricing.html','foot_pricing','tag'],
   ];
   const item = ([k, href, label, glyph], showIcon = false) => el('a', {
     href:publicPath(href), 'aria-current': location.pathname === publicPath(href) ? 'page' : null,
     class:[group === k && 'is-current', k === 'community' && 'ink-feed',
-      k === 'posts' && 'ink-posts', k === 'create' && 'ink-mobile-create'].filter(Boolean).join(' '),
-  }, (showIcon || k === 'community') && icon(glyph,18), t(label));
+      k === 'qr' && 'ink-qr', k === 'posts' && 'ink-posts', k === 'create' && 'ink-mobile-create'].filter(Boolean).join(' '),
+  }, (showIcon || k === 'community' || k === 'qr') && icon(glyph,18), t(label));
   const wide = el('nav', {class:'ink-links', 'aria-label':t('path_menu')}, links.map(link=>item(link)));
   const menu = el('details', {class:'ink-menu'});
   const toggle = el('summary', { 'aria-label':t('path_menu') }, icon('menu',23), icon('x',23));
   const panel = el('nav', {class:'ink-panel','aria-label':t('path_menu')},
     links.filter(([k])=>k !== 'community').map(link=>item(link,true)),
     el('hr'),
-    social && item(['create','/editor.html','create_new_album','plus'],true),
+    offerCreate && item(['create','/editor.html','create_new_album','plus'],true),
     me && item(['friends','/friends.html','nav_friends','users'],true),
     me && item(['stats','/stats.html','st_title','chart'],true),
     me && item(['workspace',workspace,'my_albums','book'],true),
@@ -421,11 +426,8 @@ export async function mountHeader(active, opts = {}) {
   panel.addEventListener('click', () => { menu.open = false; });
   addEventListener('pageshow', () => { menu.open = false; });
   const actions = el('div', {class:'ink-tools'});
-  if (me && !focused && active !== 'workspace') {
-    actions.append(el('a', {class:'ink-work', href:workspace}, t('my_albums')));
-  }
   actions.append(language);
-  const create = social && el('a', {class:'ink-create', href:'/editor.html'},
+  const create = offerCreate && el('a', {class:'ink-create', href:'/editor.html'},
     icon('plus',17), t('create_new_album'));
   if (me) {
     if (!focused && !opts.quiet) {
@@ -436,6 +438,9 @@ export async function mountHeader(active, opts = {}) {
       }).catch(()=>bell.remove());
     }
     if (create) actions.append(create);
+    if (!focused && active !== 'workspace') {
+      actions.append(el('a', {class:'ink-work', href:workspace}, t('my_albums')));
+    }
     actions.append(el('a', {class:'ink-avatar', href:profile, 'aria-label':t('nav_profile'), title:t('nav_profile')},
       avatarImg(opts.quiet ? null : me.avatar_url, me.display_name || me.username, 37)));
   } else if (!focused) {
