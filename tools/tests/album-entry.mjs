@@ -613,18 +613,33 @@ await runSuite(async (check) => {
         const state = await snapshot();
         await p.setViewportSize({ width: 390, height: 844 });
         await p.tap('.deck-expand');
-        await hasFullStage(p, true);
+        // Firefox's native fullscreen can replace the emulated phone with
+        // the host monitor. Follow its actual orientation, never a CSS turn.
+        await p.waitForSelector('.deck-viewer.expanded');
+        const nativeWide =
+          native &&
+          process.env.TEST_ENGINE === 'firefox' &&
+          (await p.evaluate(() => !!document.fullscreenElement && innerWidth > innerHeight));
+        if (nativeWide) {
+          assert.ok(await p.evaluate(() => screen.width > screen.height));
+          await p.waitForSelector('.deck-rotate', { state: 'hidden' });
+        }
+        await hasFullStage(p, !nativeWide);
         assert.deepEqual(await snapshot(), state);
-        assert.equal(await p.isVisible('.deck-rotate'), true);
+        assert.equal(await p.isVisible('.deck-rotate'), !nativeWide);
         assert.equal(await p.locator('.deck-stage').evaluate((s) => getComputedStyle(s).transform), 'none');
         assert.equal(await p.isVisible('.mobnav'), false);
-        await p.setViewportSize({ width: 844, height: 390 });
-        await hasFullStage(p);
-        await p.waitForSelector('.deck-rotate', { state: 'hidden' });
-        assert.deepEqual(await snapshot(), state);
-        await p.setViewportSize({ width: 390, height: 844 });
-        await hasFullStage(p, true);
-        assert.equal(await p.isVisible('.deck-rotate'), false);
+        // Playwright can only resize the emulated phone, not a host monitor.
+        // The separate CSS fullscreen case exercises both turns in Firefox too.
+        if (!nativeWide) {
+          await p.setViewportSize({ width: 844, height: 390 });
+          await hasFullStage(p);
+          await p.waitForSelector('.deck-rotate', { state: 'hidden' });
+          assert.deepEqual(await snapshot(), state);
+          await p.setViewportSize({ width: 390, height: 844 });
+          await hasFullStage(p, true);
+          assert.equal(await p.isVisible('.deck-rotate'), false);
+        }
         assert.deepEqual(await p.evaluate(() => window.locks), []);
         assert.deepEqual(await snapshot(), state);
         await p.tap('.deck-expand');

@@ -326,7 +326,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .album-loading,.has-mobnav .album-entry { --album-nav:0px }
   .album-presenting:has(.deck-viewer,.album-loading) .mobnav { display:none }
 }
-@media(min-width:721px) and (pointer:fine) {
+@media(min-width:721px) and (pointer:fine), (min-width:721px) and (pointer:none) {
   .deck-viewer:not(.expanded),.album-loading { max-height:72vw }
 }
 @media(max-width:959px) {
