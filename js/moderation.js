@@ -295,8 +295,8 @@ function pendingCard(a) {
 /* ---------------- новые медиа: единственная очередь проверки ---------------- */
 // 058: альбомы одобряются при публикации сами, проверяются только файлы.
 // Сюда попадает КАЖДЫЙ новый кадр (автор, соавтор, гость события) и обложки,
-// загруженные отдельно от кадров. Пока файл ждёт решения, посторонние его не
-// видят. Approve — показать; Hide — оставить скрытым (загрузивший видит своё).
+// загруженные отдельно от кадров. Аудиторию задаёт автор. Approve фиксирует
+// проверку, Hide ограничивает доступ к файлу.
 // Лента приходит уже упорядоченной по альбомам — здесь только раскладываем
 // её по группам, чтобы было видно, чей это альбом и где он лежит.
 let mediaCount = null;
@@ -304,7 +304,138 @@ const mediaLabel = () => (mediaCount ? `New media (${mediaCount})` : 'New media'
 const albumHref = (id) => `album.html?id=${encodeURIComponent(id)}`;
 const albumModHref = (id) => `moderation.html?album=${encodeURIComponent(id)}`;
 
-async function renderMedia(focusAlbum = null) {
+const batchText = {
+  en: ['Approve all','Approve','Select all','Select photos','Approve these photos?','Failed','Photos','Show details'],
+  ru: ['Одобрить все','Одобрить','Выбрать все','Выбрать фото','Одобрить эти фотографии?','Ошибки','Фото','Подробности'],
+  de: ['Alle freigeben','Freigeben','Alle auswählen','Fotos auswählen','Diese Fotos freigeben?','Fehler','Fotos','Details anzeigen'],
+  es: ['Aprobar todas','Aprobar','Seleccionar todas','Elegir fotos','¿Aprobar estas fotos?','Errores','Fotos','Ver detalles'],
+  fr: ['Tout approuver','Approuver','Tout sélectionner','Choisir les photos','Approuver ces photos ?','Échecs','Photos','Voir les détails'],
+  it: ['Approva tutte','Approva','Seleziona tutte','Scegli foto','Approvare queste foto?','Errori','Foto','Mostra dettagli'],
+  'pt-BR': ['Aprovar todas','Aprovar','Selecionar todas','Escolher fotos','Aprovar estas fotos?','Falhas','Fotos','Ver detalhes'],
+  vi: ['Duyệt tất cả','Duyệt','Chọn tất cả','Chọn ảnh','Duyệt các ảnh này?','Lỗi','Ảnh','Xem chi tiết'],
+  ja: ['すべて承認','承認','すべて選択','写真を選択','これらの写真を承認しますか？','失敗','写真','詳細を表示'],
+  ko: ['모두 승인','승인','전체 선택','사진 선택','이 사진들을 승인할까요?','실패','사진','상세 정보'],
+  'zh-CN': ['全部通过','通过','全选','选择照片','通过这些照片的审核吗？','失败','照片','显示详情'],
+  id: ['Setujui semua','Setujui','Pilih semua','Pilih foto','Setujui foto ini?','Gagal','Foto','Tampilkan detail'],
+};
+
+async function reviewFile(id, approve) {
+  const result = (await call('media_review', { am_id:id, approve })).data;
+  if (!result?.ok) throw new Error(result?.error || 'Review failed');
+}
+
+// Only loaded previews from this page may enter the confirmation snapshot.
+// The pending-only RPC cannot restore a file already hidden by a moderator.
+function photoBatch(host, refresh, previous = new Set()) {
+  const [all, approve, select, pick, question, failed, photos, detail] =
+    batchText[document.documentElement.lang] || batchText.en;
+  const entries = new Map();
+  const master = el('input', {type:'checkbox', 'aria-label':select});
+  const status = el('span', {'aria-live':'polite'});
+  const submit = el('button', {class:'mini mq-submit'});
+  const compact = host !== app;
+  const details = el('input', {type:'checkbox', onchange:() => host.classList.toggle('mq-compact', !details.checked)});
+  if (compact) host.classList.add('mq-compact');
+  const bar = el('div', {class:'mq-bar', hidden:true},
+    el('label', {}, master, select), compact && el('label', {}, details, detail), status, submit);
+  host.append(bar);
+  let busy = false;
+  const ready = () => [...entries.values()].filter(e => e.card.isConnected && !e.input.disabled);
+  function sync() {
+    if (busy) return;
+    const list = ready();
+    const count = list.filter(e => e.input.checked).length;
+    master.indeterminate = count > 0 && count < list.length;
+    master.checked = !!count && count === list.length;
+    master.disabled = submit.disabled = !list.length;
+    status.textContent = photos + ' ' + count + ' / ' + entries.size;
+    submit.textContent = (count ? approve : all) + ' (' + (count || list.length) + ')';
+    bar.hidden = !entries.size;
+  }
+  master.onchange = () => {
+    for (const e of ready()) e.input.checked = master.checked;
+    sync();
+  };
+  submit.onclick = async () => {
+    const visible = ready();
+    const selected = visible.filter(e => e.input.checked);
+    const jobs = selected.length ? selected : visible;
+    if (busy || !jobs.length || !confirm(question + ' (' + jobs.length + ')')) return;
+    busy = true;
+    app.inert = true;
+    let done = 0, errors = 0;
+    try {
+      for (const {id,card} of jobs) {
+        if (!bar.isConnected || !token) break;
+        status.textContent = (done + errors) + ' / ' + jobs.length;
+        try {
+          await reviewFile(id, true);
+          done++;
+          card.style.opacity = '.45';
+        } catch (err) {
+          errors++;
+          if (!token || err.message === 'Failed to fetch' || err.message === 'HTTP 429') break;
+        }
+      }
+    } finally {
+      busy = false;
+      app.inert = false;
+      if (bar.isConnected) {
+        toast(approve + ' ' + done + ' / ' + jobs.length + (errors ? ' · ' + failed + ' ' + errors : ''));
+        refresh();
+      }
+    }
+  };
+  function add(card, m, urls) {
+    entries.delete(m.am_id);
+    if (m.kind !== 'photo' || !m.am_id || (host === app && m.status !== 'pending')) return sync();
+    const stage = card.firstElementChild;
+    const img = stage.querySelector('img');
+    if (!img) return sync();
+    img.alt = (m.album_title || photos) + ' · ' + (entries.size + 1);
+    const input = el('input', {type:'checkbox', disabled:true, onchange:sync,
+      'aria-label':pick + ' · ' + (m.album_title || '') + ' ' + (entries.size + 1)});
+    // Outside selection mode a tap opens the original. In selection mode
+    // the whole thumbnail is a target, including on small touch screens.
+    const preview = stage.onclick;
+    stage.onclick = (event) => {
+      if (event.target.closest('.mq-pick')) return;
+      if (master.checked || master.indeterminate) input.click();
+      else preview?.();
+    };
+    input.checked = previous.has(m.am_id);
+    const label = el('label', {class:'mq-pick', onclick:e=>e.stopPropagation()}, input);
+    stage.append(label);
+    entries.set(m.am_id, {id:m.am_id, input, card});
+    const loaded = () => {
+      input.disabled = !img.naturalWidth;
+      if (input.disabled) input.checked = false;
+      sync();
+    };
+    img.onload = loaded;
+    img.onerror = () => {
+      if (urls[m.path] && img.src !== urls[m.path]) {
+        img.onerror = loaded;
+        img.src = urls[m.path];
+      } else loaded();
+    };
+    if (img.complete) loaded();
+    sync();
+  }
+  function group(items) {
+    if (!items.some(m => m.kind === 'photo')) return null;
+    return el('button', {class:'mini', onclick:()=>{
+      const boxes = items.map(m => entries.get(m.am_id)?.input).filter(i => i && !i.disabled);
+      const check = boxes.some(i => !i.checked);
+      boxes.forEach(i => i.checked = check);
+      sync();
+    }}, pick);
+  }
+  const selected = () => new Set(ready().filter(e => e.input.checked).map(e => e.id));
+  return {add, sync, group, selected};
+}
+
+async function renderMedia(focusAlbum = null, pages = 1, selected) {
   clear(app);
   app.appendChild(head('New media', 'media'));
 
@@ -313,7 +444,16 @@ async function renderMedia(focusAlbum = null) {
   list.appendChild(el('div', { class: 'muted', text: 'Loading…' }));
 
   let d;
-  try { d = (await call('media_pending', { limit: 200 })).data; }
+  try {
+    const items = new Map();
+    for (let page = 0; page < pages; page++) {
+      d = (await call('media_pending', { limit: 200, offset: page * 200 })).data;
+      if (!Array.isArray(d?.items)) throw new Error('Queue unavailable');
+      for (const item of d.items) items.set(item.am_id, item);
+      if (d.items.length < 200 || items.size >= d.count) break;
+    }
+    d.items = [...items.values()];
+  }
   catch (e) { clear(list).appendChild(el('div', { class: 'muted', text: e.message })); return; }
 
   mediaCount = d?.count ?? 0;
@@ -339,38 +479,33 @@ async function renderMedia(focusAlbum = null) {
   list.appendChild(el('div', { class: 'muted', style: 'font-size:13.5px;margin:-6px 0 14px',
     text: `${mediaCount} file${mediaCount === 1 ? '' : 's'} waiting in ${groups.size} album${groups.size === 1 ? '' : 's'}`
       + (mediaCount > items.length ? ` · showing the first ${items.length}` : '')
-      + ' · hidden from the public until approved' }));
+      }));
 
+  if (!list.isConnected) return;
   const urls = await signPaths(items.flatMap(m => [m.thumb, m.path]));
+  if (!list.isConnected) return;
+  const batch = photoBatch(list, () => renderMedia(focusAlbum, pages), selected);
   let focusNode = null;
   for (const [albumId, ms] of groups) {
-    const g = albumGroup(ms, urls, focusAlbum);
+    const g = albumGroup(ms, urls, focusAlbum, batch);
     if (albumId === focusAlbum) focusNode = g;
     list.appendChild(g);
   }
+  if (items.length < mediaCount) list.append(el('button', { class:'mini',
+    onclick: () => renderMedia(null, pages + 1, batch.selected()) }, 'Load more (' + (mediaCount - items.length) + ')'));
+  batch.sync();
+  if (focusNode) focusNode.style.scrollMarginTop = '126px';
   if (focusNode) focusNode.scrollIntoView({ block: 'start' });
 }
 
 /** Шапка группы: какой альбом, чей, где открыть; ниже — его файлы. */
-function albumGroup(ms, urls, focusAlbum) {
+function albumGroup(ms, urls, focusAlbum, batch) {
   const a = ms[0];
   const owner = a.album_owner;
   const chip = (text, warn) => el('span', { class: 'prov' + (warn ? ' warn' : ''), text });
   const waiting = a.album_open ?? ms.length;
 
-  const approveAll = el('button', { class: 'mini', title: 'Approve every file of this album shown below' },
-    `Approve all ${ms.length}`);
-  approveAll.onclick = async () => {
-    if (!confirm(`Approve ${ms.length} file(s) in “${a.album_title || 'album'}”?`)) return;
-    approveAll.disabled = true;
-    let done = 0;
-    for (const m of ms) {
-      try { await call('media_review', { am_id: m.am_id, approve: true }); done++; }
-      catch (e) { toast(e.message); break; }
-    }
-    toast(`Approved ${done}`);
-    renderMedia(a.album_id);
-  };
+  const selectPhotos = batch.group(ms);
 
   const box = el('section', {
     class: 'side-card mq-group' + (a.album_id === focusAlbum ? ' mq-focus' : ''),
@@ -402,10 +537,14 @@ function albumGroup(ms, urls, focusAlbum) {
       el('a', { class: 'btn btn-ghost btn-sm', href: albumHref(a.album_id), target: '_blank', rel: 'noopener' }, 'Public page ↗'),
       el('a', { class: 'btn btn-ghost btn-sm', href: albumModHref(a.album_id), target: '_blank', rel: 'noopener' }, 'Moderate ↗'),
       owner ? el('button', { class: 'btn btn-ghost btn-sm', onclick: () => renderUserAlbums(owner, () => renderMedia(a.album_id)) }, `@${owner}’s albums`) : null,
-      approveAll)));
+      selectPhotos)));
 
   const grid = el('div', { class: 'mq-grid' });
-  ms.forEach(m => grid.appendChild(mediaCard(m, urls)));
+  ms.forEach(m => {
+    const card = mediaCard(m, urls);
+    grid.appendChild(card);
+    batch.add(card, m, urls);
+  });
   box.appendChild(grid);
   return box;
 }
@@ -438,7 +577,7 @@ function mediaCard(m, urls) {
 
   const decide = async (approve) => {
     try {
-      await call('media_review', { am_id: m.am_id, approve });
+      await reviewFile(m.am_id, approve);
       toast(approve ? 'Approved' : 'Hidden');
       card.style.opacity = '0.35';
       setTimeout(() => renderMedia(m.album_id), 350);
@@ -589,7 +728,9 @@ async function renderRecentMedia() {
   const info = el('div', { class: 'muted', style: 'font-size:13px;margin:10px 0 12px', text: 'Loading…' });
   const grid = el('div', { class: 'mq-grid' });
   const more = el('div', { style: 'display:flex;justify-content:center;margin:16px 0' });
-  app.append(info, grid, more);
+  app.append(info);
+  const batch = photoBatch(app, renderRecentMedia);
+  app.append(grid, more);
   const st = recentState.media;
   let offset = 0;
 
@@ -599,7 +740,13 @@ async function renderRecentMedia() {
     catch (e) { if (e.message === 'unknown_action') { clear(grid); clear(more); return redeployNote(info, 'mod_recent_media'); } info.textContent = e.message; return; }
     const rows = d.rows || [];
     const urls = await signPaths(rows.flatMap(m => [m.thumb, m.path]));
-    rows.forEach(m => grid.appendChild(recentMediaCard(m, urls)));
+    if (!grid.isConnected) return;
+    rows.forEach(m => {
+      const card = recentMediaCard(m, urls, batch);
+      grid.appendChild(card);
+      batch.add(card, m, urls);
+    });
+    batch.sync();
     offset += rows.length;
     info.textContent = `${d.total ?? offset} file${d.total === 1 ? '' : 's'} · newest upload first · times in Asia/Saigon (ICT) · “Auto-approved” = uploaded before media moderation or an already-approved file`;
     if (!offset) grid.appendChild(el('div', { class: 'muted', text: 'No files with this status.' }));
@@ -609,7 +756,7 @@ async function renderRecentMedia() {
   page();
 }
 
-function recentMediaCard(m, urls) {
+function recentMediaCard(m, urls, batch) {
   const card = el('div', { class: 'mq-card' });
   const draw = () => {
     clear(card);
@@ -639,7 +786,7 @@ function recentMediaCard(m, urls) {
         el('button', { class: 'mini', disabled: m.status === 'approved' ? 'disabled' : null, onclick: () => decide(true) }, 'Approve'),
         el('button', { class: 'mini danger', disabled: m.status === 'hidden' ? 'disabled' : null, onclick: () => decide(false) }, 'Hide'),
         m.uploader_id ? el('button', { class: 'mini' + (m.uploader_banned ? '' : ' danger'), title: 'Ban the person who uploaded this file',
-          onclick: () => banToggle(m.uploader_id, m.uploader || 'guest', m.uploader_banned, (b) => { m.uploader_banned = b; draw(); }) },
+          onclick: () => banToggle(m.uploader_id, m.uploader || 'guest', m.uploader_banned, (b) => { m.uploader_banned = b; draw(); batch.add(card, m, urls); }) },
           m.uploader_banned ? 'Unban uploader' : 'Ban uploader') : null,
         el('a', { class: 'mini', href: albumModHref(m.album_id), target: '_blank', rel: 'noopener' }, 'Album ↗')));
   };
@@ -650,6 +797,7 @@ function recentMediaCard(m, urls) {
       Object.assign(m, { status: approve ? 'approved' : 'hidden', decided_by: 'you', decided_at: new Date().toISOString(), held: false });
       toast(approve ? 'Approved' : 'Hidden');
       draw();
+      batch.add(card, m, urls);
     } catch (e) { toast(e.message === 'unknown_action' ? 'mod-api needs redeploying (media_set)' : e.message); }
   };
   draw();
@@ -773,8 +921,10 @@ async function signPaths(paths) {
   if (!list.length) return {};
   const out = {};
   try {
-    const signed = (await call('sign', { paths: list })).data || [];
-    signed.forEach(s => { if (s.signedUrl) out[s.path] = s.signedUrl; });
+    for (let i = 0; i < list.length; i += 200) {
+      const signed = (await call('sign', { paths: list.slice(i, i + 200) })).data || [];
+      signed.forEach(s => { if (s.signedUrl) out[s.path] = s.signedUrl; });
+    }
   } catch (_) { /* без ссылок покажем хотя бы текст */ }
   return out;
 }
@@ -1727,6 +1877,47 @@ document.head.appendChild(el('style', { text: `
 .su-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .prov{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#F5F1E8;border:1px solid #E4DCCE;white-space:nowrap}
 .prov.warn{background:#FBEFE6;border-color:#EBCDB6;color:#8A4B2F}
+.mq-compact .mq-grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:6px}
+.mq-compact .mq-card:has(.mq-pick){padding:0;border:none}
+.mq-compact .mq-card:has(.mq-pick)>:not(:first-child){display:none}
+.mq-card:has(.mq-pick) img{object-fit:contain!important}
+.mq-compact .mq-card:has(video,audio){grid-column:span 2}
+.mq-compact .mq-card:has(.mq-pick input:checked){outline-offset:-3px}
+.mq-card:has(.mq-pick input:checked)>div:first-child:after{content:'';position:absolute;inset:0;border:3px solid #10574d;border-radius:inherit;background:#10574d20;pointer-events:none}
+.mq-bar{position:sticky;top:0;z-index:8;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:10px 0;background:var(--bg,#fffdf9);border-bottom:1px solid var(--line);margin-bottom:12px;font-size:14px;font-weight:700}
+.mq-bar[hidden]{display:none}
+.mq-bar label,.mq-pick{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px}
+.mq-bar input,.mq-pick input{width:24px;height:24px;accent-color:#10574d;margin:0;cursor:pointer;padding:0;appearance:auto}
+.mq-bar .mq-submit{margin-left:auto;background:#10574d;border:0;color:white;min-height:44px;font-weight:750}
+.mq-bar .mq-submit:disabled{opacity:.5}
+.mq-pick{position:absolute;right:0;top:0;width:44px;justify-content:center;background:#0005;border-radius:0 0 0 14px}
+.mq-card:has(.mq-pick input:checked){outline:3px solid #10574d;background:#ebf6ef}
+.mq-grid .mq-card{min-width:0;overflow-wrap:anywhere}
+.mq-card:has(.mq-pick) .rs-onimg,.mq-card:has(.mq-pick) .mq-badge{top:auto;bottom:6px}
+.mq-grid .mq-card:has(.mq-pick)>div:first-child{aspect-ratio:1!important}
+@media(max-width:720px){
+  .mq-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:5px 0}
+  .mq-bar .mq-submit{width:100%;height:auto;padding:6px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+  .mq-bar label{font-size:13px}
+  #app .mq-compact .mq-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .mq-compact .mq-pick{width:40px}
+  .mq-compact .mq-card .mq-badge{font-size:9px;letter-spacing:0;left:3px;padding:3px}
+  .mq-compact .mq-card:has(video,audio){grid-column:1/-1}
+  .mq-group.side-card{padding:8px}
+  .mq-group .mq-head{gap:6px}
+  .mq-compact .mq-kicker,.mq-compact .mq-desc,.mq-compact .mq-links>:not(:last-child){display:none}
+  .mq-compact .mq-info{flex:1 1 140px}
+  .mq-compact .mq-title{font-size:16px}
+  .mq-compact .mq-links{max-width:100%}
+  .mq-compact .mq-links .mini{height:auto;min-height:42px;white-space:normal}
+  .mq-group .mq-links{justify-content:start}
+  #app .mq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .mq-grid .mq-card{padding:4px;gap:5px}
+  .mq-grid .mq-card .rowx{gap:4px}
+  .mq-grid .mq-card .mini{font-size:12px;padding:0 5px;height:40px;flex:auto;white-space:normal}
+  .mq-grid .mq-card video,.mq-grid .mq-card audio{max-width:100%}
+  .mq-grid .mq-card:has(video,audio){grid-column:1/-1}
+}
 .mq-group{margin-bottom:18px;display:flex;flex-direction:column;gap:14px}
 .mq-focus{box-shadow:0 0 0 2px var(--accent)}
 .mq-head{display:flex;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;align-items:flex-start}

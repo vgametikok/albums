@@ -6,6 +6,7 @@
     "vendor": "node vendor.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
+    "test:moderation": "node tests/moderation-grid.mjs",
     "test:entry": "node tests/album-entry.mjs",
     "test:header": "node tests/header.mjs",
     "test:stories": "node tests/stories.mjs",

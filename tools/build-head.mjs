@@ -702,7 +702,7 @@ const PAGES = {
   'moderation.html': {
     path: '/moderation.html', robots: 'noindex,follow',
     title: 'Moderation — Albums.ink',
-    desc: 'Review guest uploads before they appear in the event album.',
+    desc: 'Review uploads and reports in Albums.ink.',
   },
   'pro-thanks.html': {
     path: '/pro-thanks.html', robots: 'noindex,follow',
