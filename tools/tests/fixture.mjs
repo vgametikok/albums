@@ -10,6 +10,28 @@ const friend = '22222222-2222-4222-8222-222222222222';
 const example = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 export const event = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
 
+// In-memory mono PCM, so the player has audio bytes to decode in offline tests.
+export function tone(seconds) {
+  const rate = 16000,
+    length = seconds * rate * 2;
+  const wav = Buffer.alloc(44 + length);
+  wav.write('RIFF');
+  wav.writeUInt32LE(length + 36, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(rate, 24);
+  wav.writeUInt32LE(rate * 2, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write('data', 36);
+  wav.writeUInt32LE(length, 40);
+  for (let i = 0; i < length / 2; i++)
+    wav.writeInt16LE(Math.round(1000 * Math.sin((440 * Math.PI * 2 * i) / rate)), 44 + i * 2);
+  return wav;
+}
+
 function session(anonymous) {
   return {
     access_token: 'offline-session', refresh_token: 'offline-refresh', token_type: 'bearer',
@@ -33,7 +55,7 @@ export async function sandbox(context, origin, options = {}) {
   const roles = options.user === 'guest' ? 'guest' : 'person';
   const json = (r, data, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
   let uploads = 0;
-  const storage = new Map(), designs = new Map(), narration = new Map();
+  const storage = new Map(options.storedMedia), designs = new Map(), narration = new Map();
   await context.route('**/*', async r => {
     const request = r.request();
     const url = new URL(request.url());

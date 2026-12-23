@@ -2,29 +2,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
+import { tone } from './fixture.mjs';
 import { runSuite, photo, file } from './browser-env.mjs';
 
 const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
-function tone(seconds) {
-  const rate = 16000,
-    length = seconds * rate * 2;
-  const wav = Buffer.alloc(44 + length);
-  wav.write('RIFF');
-  wav.writeUInt32LE(length + 36, 4);
-  wav.write('WAVEfmt ', 8);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(1, 22);
-  wav.writeUInt32LE(rate, 24);
-  wav.writeUInt32LE(rate * 2, 28);
-  wav.writeUInt16LE(2, 32);
-  wav.writeUInt16LE(16, 34);
-  wav.write('data', 36);
-  wav.writeUInt32LE(length, 40);
-  for (let i = 0; i < length / 2; i++)
-    wav.writeInt16LE(Math.round(1000 * Math.sin((440 * Math.PI * 2 * i) / rate)), 44 + i * 2);
-  return wav;
-}
 const wav = tone(12);
 function options({
   n = 4,

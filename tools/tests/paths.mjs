@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { photo, runSuite } from './browser-env.mjs';
+import { tone } from './fixture.mjs';
 import { LANGS } from '../../js/i18n.js';
 
 const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -16,6 +17,23 @@ const makeAlbum = (owner, title, visibility = 'public') => ({
   loose:[0,1].map(i=>({am_id:'m'+i, kind:'photo', mine:owner, path:'r2/photo-'+i, position:i})),
 });
 const narration_get = {path:'r2/audio',duration:42,cues:[{album_media_id:'m0',at:0}]};
+
+const narrationMedia = {
+  storeMedia: true,
+  storedMedia: [[narration_get.path, {contentType:'audio/wav', body:tone(narration_get.duration)}]],
+};
+async function openNarrated(p,go) {
+  await go('/album.html?id='+id);
+  // A fresh tab can require a tap. Wait for decoded audio to advance,
+  // not just the transient playing class while play() is still pending.
+  const advanced=()=>Number(document.querySelector('.deck-seek')?.value)>0.15;
+  await p.waitForFunction(()=>Number(document.querySelector('.deck-seek')?.value)>0.15 ||
+    document.querySelector('.deck-hear:not([hidden])'));
+  if(await p.isVisible('.deck-hear')) await p.click('.deck-hear');
+  await p.waitForFunction(advanced);
+  assert.ok(await p.isVisible('.deck-viewer.playing'));
+  assert.equal(await p.isVisible('.deck-note'),false);
+}
 
 async function reachable(locator) {
   const el = locator.first();
@@ -213,10 +231,9 @@ await runSuite(async check => {
   }
 
   for(const isOwner of [false,true]) {
-    await check('album controls ' + (isOwner?'owner':'reader'),{user:'owner',locale:'ru',width:390,
+    await check('album controls ' + (isOwner?'owner':'reader'),{...narrationMedia,user:'owner',locale:'ru',width:390,
       rpc:{get_album:makeAlbum(isOwner,'Monkey Island Hiking'),narration_get}}, async ({p,go})=>{
-      await go('/album.html?id='+id);
-      await p.waitForSelector('.deck-viewer.playing');
+      await openNarrated(p,go);
       assert.equal(await p.locator('.album-actions .btn-primary').count(),0);
       assert.equal(await p.locator('.album-edit').count(),isOwner?1:0);
       assert.equal(await p.locator('.album-actions [aria-pressed]').count(),isOwner?0:2);
@@ -334,9 +351,8 @@ await runSuite(async check => {
   }
 
   await check('legacy voice without cues plays only for a visible photo',
-    {rpc:{get_album:makeAlbum(false,'Kotor'),narration_get:{...narration_get,cues:[]}}},async({p,go})=>{
-      await go('/album.html?id='+id);
-      await p.waitForSelector('.deck-viewer.playing');
+    {...narrationMedia,rpc:{get_album:makeAlbum(false,'Kotor'),narration_get:{...narration_get,cues:[]}}},async({p,go})=>{
+      await openNarrated(p,go);
       assert.equal(await p.locator('.deck-thumb').count(),2);
       assert.equal(await p.getAttribute('.deck-seek','max'),'45');
     });
