@@ -1,7 +1,7 @@
 // A shared microphone and real signal meter for both narration modes.
 // The MediaRecorder writes only to memory. Its owner decides when to upload.
-import { el, t } from './ui.js?v=ink261223a';
-import { clock } from './story-layout.js?v=ink261223a';
+import { el, t } from './ui.js?v=ink261223c';
+import { clock } from './story-layout.js?v=ink261223c';
 
 export const canRecord = () => !!(globalThis.MediaRecorder && navigator.mediaDevices?.getUserMedia);
 const Context = globalThis.AudioContext || globalThis.webkitAudioContext;

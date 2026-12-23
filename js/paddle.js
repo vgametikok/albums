@@ -7,9 +7,9 @@
 // Выдача покупки НЕ здесь: её делает вебхук paddle-webhook по подписанному
 // событию Paddle. Здесь — только UX: открыть оплату и после checkout.completed
 // увести на страницу «спасибо», которая сама дожидается кредита / Pro.
-import { PADDLE, PADDLE_ENABLED } from './paddle-config.js?v=ink261223a';
-import { currentLang } from './i18n.js?v=ink261223a';
-import { sb, ready, currentUser } from './sb.js?v=ink261223a';
+import { PADDLE, PADDLE_ENABLED } from './paddle-config.js?v=ink261223c';
+import { currentLang } from './i18n.js?v=ink261223c';
+import { sb, ready, currentUser } from './sb.js?v=ink261223c';
 
 export { PADDLE_ENABLED };
 export const paddlePrice = (key) => PADDLE.prices?.[key] || '';

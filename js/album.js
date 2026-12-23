@@ -1,17 +1,17 @@
 // Страница альбома: обложка, главы, медиа, голосовые заметки, сайдбар, комментарии.
-import { sb, currentUser } from './sb.js?v=ink261223a';
+import { sb, currentUser } from './sb.js?v=ink261223c';
 import {
   el, $, clear, mountShell, signUrls, attachMediaRefresh, icon, playTriangle, toast, needAuth,
   currentLang, composition, fmtCount, timeAgo, dur, avatarImg, emptyState, albumCard, t,
   modal, thumbEl, moreButton, proSet, rejectedBadge,
-} from './ui.js?v=ink261223a';
+} from './ui.js?v=ink261223c';
 
 // am_id кадров события, отклонённых модератором (060)
 const REJECTED = new Set();
-import { mountComments } from './comments.js?v=ink261223a';
-import { trackAlbumView } from './stats.js?v=ink261223a';
-import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223a';
-import { downloadAlbumArchive } from './export.js?v=ink261223a';
+import { mountComments } from './comments.js?v=ink261223c';
+import { trackAlbumView } from './stats.js?v=ink261223c';
+import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223c';
+import { downloadAlbumArchive } from './export.js?v=ink261223c';
 
 const app = $('#app');
 const id = new URLSearchParams(location.search).get('id');
@@ -196,7 +196,7 @@ async function render(d) {
   async function watch() {
     if (!firstPhoto || a.is_event) return lightbox(visual, urls, 0);
     try {
-      const { viewSlideshow } = await import('./slideshow.js?v=ink261223a');
+      const { viewSlideshow } = await import('./slideshow.js?v=ink261223c');
       await viewSlideshow(d,all,urls);
     } catch { toast(t('net_error_text')); lightbox(visual,urls,0); }
   }
@@ -206,7 +206,7 @@ async function render(d) {
 // The grid and media lightbox keep playing uploaded videos normally.
 async function mountStoryEntry(host, d, actions, all, urls) {
   try {
-    const { mountSlideshow } = await import('./slideshow.js?v=ink261223a');
+    const { mountSlideshow } = await import('./slideshow.js?v=ink261223c');
     if (await mountSlideshow(host,d,all,urls)) {
       actions.querySelector('.btn-primary')?.remove();
       if (!actions.childElementCount) actions.remove();

@@ -1,4 +1,4 @@
-import { mountShell } from './ui.js?v=ink261223a';
+import { mountShell } from './ui.js?v=ink261223c';
 
 // Every guide and directory has real HTML links, even without JavaScript.
 const directory = document.getElementById('guides');
