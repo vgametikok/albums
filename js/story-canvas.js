@@ -11,7 +11,7 @@ import {
   ease,
   widthOf,
   credit,
-} from './story-layout.js?v=ink261223d';
+} from './story-layout.js?v=ink261223e';
 import {
   box,
   paint,
@@ -24,7 +24,7 @@ import {
   paper,
   makeThumb,
   thumbnail,
-} from './story-draw.js?v=ink261223d';
+} from './story-draw.js?v=ink261223e';
 export function makeRenderer(canvas, opt, make) {
   const g = geometry(opt.format),
     c = canvas.getContext('2d', { alpha: false });

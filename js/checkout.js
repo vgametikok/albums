@@ -1,10 +1,10 @@
 // PayPal is the only active provider. The server owns the amount and
 // entitlement. A redirect to the provider or back is never proof of payment.
-import { sb, signIn, ready, takeAuthError } from './sb.js?v=ink261223d';
-import { SUPABASE_URL, SUPABASE_KEY, TELEGRAM_BOT } from './config.js?v=ink261223d';
-import { t, currentLang } from './i18n.js?v=ink261223d';
-import { formatUsd } from './money.js?v=ink261223d';
-import { el, telegramButton } from './ui.js?v=ink261223d';
+import { sb, signIn, ready, takeAuthError } from './sb.js?v=ink261223e';
+import { SUPABASE_URL, SUPABASE_KEY, TELEGRAM_BOT } from './config.js?v=ink261223e';
+import { t, currentLang } from './i18n.js?v=ink261223e';
+import { formatUsd } from './money.js?v=ink261223e';
+import { el, telegramButton } from './ui.js?v=ink261223e';
 
 export const TIERS = Object.freeze({ small: '39.99', medium: '69.99', large: '129.99' });
 const INTENT = 'albums.checkout.v2';

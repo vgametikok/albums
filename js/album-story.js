@@ -1,8 +1,8 @@
 // Album playback only needs the public composition and signed media.
 // Loading the editor or its canvas renderer is not required to read a story.
-import { sb } from './sb.js?v=ink261223d';
-import { signUrls } from './ui.js?v=ink261223d';
-import { slidesFor } from './story-timing.js?v=ink261223d';
+import { sb } from './sb.js?v=ink261223e';
+import { signUrls } from './ui.js?v=ink261223e';
+import { slidesFor } from './story-timing.js?v=ink261223e';
 
 export const readDesign = (id) => sb.rpc('album_story_design_get', { p_album: id });
 export const readAudio = (id) => sb.rpc('narration_get', { p_album: id });

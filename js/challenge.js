@@ -1,6 +1,6 @@
 // Paper cards are deliberately independent of checkout, uploads and storage.
 // Do not include guest links or the demo QR on something a host might print.
-import { initI18n, t } from './i18n.js?v=ink261223d';
+import { initI18n, t } from './i18n.js?v=ink261223e';
 
 await initI18n();
 document.title = t('hunt_title') + ' | Albums.ink';

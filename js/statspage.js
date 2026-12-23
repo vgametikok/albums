@@ -1,8 +1,8 @@
 // Личный кабинет статистики автора: показы, посещения, удержание, аудитория.
 // Все числа приходят одной агрегатной функцией stats_summary — сырые события
 // клиенту не видны вообще.
-import { sb, isAuthed, currentProfile } from './sb.js?v=ink261223d';
-import { el, $, clear, mountShell, emptyState, showLogin, fmtCount, t, icon } from './ui.js?v=ink261223d';
+import { sb, isAuthed, currentProfile } from './sb.js?v=ink261223e';
+import { el, $, clear, mountShell, emptyState, showLogin, fmtCount, t, icon } from './ui.js?v=ink261223e';
 
 const app = $('#app');
 let days = 30;

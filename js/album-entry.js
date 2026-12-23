@@ -10,10 +10,10 @@ import {
   resignUrl,
   t,
   thumbEl,
-} from './ui.js?v=ink261223d';
-import { byBadge } from './albumview.js?v=ink261223d';
-import { atTime, clock, credit, designFrom, fontFor } from './story-layout.js?v=ink261223d';
-import { storyClock } from './story-clock.js?v=ink261223d';
+} from './ui.js?v=ink261223e';
+import { byBadge } from './albumview.js?v=ink261223e';
+import { atTime, clock, credit, designFrom, fontFor } from './story-layout.js?v=ink261223e';
+import { storyClock } from './story-clock.js?v=ink261223e';
 
 function label(button, key) {
   button.title = t(key);

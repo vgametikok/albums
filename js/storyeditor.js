@@ -11,9 +11,9 @@
 // Прежние возможности карточки (подпись, глава, приватность, обложка,
 // удалить, ↑/↓) сохранены. Перетаскивание — HTML5 DnD на десктопе, кнопки
 // работают везде.
-import { sb } from './sb.js?v=ink261223d';
-import { el, clear, icon, toast, t, signUrls, thumbEl, dur, modal } from './ui.js?v=ink261223d';
-import { uploadMedia } from './upload.js?v=ink261223d';
+import { sb } from './sb.js?v=ink261223e';
+import { el, clear, icon, toast, t, signUrls, thumbEl, dur, modal } from './ui.js?v=ink261223e';
+import { uploadMedia } from './upload.js?v=ink261223e';
 
 const VOICE_MAX_SEC = 300;   // мягкий лимит голосовой — 5 минут
 const VOICE_MIN_MS = 700;    // короче — считаем случайным нажатием
