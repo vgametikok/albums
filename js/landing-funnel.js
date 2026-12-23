@@ -1,7 +1,7 @@
 // Воронка лендинга /events: визиты и клики Buy → RPC landing_track (063).
 // Ботов отсекаем на клиенте; сервер ещё раз режет rate/sanity. Ошибки RPC
 // глотаем — отсутствие миграции или сети не должно ломать страницу.
-import { sb } from './sb.js?v=ink261223e';
+import { sb } from './sb.js?v=ink261223f';
 
 const SID_KEY = 'albums_lf_sid';
 const VISIT_PREFIX = 'albums_lf_visit_'; // + YYYY-MM-DD (UTC)

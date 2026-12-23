@@ -1,8 +1,8 @@
 // The signed, idempotent capture response is the only proof of success.
 // A query parameter, redirect, timeout or network error cannot prove payment.
-import { sb } from './sb.js?v=ink261223e';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=ink261223e';
-import { initI18n, t } from './i18n.js?v=ink261223e';
+import { sb } from './sb.js?v=ink261223f';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=ink261223f';
+import { initI18n, t } from './i18n.js?v=ink261223f';
 
 await initI18n();
 document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });

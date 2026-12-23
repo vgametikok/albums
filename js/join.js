@@ -9,13 +9,13 @@
 // файлы можно забрать себе (guest_claim_start/finish) и, по желанию, подписать.
 // Зарегистрированный участник сам выбирает, как подписывать: своим именем или
 // анонимно (album_media.anon).
-import { sb, isAuthed, isGuest, currentUser, signInAnonymously, signIn, isNetworkError } from './sb.js?v=ink261223e';
+import { sb, isAuthed, isGuest, currentUser, signInAnonymously, signIn, isNetworkError } from './sb.js?v=ink261223f';
 import {
   el, $, clear, mountShell, signUrls, toast, showLogin, emptyState, icon, t, thumbEl, dur, avatarImg,
   modal, rejectedBadge,
-} from './ui.js?v=ink261223e';
-import { resumeInvitation } from './auth-return.js?v=ink261223e';
-import { uploadMedia, kindOf } from './upload.js?v=ink261223e';
+} from './ui.js?v=ink261223f';
+import { resumeInvitation } from './auth-return.js?v=ink261223f';
+import { uploadMedia, kindOf } from './upload.js?v=ink261223f';
 
 const app = $('#app');
 let token;

@@ -1,6 +1,6 @@
 // Ephemeral guest album. Files never leave this tab. Decode a single original
 // at a time and keep only small previews, even for a large camera-roll selection.
-import { el, t } from './ui.js?v=ink261223e';
+import { el, t } from './ui.js?v=ink261223f';
 
 const max = 12;
 const limits = { 'image/jpeg': [255, 216, 255], 'image/png': [137, 80, 78, 71, 13, 10, 26, 10], 'image/webp': [82, 73, 70, 70] };

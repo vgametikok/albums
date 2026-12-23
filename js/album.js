@@ -1,18 +1,18 @@
 // Страница альбома: обложка, главы, медиа, голосовые заметки, сайдбар, комментарии.
-import { sb, currentUser } from './sb.js?v=ink261223e';
+import { sb, currentUser } from './sb.js?v=ink261223f';
 import {
   el, $, clear, mountShell, signUrls, attachMediaRefresh, icon, playTriangle, toast, needAuth,
   currentLang, composition, fmtCount, timeAgo, dur, avatarImg, emptyState, albumCard, t,
   modal, thumbEl, moreButton, proSet, rejectedBadge,
-} from './ui.js?v=ink261223e';
+} from './ui.js?v=ink261223f';
 
 // am_id кадров события, отклонённых модератором (060)
 const REJECTED = new Set();
-import { mountComments } from './comments.js?v=ink261223e';
-import { trackAlbumView } from './stats.js?v=ink261223e';
-import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223e';
-import { publishedStory } from './album-story.js?v=ink261223e';
-import { downloadAlbumArchive } from './export.js?v=ink261223e';
+import { mountComments } from './comments.js?v=ink261223f';
+import { trackAlbumView } from './stats.js?v=ink261223f';
+import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223f';
+import { publishedStory } from './album-story.js?v=ink261223f';
+import { downloadAlbumArchive } from './export.js?v=ink261223f';
 
 const app = $('#app');
 const id = new URLSearchParams(location.search).get('id');
@@ -73,11 +73,11 @@ async function render(d, loading) {
   const getStory = () => story ??= publishedStory(d, all, signed)
     .catch(err => { story = null; throw err; });
   const entry = hasSlides
-    ? Promise.all([import('./album-entry.js?v=ink261223e'), getStory()])
+    ? Promise.all([import('./album-entry.js?v=ink261223f'), getStory()])
         .then(([module, data]) => ({ mount: module.mountAlbumEntry, data }))
         .catch(() => null)
     : null;
-  const getStudio = () => Promise.all([import('./slideshow.js?v=ink261223e'), getStory()]);
+  const getStudio = () => Promise.all([import('./slideshow.js?v=ink261223f'), getStory()]);
   const [pro, urls, ready] = await Promise.all([proSet([author?.username]), signed, entry]);
   const show = ready?.data.show;
 

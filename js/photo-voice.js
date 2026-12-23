@@ -1,7 +1,7 @@
-import { sb, currentUser } from './sb.js?v=ink261223e';
-import { el, t, icon, signUrls, attachMediaRefresh } from './ui.js?v=ink261223e';
-import { uploadMedia } from './upload.js?v=ink261223e';
-import { audioMeter, canRecord, microphone } from './voice-input.js?v=ink261223e';
+import { sb, currentUser } from './sb.js?v=ink261223f';
+import { el, t, icon, signUrls, attachMediaRefresh } from './ui.js?v=ink261223f';
+import { uploadMedia } from './upload.js?v=ink261223f';
+import { audioMeter, canRecord, microphone } from './voice-input.js?v=ink261223f';
 
 const take = (key, cls, onclick, ...content) =>
   el(

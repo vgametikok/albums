@@ -1,9 +1,9 @@
 // One audio element across the whole show, including iOS. A clip's clock
 // follows actual playback. Silent slides and the outro use elapsed time.
-import { storyClock } from './story-clock.js?v=ink261223e';
-import { el, icon, t, playTriangle, resignUrl } from './ui.js?v=ink261223e';
-import { asPhoto, atTime, clamp, clock, fontFor, fontString, geometry } from './story-layout.js?v=ink261223e';
-import { makeRenderer } from './story-canvas.js?v=ink261223e';
+import { storyClock } from './story-clock.js?v=ink261223f';
+import { el, icon, t, playTriangle, resignUrl } from './ui.js?v=ink261223f';
+import { asPhoto, atTime, clamp, clock, fontFor, fontString, geometry } from './story-layout.js?v=ink261223f';
+import { makeRenderer } from './story-canvas.js?v=ink261223f';
 
 export function makeCanvas(w, h) {
   const canvas = document.createElement('canvas');
