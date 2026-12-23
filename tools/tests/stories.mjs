@@ -437,14 +437,13 @@ await runSuite(async (check) => {
     },
     async ({ p, go, requests }) => {
       await go('/album.html?id=' + id);
-      await p.click('.deck-play-all');
       await p.waitForSelector('.deck-viewer.playing');
       assert.equal(await p.locator('.studio-controls input').count(), 0);
       assert.equal(await p.locator('.deck-thumb').count(), 1);
       await p.waitForSelector('[data-frame=end]');
       assert.equal(await p.innerText('.deck-ending strong'), '@river');
       await shot(p, 'public');
-      await p.keyboard.press('Escape');
+      await p.click('.deck-grid');
       await p.waitForSelector('.deck-board');
       assert.equal(requests('/album_story_design_set').length, 0);
     }

@@ -6,9 +6,10 @@ import { storyPlayer, makeCanvas } from './storyplayer.js?v=ink261223d';
 import { slidesFor } from './story-timing.js?v=ink261223d';
 import { COLORS, designFrom, fontFor, validCredit } from './story-layout.js?v=ink261223d';
 import { paper } from './story-draw.js?v=ink261223d';
+import { readDesign, readAudio } from './album-story.js?v=ink261223d';
+// Cached album.js versions used this entry point to build their player.
+export { publishedStory } from './album-story.js?v=ink261223d';
 
-const readDesign = (id) => sb.rpc('album_story_design_get', { p_album: id });
-const readAudio = (id) => sb.rpc('narration_get', { p_album: id });
 const btn = (label, cls, onclick, ...content) =>
   el(
     'button',
@@ -21,18 +22,6 @@ const btn = (label, cls, onclick, ...content) =>
     },
     ...(content.length ? content : [t(label)])
   );
-
-export async function publishedStory(d, all, signed) {
-  const id = d.album.id;
-  const [settings, audio] = await Promise.all([readDesign(id), d.has_narration ? readAudio(id) : null]);
-  const narration = audio?.data;
-  const [urls, narrationUrls] = await Promise.all([signed, narration?.path ? signUrls([narration.path]) : null]);
-  if (narrationUrls) Object.assign(urls, narrationUrls);
-  const author = settings.data?.username ? settings.data : d.author;
-  const input = { media: all, galleries: d.galleries || [], narration, urls, mode: d.album.story_mode };
-  const show = slidesFor(input);
-  return { albumId: id, author, settings: settings.data, input, show, title: d.album.title };
-}
 
 export function mountSlideshow(host, data) {
   if (!host.isConnected || !data.show?.tracks.some((track) => track.src)) {

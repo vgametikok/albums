@@ -97,7 +97,15 @@ function options({
 }
 async function open(
   { p, go, origin },
-  { block = false, strip = [], native = true, hidden = false, originalGate } = {}
+  {
+    block = false,
+    strip = [],
+    native = true,
+    hidden = false,
+    originalGate,
+    firstFrameGate,
+    fromFeed = false,
+  } = {}
 ) {
   await p.addInitScript(
     ({ block, native, hidden }) => {
@@ -155,6 +163,7 @@ async function open(
   });
   await p.route('**/fixture/*', async (r) => {
     const name = new URL(r.request().url()).pathname.split('/').at(-1);
+    if (firstFrameGate && ['photo-0', 'thumb-0'].includes(name)) await firstFrameGate;
     if (name === 'photo-0' && originalGate) await originalGate;
     if (name.startsWith('voice-')) {
       const bytes = r
@@ -176,7 +185,10 @@ async function open(
     if (name === 'video') return r.fulfill({ path: file('fixture.mp4'), contentType: 'video/mp4' });
     return r.fulfill({ path: photo, contentType: 'image/webp' });
   });
-  await go('/album.html?id=' + id);
+  if (fromFeed) {
+    await go('/social/');
+    await p.tap('.card-cover[href="/album.html?id=' + id + '"]');
+  } else await go('/album.html?id=' + id);
   await p.waitForSelector('.deck-stage,.deck-board,.album-hero');
   return signed;
 }
@@ -217,6 +229,125 @@ async function noAxeIssues(p) {
 }
 
 await runSuite(async (check) => {
+  for (const voice of [null, 'full']) {
+    const config = options({ width: 390, touch: true, voice, video: true, locale: 'ru' });
+    const album = config.rpc.get_album.album;
+    album.description = 'The last ferry home';
+    config.rpc.feed_recommended = [{ ...album, author_username: 'river', cover_path: 'r2/banner' }];
+    await check(
+      'phone opens the player first from the feed ' + (voice ? 'with narration' : 'without sound'),
+      config,
+      async (ctx) => {
+        const { p, requests } = ctx;
+        const scripts = [];
+        p.on('request', (r) => {
+          if (r.resourceType() === 'script') scripts.push(new URL(r.url()).pathname);
+        });
+        await p.addInitScript(() => {
+          if (location.pathname !== '/album.html') return;
+          localStorage.setItem('albumView', 'grid');
+          const observer = new MutationObserver(() => {
+            const first = document.querySelector('#app .deck-viewer, #app .deck-board, #app .album-hero');
+            if (!first) return;
+            window.firstView = first.classList[0];
+            observer.disconnect();
+          });
+          observer.observe(document, { childList: true, subtree: true });
+        });
+        await open(ctx, { block: true, fromFeed: true });
+        await moving(p);
+        assert.equal(await p.evaluate(() => window.firstView), 'deck-viewer');
+        assert.equal(
+          await p.locator('#app > .album-entry:first-child > .deck-viewer.playing:first-child').count(),
+          1
+        );
+        assert.equal(await p.locator('.deck-thumb').count(), 4);
+        assert.equal(await p.locator('.album-photo,.album-hero,.deck-board').count(), 0);
+        assert.equal(await p.locator('.deck-below .deck-author,.deck-below .album-actions').count(), 2);
+        assert.equal(await p.innerText('.album-cols .lede'), album.description);
+        assert.equal(await p.locator('.album-cols .adaptive .video-cell').count(), 1);
+        assert.equal(await p.locator('.deck-hear:visible').count(), voice ? 1 : 0);
+        assert.equal(requests('/narration_get').length, voice ? 1 : 0);
+        assert.equal(requests('/stat_listen').length, 0);
+        assert.ok(!scripts.some((path) => /\/(slideshow|story-draw|storyplayer)\.js$/.test(path)));
+        const geometry = await p.evaluate(() => {
+          const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+          const player = rect('.deck-viewer');
+          const details = rect('.deck-below');
+          return {
+            top: player.top - rect('#shell').bottom,
+            below: details.top - player.bottom,
+            body: rect('.album-cols').top - details.bottom,
+            fits: ['.deck-strip', '.deck-seek', '.deck-toggle', '.deck-expand'].every((selector) => {
+              const box = rect(selector);
+              return (
+                box.width > 0 && box.height > 0 && box.top >= player.top && box.bottom <= rect('.mobnav').top
+              );
+            }),
+          };
+        });
+        assert.ok(Math.abs(geometry.top) < 2 && geometry.below >= 0 && geometry.body >= 0 && geometry.fits);
+        await p.waitForSelector('.deck-viewer[data-frame="1"]');
+        await p.tap('.deck-grid');
+        await p.waitForSelector('.deck-board');
+        await p.reload({ waitUntil: 'domcontentloaded' });
+        await moving(p);
+        assert.equal(await p.evaluate(() => window.firstView), 'deck-viewer');
+      }
+    );
+  }
+  await check(
+    'while access is checked the loading block matches the phone player and exposes no media',
+    options({ width: 360, voice: null, touch: true }),
+    async (ctx) => {
+      const { p } = ctx;
+      let release;
+      const waiting = new Promise((resolve) => {
+        release = resolve;
+      });
+      await p.route('**/rpc/get_album', async (route) => {
+        await waiting;
+        return route.fallback();
+      });
+      const opening = open(ctx);
+      let box;
+      try {
+        await p.waitForSelector('.album-loading[role=status]');
+        box = await p.locator('.album-loading').boundingBox();
+        assert.equal(await p.locator('.album-hero,.deck-layer,.adaptive,.deck-board,.album-cols').count(), 0);
+      } finally {
+        release();
+      }
+      await opening;
+      assert.deepEqual(await p.locator('.deck-viewer').boundingBox(), box);
+    }
+  );
+  await check(
+    'controls appear before the only photo loads and playback waits for the image',
+    options({ n: 1, width: 360, touch: true, voice: null, captions: false }),
+    async (ctx) => {
+      const { p } = ctx;
+      let release;
+      const firstFrameGate = new Promise((resolve) => {
+        release = resolve;
+      });
+      try {
+        await open(ctx, { firstFrameGate });
+        await p.waitForSelector('.deck-note:visible');
+        assert.equal(
+          await p.locator('.deck-toggle:visible,.deck-seek,.deck-thumb:visible,.deck-expand:visible').count(),
+          4
+        );
+        assert.equal(await p.locator('.deck-arrow,.deck-viewer.playing,.album-photo,.deck-board').count(), 0);
+        assert.equal(await time(p), 0);
+      } finally {
+        release();
+      }
+      await moving(p);
+      assert.equal(await p.locator('.deck-layer.visible').count(), 1);
+      assert.equal(await p.evaluate(() => window.starts.length), 0);
+    }
+  );
   await check(
     'audio starts without clicking, pauses on leave, and never restarts on focus',
     options(),
@@ -386,11 +517,17 @@ await runSuite(async (check) => {
     });
   }
   await check(
-    'silent album opens as a mosaic with manual navigation and timing',
+    'silent album starts on its own and the optional mosaic retains manual navigation and timing',
     options({ voice: null, n: 13, video: true, user: 'owner' }),
     async (ctx) => {
       const { p } = ctx;
       await open(ctx);
+      await moving(p);
+      assert.equal(await p.locator('.deck-viewer.playing').count(), 1);
+      assert.equal(await p.locator('.deck-thumb').count(), 13);
+      assert.equal(await p.locator('.deck-sound,.deck-board').count(), 0);
+      assert.equal(await p.locator('.adaptive .cell').count(), 14);
+      await p.click('.deck-grid');
       assert.equal(await p.locator('.deck-mosaic .deck-cell').count(), 10);
       assert.equal(await p.locator('.deck-continued .deck-cell').count(), 4);
       assert.equal(await p.locator('.deck-video').count(), 1);
@@ -498,16 +635,18 @@ await runSuite(async (check) => {
     [1440, null],
   ]) {
     await check(
-      'accessible ' + (voice ? 'controls' : 'mosaic') + ' at ' + width,
+      'accessible ' + (voice ? 'narrated player' : 'silent player and mosaic') + ' at ' + width,
       options({ width, voice, touch: width <= 390 }),
       async (ctx) => {
         const { p } = ctx;
         await open(ctx, { block: true });
-        if (voice) {
-          await moving(p);
-          await p.click('.deck-toggle');
-        }
+        await moving(p);
+        await p.click('.deck-toggle');
         await noAxeIssues(p);
+        if (!voice) {
+          await p.click('.deck-grid');
+          await noAxeIssues(p);
+        }
       }
     );
   }
@@ -608,12 +747,32 @@ await runSuite(async (check) => {
   );
 
   await check(
+    'landscape thumbnails leave the caption button clear of long slide timings',
+    options({ voice: null, n: 12, width: 844, touch: true, locale: 'vi' }),
+    async (ctx) => {
+      const { p } = ctx;
+      await p.setViewportSize({ width: 844, height: 390 });
+      await open(ctx);
+      await moving(p);
+      for (const [width, height] of [
+        [844, 390],
+        [568, 320],
+        [640, 296],
+      ]) {
+        await p.setViewportSize({ width, height });
+        await p.tap('.deck-cc');
+        assert.equal(await p.isVisible('.deck-caption'), false);
+        await p.tap('.deck-cc');
+        assert.equal(await p.isVisible('.deck-caption'), true);
+      }
+    }
+  );
+  await check(
     'dragging the timeline seeks, preserves pause and resumes a running slideshow',
     options({ voice: null, n: 10 }),
     async (ctx) => {
       const { p } = ctx;
       await open(ctx);
-      await p.click('.deck-play-all');
       await moving(p);
       const scrub = async (fraction) => {
         const { x, y, width, height } = await p.locator('.deck-seek').boundingBox();
@@ -638,7 +797,6 @@ await runSuite(async (check) => {
     async (ctx) => {
       const { p } = ctx;
       await open(ctx, { native: false });
-      await p.tap('.deck-play-all');
       await moving(p);
       await p.tap('.deck-toggle');
       await p.tap('.deck-expand');

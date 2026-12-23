@@ -105,18 +105,24 @@ export function mountAlbumEntry(slot, ctx) {
     );
     return node;
   }
-  const image = (m, small, alt = '', fallback) => {
+  const image = (m, small, { alt = '', fallback, active = false } = {}) => {
     const path = small ? photoKey(m) : urls[m.path] ? m.path : m.thumb;
-    const node = el('img', { alt, draggable: 'false', decoding: 'async', loading: small ? 'lazy' : 'eager' });
+    const node = el('img', {
+      alt,
+      draggable: 'false',
+      decoding: 'async',
+      loading: small && !active ? 'lazy' : 'eager',
+      fetchpriority: active ? 'high' : 'auto',
+    });
     recover(node, path, fallback);
     node.src = urls[path];
     return node;
   };
+  const menu = tools.querySelector('details');
   function closeMenu() {
-    const menu = tools.querySelector('details[open]');
     if (menu) menu.open = false;
   }
-  function showBoard(returning = false) {
+  function showBoard() {
     if (full) leaveFull();
     auto = false;
     playback.pause();
@@ -129,11 +135,9 @@ export function mountAlbumEntry(slot, ctx) {
     slot.replaceChildren(root);
     slot.dataset.view = 'mosaic';
     setMosaic(true);
-    if (returning) {
-      (lastFocus?.isConnected ? lastFocus : heading).focus({ preventScroll: true });
-      if (lastFocus?.isConnected) lastFocus.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      else root.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
+    (lastFocus?.isConnected ? lastFocus : heading).focus({ preventScroll: true });
+    if (lastFocus?.isConnected) lastFocus.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    else root.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function makeBoard() {
     const bar = el('div', { class: 'deck-links' });
@@ -222,7 +226,12 @@ export function mountAlbumEntry(slot, ctx) {
   title.style.fontFamily = family + ', Manrope, sans-serif';
   title.style.fontWeight = String(weight);
   title.style.setProperty('--scale', ratio);
-  const creditLine = el('div', { class: 'deck-credit' }, title, by(41), dates());
+  const creditLine = el('div', { class: 'deck-credit' }, title);
+  const portrait = matchMedia('(orientation: portrait) and (max-width: 720px)');
+  const authorLink = by(41);
+  const meta = dates();
+  const byline = el('div', { class: 'deck-byline' });
+  const below = el('div', { class: 'deck-below' }, byline);
   const counter = el('span', { class: 'deck-count' });
   const hear = button('player_listen', 'deck-hear', hearFromStart, voiceIcon(), t('player_listen'));
   const info = el(
@@ -286,7 +295,7 @@ export function mountAlbumEntry(slot, ctx) {
   );
   const tempo = el('label', { class: 'deck-tempo' }, icon('timer', 17), pace, icon('down', 13), speed);
   const expand = control('studio_expand', 'deck-expand', toggleFull, 'expand');
-  const boardButton = control('player_all', 'deck-grid', () => showBoard(true), 'grid');
+  const boardButton = control('player_all', 'deck-grid', showBoard, 'grid');
   const extras = el(
     'div',
     { class: 'deck-extras' },
@@ -301,13 +310,7 @@ export function mountAlbumEntry(slot, ctx) {
     line,
     el('div', { class: 'deck-bar' }, el('div', { class: 'deck-start' }, play, time), thumbs, extras)
   );
-  const allPhotos = button(
-    'player_all',
-    'deck-return',
-    () => showBoard(true),
-    icon('grid', 17),
-    t('player_all')
-  );
+  const allPhotos = button('player_all', 'deck-return', showBoard, icon('grid', 17), t('player_all'));
   const leave = button(
     'back_to_album',
     'deck-return deck-leave',
@@ -452,12 +455,12 @@ export function mountAlbumEntry(slot, ctx) {
       layer.replaceChildren();
       showPhoto(true);
     };
-    const alt = current.caption || frameLabel(index, frameCount);
-    const imageNode = image(current, false, alt, failed);
+    const active = { alt: current.caption || frameLabel(index, frameCount), fallback: failed, active: true };
+    const imageNode = image(current, false, active);
     imageNode.hidden = true;
     const blur = image(current, true);
     blur.className = 'deck-blur';
-    const preview = canPreview ? image(current, true, alt, failed) : null;
+    const preview = canPreview ? image(current, true, active) : null;
     preview?.addEventListener('load', () => showPhoto(), { once: true });
     imageNode.addEventListener(
       'load',
@@ -520,13 +523,38 @@ export function mountAlbumEntry(slot, ctx) {
     }
   }
 
-  function openAt(index, playNow, trigger) {
-    auto = !trigger && hasVoice;
+  // Keep the photo clear on phones. Reuse the real owner and viewer
+  // controls across rotation without remounting the clock or the frame.
+  function placeDetails() {
+    if (mode !== 'show' || disposed) return;
+    const backButton = fromBoard ? allPhotos : back;
+    if (portrait.matches && !full) {
+      heads.replaceChildren(backButton);
+      byline.replaceChildren(authorLink, meta);
+      below.append(panel, controls);
+      slot.append(below);
+    } else {
+      below.remove();
+      heads.replaceChildren(backButton, controls, panel);
+      creditLine.append(authorLink, meta);
+    }
+  }
+  listen(portrait, 'change', placeDetails);
+  if (menu) {
+    listen(menu, 'toggle', () => {
+      if (!menu.open || !below.contains(menu)) return;
+      menu.querySelector('.album-menu-items')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+  }
+
+  function openAt(index = 0, playNow = false, trigger = null) {
+    // A new visit starts the player as soon as the first image is ready,
+    // including albums without sound. A deliberate tile selection stays still.
+    auto = !trigger;
     fromBoard = !!trigger;
     lastFocus = trigger;
     closeMenu();
     for (const media of document.querySelectorAll('#app audio,#app video')) media.pause();
-    heads.replaceChildren(fromBoard ? allPhotos : back, controls, panel);
     boardButton.hidden = fromBoard;
     hear.hidden = true;
     if (!thumbs.childElementCount) {
@@ -555,6 +583,7 @@ export function mountAlbumEntry(slot, ctx) {
     playback.mute(false);
     playback.jump(show.times[index]);
     mode = 'show';
+    placeDetails();
     selected = -1;
     firstReady = false;
     durationChanged();
@@ -593,6 +622,7 @@ export function mountAlbumEntry(slot, ctx) {
   }
   function styleFull(value) {
     full = value;
+    placeDetails();
     isolateScreen(full);
     viewer.classList.toggle('expanded', full);
     document.body.classList.toggle('deck-full', full);
@@ -657,7 +687,7 @@ export function mountAlbumEntry(slot, ctx) {
     if (!viewer.contains(e.target) && e.target !== document.body) return;
     const box = viewer.getBoundingClientRect();
     if (!full && (box.bottom < innerHeight * 0.4 || box.top > innerHeight * 0.6)) return;
-    if (e.key === 'Escape' && fromBoard) showBoard(true);
+    if (e.key === 'Escape' && fromBoard) showBoard();
     else if (e.key === ' ' && !e.target.closest('button,summary,a')) toggle();
     else if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
@@ -699,7 +729,7 @@ export function mountAlbumEntry(slot, ctx) {
     },
     true
   );
-  listen(viewer, 'click', (e) => {
+  listen(slot, 'click', (e) => {
     if (e.target.closest('.deck-buttons,.deck-permissions')) {
       auto = false;
       if (playback.playing) playback.pause();
@@ -723,8 +753,7 @@ export function mountAlbumEntry(slot, ctx) {
     cycle++;
   }
   try {
-    if (hasVoice) openAt(0, false, null);
-    else showBoard();
+    openAt();
     return { dispose };
   } catch (e) {
     dispose();

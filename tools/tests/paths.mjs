@@ -227,7 +227,7 @@ await runSuite(async check => {
         await p.locator('.deck-credit h1').evaluate((h,width)=>{
           h.textContent=width===360?'Monkey Island Hiking':'Утро'.repeat(30);
         },width);
-        for (const loc of await p.locator('.deck-head :is(a,summary,button):visible,.deck-toggle,.deck-expand,.deck-sound').all()) await reachable(loc);
+        for (const loc of await p.locator(':is(.deck-head,.deck-below) :is(a,summary,button):visible,.deck-toggle,.deck-expand,.deck-sound').all()) await reachable(loc);
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       }
     });

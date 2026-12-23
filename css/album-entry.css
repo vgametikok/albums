@@ -3,6 +3,7 @@ body.album-presenting > .wrap { max-width:none; padding:0 0 76px }
 .album-presenting .album-cols { max-width:1440px; padding-inline:clamp(20px,3.1vw,44px); margin:30px auto 0 }
 .album-entry {
   --desk-height:calc(100dvh - var(--ink-height) - 1px - var(--album-nav,0px));
+  --player-height:var(--desk-height);
   --desk-ink:#10574d;
   --desk-edge:clamp(26px,3.1vw,44px);
   --desk-gap:clamp(8px,.8vw,14px)
@@ -42,11 +43,41 @@ body.album-presenting > .wrap { max-width:none; padding:0 0 76px }
 .deck-author > .avatar { flex:none }
 .deck-meta { font-size:14px; font-weight:550 }
 
-/* A voice album opens directly in the player. */
+/* Use the same footprint while loading and while playing the album. */
+.album-loading {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  height:max(210px,var(--player-height)); background:#171914; color:#fffdf8; font-size:14px; font-weight:650
+}
+.album-loading img { width:40px; height:40px }
+
+.deck-below {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px 8px;
+  padding:12px clamp(10px,3.8vw,20px); border-bottom:1px solid var(--line); color:var(--ink-text)
+}
+.deck-byline { min-width:0 }
+.deck-byline .deck-author { display:flex; align-items:flex-start; gap:9px; line-height:20px; font-size:14px }
+.deck-byline .deck-author > :first-child,.deck-byline .avatar { flex:none; width:38px!important; height:38px!important }
+.deck-byline .deck-meta {
+  display:block; pointer-events:none; margin:-17px 0 0 47px; font-size:12px; line-height:17px;
+  color:#56615a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis
+}
+.deck-below .deck-permissions { grid-column:1/-1 }
+.deck-below .album-access { width:100%; font-size:13px; padding:7px 12px }
+.deck-below .deck-buttons,.deck-below .album-actions,.deck-below .album-tools { gap:2px }
+.deck-below .album-actions button,.deck-below .album-tools .album-edit,.deck-below .album-more summary {
+  display:flex; align-items:center; justify-content:center; gap:0; padding:0; font-size:0; border-radius:50%;
+  width:clamp(36px,10.8vw,44px); min-width:0; height:44px; color:#21372d; background:none; border:0
+}
+.deck-below .album-actions button:hover,.deck-below .album-tools :is(a,summary):hover { background:#ebf1ed }
+.deck-below .album-actions .on { color:#af3217; background:#fff1e9 }
+.deck-below .album-actions .on svg { fill:currentColor; stroke:currentColor }
+.deck-below .album-menu-items { max-width:min(300px,82vw); scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom)) }
+
+/* A personal photo album always opens directly in the player. */
 .deck-viewer {
   --in:clamp(32px,4vw,84px); --tray:clamp(90px,12dvh,126px);
   position:relative; isolation:isolate; width:100%; overflow:hidden; color:white;
-  height:max(210px,var(--desk-height)); background:#171914; scroll-margin-top:-14px
+  height:max(210px,var(--player-height)); background:#171914; scroll-margin-top:-14px
 }
 .deck-stage { position:relative; width:100%; height:100%; container:album-stage / size }
 .deck-photos,.deck-layer,.deck-ending,.deck-layer img,.deck-photos::after { position:absolute; inset:0; overflow:hidden; margin:0; width:100%; height:100% }
@@ -119,7 +150,7 @@ body.album-presenting > .wrap { max-width:none; padding:0 0 76px }
 .deck-dot { display:grid; place-items:center; position:absolute; top:50%; right:0; transform:translate(50%,-50%); width:25px; height:25px; border-radius:50%; background:#fff; z-index:1 }
 .deck-dot img { width:19px }
 .deck-timeline input { appearance:none; touch-action:none; opacity:0; position:absolute; width:100%; height:100%; inset:0; margin:0; padding:0; cursor:pointer }
-.deck-bar { display:grid; grid-template-columns:minmax(190px,1fr) minmax(0,auto) minmax(190px,1fr); gap:16px; align-items:center; min-height:0; flex:auto; padding-bottom:12px }
+.deck-bar { display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr); gap:16px; align-items:center; min-height:0; flex:auto; padding-bottom:12px }
 .deck-start { justify-self:start; gap:15px }
 .deck-toggle { border-radius:50%; background:#fffdf8; color:#1a251d; display:grid; place-items:center; width:46px; height:46px }
 .deck-toggle:hover,.deck-hear:hover { background:#d3ede3 }
@@ -248,12 +279,22 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .has-mobnav .album-entry { --album-nav:calc(67px + env(safe-area-inset-bottom)) }
   .album-presenting .album-cols { margin-top:17px; padding-inline:16px }
 }
+@media(orientation:portrait) and (max-width:720px) {
+  /* Leave room for the author row below the controls. Keep the
+     presentation vertical even with the browser's toolbars expanded. */
+  .album-entry { --player-height:min(var(--desk-height),max(101vw,var(--desk-height) - 69px)) }
+  .deck-viewer:not(.expanded) .deck-info { align-items:center; bottom:calc(var(--tray) + 12px) }
+  .deck-viewer:not(.expanded) .deck-credit h1 { margin-bottom:0 }
+  .deck-viewer:not(.expanded) .deck-caption { bottom:calc(var(--tray) + 72px) }
+  .deck-viewer:not(.expanded) .deck-stage:has(.deck-hear:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 122px) }
+  .deck-viewer:not(.expanded) .deck-status { height:auto }
+}
 @media(orientation:landscape) and (max-height:500px) {
   .has-mobnav .album-entry { --album-nav:0px }
   .album-presenting:has(.deck-viewer) .mobnav { display:none }
 }
 @media(min-width:960px) and (pointer:fine) {
-  .deck-viewer:not(.expanded) { max-height:72vw }
+  .deck-viewer:not(.expanded),.album-loading { max-height:72vw }
 }
 @media(max-width:959px) {
   .album-entry { --desk-edge:clamp(15px,3.1vw,26px) }
@@ -325,7 +366,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-dot img { width:16px }
   .deck-tempo { padding:0 5px; gap:4px; font-size:13px }
   .deck-tempo > svg:first-child { display:none }
-  .deck-bar { grid-template-columns:minmax(138px,1fr) minmax(0,auto) minmax(164px,1fr); gap:8px }
+  .deck-bar { gap:8px }
 }
 /* Portrait. The ribbon stays immediately below the photograph. */
 @container album-stage (orientation:portrait) {

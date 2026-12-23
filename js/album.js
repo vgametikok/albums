@@ -11,6 +11,7 @@ const REJECTED = new Set();
 import { mountComments } from './comments.js?v=ink261223d';
 import { trackAlbumView } from './stats.js?v=ink261223d';
 import { renderStory, audioRow, videoEl, ratioOf, byBadge } from './albumview.js?v=ink261223d';
+import { publishedStory } from './album-story.js?v=ink261223d';
 import { downloadAlbumArchive } from './export.js?v=ink261223d';
 
 const app = $('#app');
@@ -20,16 +21,24 @@ const id = new URLSearchParams(location.search).get('id');
   await mountShell('album');
   if (!id) { app.appendChild(emptyState(t('album_no_id'), t('album_no_id_text'))); return; }
 
-  app.appendChild(el('div', { class: 'skel', style: 'height:440px;border-radius:22px' }));
+  // Reserve the area right under the header before the first network round trip.
+  document.body.classList.add('album-presenting');
+  const loading = el('span', { text: t('loading') });
+  app.append(el('div', { class: 'album-entry album-loading', role: 'status' },
+    el('img', { src: '/icon.svg', alt: '' }), loading));
   const { data, error } = await sb.rpc('get_album', { p_id: id });
-  if (!data || error) clear(app);
+  if (!data || error) {
+    document.body.classList.remove('album-presenting');
+    clear(app);
+  }
 
   if (error) { app.appendChild(emptyState(t('album_load_error'), error.message)); return; }
   if (!data) {
     app.appendChild(emptyState(t('album_unavailable'), t('album_unavailable_text')));
     return;
   }
-  render(data).catch(() => {
+  render(data, loading).catch(() => {
+    document.body.classList.remove('album-presenting');
     clear(app).append(emptyState(t('album_load_error'), t('net_error_text')));
   });
   // Просмотр и удержание. Раньше здесь был вызов log_album_view без await —
@@ -37,7 +46,7 @@ const id = new URLSearchParams(location.search).get('id');
   trackAlbumView(id);
 })();
 
-async function render(d) {
+async function render(d, loading) {
   const a = d.album, author = d.author;
   document.title = `${a.title} — Albums`;
 
@@ -49,18 +58,20 @@ async function render(d) {
     .sort((x, y) => (x.position ?? 0) - (y.position ?? 0));
   all.forEach(m => { paths.push(m.path, m.thumb); if (m.voice_path) paths.push(m.voice_path); });
   (d.galleries || []).forEach(g => { if (g.voice_path) paths.push(g.voice_path); });
-  // Fetch the authorised media, author badge and story metadata in parallel.
-  // The editor and the fallback cover use the same snapshot.
+  // Start permission checks and story metadata together. The reader
+  // doesn't need to wait for the canvas editor to download.
+  const hasSlides = !a.is_event && all.some(m => m.kind === 'photo');
+  if (hasSlides) loading.textContent = t('studio_loading');
   const signed = signUrls(paths);
   let story;
-  const getStory = () => story ??= import('./slideshow.js?v=ink261223d')
-    .then(async module => ({ module, data: await module.publishedStory(d, all, signed) }))
+  const getStory = () => story ??= publishedStory(d, all, signed)
     .catch(err => { story = null; throw err; });
-  const entry = !a.is_event && all.some(m => m.kind === 'photo')
+  const entry = hasSlides
     ? Promise.all([import('./album-entry.js?v=ink261223d'), getStory()])
-        .then(([module, { data }]) => ({ mount: module.mountAlbumEntry, data }))
+        .then(([module, data]) => ({ mount: module.mountAlbumEntry, data }))
         .catch(() => null)
     : null;
+  const getStudio = () => Promise.all([import('./slideshow.js?v=ink261223d'), getStory()]);
   const [pro, urls, ready] = await Promise.all([proSet([author?.username]), signed, entry]);
   const show = ready?.data.show;
 
@@ -70,6 +81,7 @@ async function render(d) {
     (rj || []).forEach(r => REJECTED.add(r.id));
   }
 
+  if (!show) document.body.classList.remove('album-presenting');
   clear(app);
   const mine = d.is_author && !a.is_event;
   const back = el('a', { class: 'back', href: mine ? '/start.html' : '/social/' },
@@ -108,16 +120,16 @@ async function render(d) {
       ? el('div', { class: 'pill', text: t('album_on_review') }) : null);
   const eligible = !!firstPhoto && !a.is_event;
   const hero = el('section', { class: 'album-hero' + (cover ? '' : ' no-cover') }, details);
-  app.appendChild(hero);
 
   const actions = el('div', { class: 'album-actions' });
   function fallback() {
+    app.insertBefore(hero, columns);
     if (cover) hero.prepend(el('div', { class: 'album-photo' },
       el('img', { src: cover, alt: '', fetchpriority: 'high' })));
     if (!(d.has_narration || d.has_voices) || !eligible) return;
     const sound = el('div', { class: 'album-sound' });
     details.append(sound);
-    getStory().then(({ module, data }) => {
+    getStudio().then(([module, data]) => {
       if (module.mountSlideshow(sound, data)) {
         actions.querySelector('.btn-primary')?.remove();
         if (!actions.childElementCount) actions.remove();
@@ -162,7 +174,8 @@ async function render(d) {
 
   const left = el('div', {});
   const right = el('aside', {});
-  app.appendChild(el('div', { class: 'album-cols' }, left, right));
+  const columns = el('div', { class: 'album-cols' }, left, right);
+  app.appendChild(columns);
   if (a.description) left.appendChild(el('p', { class: 'lede', text: a.description }));
 
   /* ---- переключатель вида ---- */
@@ -247,7 +260,7 @@ async function render(d) {
   async function watch() {
     if (!eligible) return lightbox(visual, urls, 0);
     try {
-      const { module, data } = await getStory();
+      const [module, data] = await getStudio();
       module.viewSlideshow(data);
     } catch { toast(t('net_error_text')); lightbox(visual,urls,0); }
   }
@@ -260,12 +273,10 @@ async function render(d) {
   try {
     // One viewer stays mounted through rotation, resize and fullscreen.
     // Move the actual controls so no sharing or owner rules are duplicated.
-    document.body.classList.add('album-presenting');
     ready.mount(slot, {
       data: ready.data, album: a, author, date, pro: pro.has(author.username),
       back, access, pending, actions, tools, setMosaic, mark: VIEW.mark, lightbox,
     });
-    hero.remove();
     actions.querySelector('.btn-primary')?.remove();
   } catch {
     document.body.classList.remove('album-presenting');
