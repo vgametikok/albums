@@ -15,11 +15,11 @@ body.album-presenting > .wrap { max-width:none; padding:0 0 76px }
   outline:3px solid #188dc4; outline-offset:3px
 }
 .album-entry svg { flex:none }
-.album-entry .back,.deck-return,.deck-control,.deck-toggle,.deck-hear,.deck-play-all,.deck-tempo,.deck-author,.deck-line,
+.album-entry .back,.deck-return,.deck-control,.deck-toggle,.deck-hear,.deck-rotate,.deck-later,.deck-play-all,.deck-tempo,.deck-author,.deck-line,
 .deck-links,.deck-board-actions,.deck-permissions,.deck-buttons,.deck-start,.deck-extras,.deck-waves,.deck-status {
   display:inline-flex; align-items:center; gap:9px
 }
-.deck-control,.deck-return,.deck-toggle,.deck-hear,.deck-play-all,.deck-thumb,.deck-tile,.deck-photos {
+.deck-control,.deck-return,.deck-toggle,.deck-hear,.deck-rotate,.deck-later,.deck-play-all,.deck-thumb,.deck-tile,.deck-photos {
   justify-content:center; margin:0; padding:0; border:0; color:inherit; background:none; border-radius:26px; line-height:1.25
 }
 .album-entry .back,.deck-return { font-size:14px; font-weight:680; min-height:40px; margin:0; flex:none }
@@ -149,7 +149,16 @@ body.album-presenting > .wrap { max-width:none; padding:0 0 76px }
 .deck-credit .deck-meta { pointer-events:none; grid-area:3/1/4/3; margin-left:52px; font-size:13px; align-self:center; color:#fff; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
 .deck-status { flex-direction:column; align-items:flex-end; gap:14px; max-width:28% }
 .deck-count { font-size:16px; letter-spacing:.06em; word-spacing:.2em; font-weight:760; font-variant-numeric:tabular-nums; text-shadow:0 2px 8px #111 }
-.deck-hear { min-height:46px; font-weight:780; line-height:1.25; font-size:14px; background:#fffdf8; color:#123328; padding:10px 19px }
+.deck-later { min-height:46px; font-weight:780; line-height:1.25; font-size:14px; background:#fffdf8; color:#123328; padding:10px 19px }
+/* Keep the first spoken frame in view when a browser requires a gesture. */
+.deck-hear {
+  position:absolute; z-index:3; top:calc((100% - var(--tray)) * .46); left:50%; transform:translate(-50%,-50%);
+  max-width:calc(100% - 2 * (var(--in) + 60px)); min-height:58px; padding:14px 24px;
+  font-size:17px; line-height:1.3; font-weight:800; text-align:center; text-wrap:balance;
+  background:#fffdf8; color:#123f37; border-radius:32px; box-shadow:0 3px 20px #1114
+}
+.deck-stage:has(.deck-hear:not([hidden])) .deck-photos::after { background-color:#0f16162b }
+.deck-later { font-variant-numeric:tabular-nums }
 .deck-waves { gap:2px }
 .deck-waves i { background:currentColor; width:2px; height:7px; border-radius:4px }
 .deck-waves i:nth-child(even) { height:13px }
@@ -165,7 +174,7 @@ body.album-presenting > .wrap { max-width:none; padding:0 0 76px }
 .deck-bar { display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr); gap:16px; align-items:center; min-height:0; flex:auto; padding-bottom:12px }
 .deck-start { justify-self:start; gap:15px }
 .deck-toggle { border-radius:50%; background:#fffdf8; color:#1a251d; display:grid; place-items:center; width:46px; height:46px }
-.deck-toggle:hover,.deck-hear:hover { background:#d3ede3 }
+.deck-toggle:hover,.deck-hear:hover,.deck-later:hover { background:#d3ede3 }
 .deck-time { font-variant-numeric:tabular-nums; font-size:14px; font-weight:660; white-space:nowrap }
 .deck-extras { justify-self:end; gap:5px }
 .deck-extras .deck-control { width:42px; height:42px }
@@ -188,21 +197,33 @@ body.deck-full .mobnav { display:none }
 body.deck-full .album-entry { min-height:var(--desk-height) }
 .deck-viewer.expanded,.deck-viewer:fullscreen { width:100dvw; height:100dvh; position:fixed; inset:0; z-index:150 }
 .deck-viewer.expanded .deck-head { display:none }
+.deck-viewer.expanded { display:grid; place-items:center }
+.deck-rotate {
+  position:absolute; z-index:3; top:max(12px,env(safe-area-inset-top)); right:max(var(--in),env(safe-area-inset-right));
+  min-height:44px; color:#fff; background:#111b18ce; border:1px solid #ffffff70; backdrop-filter:blur(12px);
+  font-size:14px; font-weight:720; padding:7px 14px; max-width:55%; gap:8px
+}
+.deck-rotate[aria-pressed=true] { width:44px; font-size:0; padding:0; gap:0 }
+@media(prefers-reduced-motion:no-preference) {
+  .deck-rotate[aria-pressed=false] svg { animation:deck-turn 1.7s ease-in-out 2 }
+}
+@keyframes deck-turn { 0%,100% { transform:rotate(38deg) } 45%,65% { transform:rotate(-52deg) } }
 @media(orientation:portrait) {
-  /* The fullscreen element itself cannot be transformed. Rotate only its
-     stage if the phone or embedded web view cannot change orientation. */
-  .deck-viewer.expanded .deck-stage {
+  /* Automatic rotation follows the viewport. Only a tap can request the
+     sideways view on a device held upright with auto-rotate disabled. */
+  .deck-viewer.expanded.turned .deck-stage {
     position:absolute; top:0; left:100%; width:100dvh; height:100dvw;
     transform-origin:0 0; transform:rotate(90deg)
   }
+  .deck-viewer.expanded:not(.touch) .deck-stage { max-height:72dvw }
 }
-.deck-viewer.expanded .deck-leave { display:inline-flex; position:absolute; top:26px; left:var(--in) }
+.deck-viewer.expanded .deck-leave { display:inline-flex; position:absolute; top:max(26px,env(safe-area-inset-top)); left:max(var(--in),env(safe-area-inset-left)) }
 .deck-viewer.expanded .deck-photos,.deck-viewer.expanded .deck-ending { height:100% }
 .deck-viewer.expanded .deck-photos::after { background:linear-gradient(0deg,#121612f5,#121612cc var(--tray),#12161242 calc(var(--tray) + 120px),transparent 54%) }
 .deck-viewer.expanded .deck-tray { background:none }
 .deck-viewer.expanded .deck-arrow { top:calc(50% - 27px) }
 
-/* Albums without a voice track open as a contact sheet. The lead image,
+/* The grid button opens a contact sheet. The lead image,
    grouping and number of rows adapt to the actual number of visible files. */
 .deck-board {
   max-width:min(1520px,max(1140px,calc(var(--desk-height) * 2 + 32px)));
@@ -298,14 +319,14 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-viewer:not(.expanded) .deck-info { align-items:center; bottom:calc(var(--tray) + 12px) }
   .deck-viewer:not(.expanded) .deck-credit h1 { margin-bottom:0 }
   .deck-viewer:not(.expanded) .deck-caption { bottom:calc(var(--tray) + 72px) }
-  .deck-viewer:not(.expanded) .deck-stage:has(.deck-hear:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 122px) }
+  .deck-viewer:not(.expanded) .deck-stage:has(.deck-later:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 122px) }
   .deck-viewer:not(.expanded) .deck-status { height:auto }
 }
 @media(orientation:landscape) and (max-height:500px) {
   .album-loading,.has-mobnav .album-entry { --album-nav:0px }
   .album-presenting:has(.deck-viewer,.album-loading) .mobnav { display:none }
 }
-@media(min-width:960px) and (pointer:fine) {
+@media(min-width:721px) and (pointer:fine) {
   .deck-viewer:not(.expanded),.album-loading { max-height:72vw }
 }
 @media(max-width:959px) {
@@ -339,7 +360,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-line .deck-meta { font-size:13px }
 }
 @container album-stage (width < 960px) or (height < 480px) {
-  .deck-head,.deck-info,.deck-arrow,.deck-tray,.deck-leave { --in:clamp(12px,3.1cqw,24px) }
+  .deck-head,.deck-info,.deck-arrow,.deck-tray,.deck-leave,.deck-rotate,.deck-hear { --in:clamp(12px,3.1cqw,24px) }
   .deck-head { gap:6px; top:12px; flex-wrap:wrap }
   .deck-head .deck-buttons,.deck-head .album-actions,.deck-head .album-tools { gap:6px }
   .deck-head .back,.deck-head .deck-return,.deck-head .album-edit,
@@ -354,7 +375,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-head .album-menu-items button { min-height:44px }
   .deck-arrow { top:calc((100% - var(--tray))/2 - 20px) }
   .deck-viewer.expanded .deck-arrow { top:calc(50% - 20px) }
-  .deck-viewer.expanded .deck-leave { top:12px }
+  .deck-viewer.expanded .deck-leave { top:max(12px,env(safe-area-inset-top)); min-height:44px }
   .deck-ending .avatar { width:clamp(52px,20cqh,90px)!important; height:clamp(52px,20cqh,90px)!important }
   .deck-ending strong { font-size:clamp(21px,5cqw,30px) }
   .deck-ending span:last-child { font-size:17px }
@@ -363,7 +384,8 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-photos::after { background:linear-gradient(0deg,#10120ff5,transparent 38%,transparent 80%,#10120f70) }
   .deck-status { gap:8px }
   .deck-count { font-size:13px }
-  .deck-hear { font-size:13px; min-height:42px; padding:8px 13px; gap:7px }
+  .deck-hear { max-width:calc(100% - 2 * (var(--in) + 49px)); min-height:50px; padding:11px 18px; font-size:16px }
+  .deck-later { font-size:13px; min-height:42px; padding:8px 13px; gap:7px }
   .deck-credit .deck-author { font-size:14px; grid-template-columns:34px minmax(0,1fr); gap:0 8px }
   .deck-credit .deck-author > :first-child,.deck-credit .avatar { width:34px!important; height:34px!important }
   .deck-credit .deck-meta { font-size:12px; margin-left:42px }
@@ -388,9 +410,10 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-credit { width:100%; max-width:none; grid-template-columns:minmax(0,1fr) }
   .deck-credit h1 { width:100%; font-size:calc(clamp(31px,8.7cqw,44px) * var(--scale)); margin-bottom:9px }
   .deck-status { max-width:none; height:38px; justify-content:center }
-  .deck-hear { position:absolute; bottom:calc(100% + 10px); left:0 }
+  .deck-hear { top:calc((100% - var(--tray) - 90px) / 2) }
+  .deck-later { position:absolute; bottom:calc(100% + 10px); left:0 }
   .deck-caption { max-width:calc(100% - 2 * (var(--in) + 47px)); bottom:calc(var(--tray) + 125px) }
-  .deck-stage:has(.deck-hear:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 174px) }
+  .deck-stage:has(.deck-later:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 174px) }
   .deck-arrow { top:calc((100% - var(--tray) - 56px)/2 - 20px) }
   .deck-contributor { top:clamp(60px,10cqh,100px); max-width:60% }
   .deck-tray {
@@ -409,17 +432,19 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
 @container album-stage (orientation:portrait) and (height < 590px) {
   .deck-stage > * { --tray:123px }
   .deck-thumb { width:36px }
+  .deck-hear { min-height:46px; padding:9px 12px; font-size:14px }
   .deck-tray { grid-template-rows:minmax(0,1fr) 23px 43px; padding-bottom:5px }
   .deck-credit h1 { font-size:calc(27px * var(--scale)); margin-bottom:4px }
   .deck-credit .deck-meta { display:none }
   .deck-credit .deck-author { font-size:12px; grid-template-columns:24px minmax(0,1fr); grid-template-rows:auto; gap:5px }
   .deck-credit .deck-author > :first-child,.deck-credit .avatar { width:24px!important; height:24px!important }
   .deck-status { height:24px }
-  .deck-hear { bottom:calc(100% + 6px); padding:7px 13px; min-height:37px }
+  .deck-later { bottom:calc(100% + 6px); padding:7px 13px; min-height:37px }
   .deck-caption { bottom:calc(var(--tray) + 75px); font-size:13px }
-  .deck-stage:has(.deck-hear:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 119px) }
+  .deck-stage:has(.deck-later:not([hidden])) .deck-caption { bottom:calc(var(--tray) + 119px) }
 }
 @container album-stage (orientation:portrait) and (width < 365px) {
+  .deck-viewer.expanded .deck-leave { width:44px; padding:0; font-size:0; gap:0 }
   .deck-start { gap:5px }
   .deck-toggle { width:36px; height:36px }
   .deck-time { font-size:11px }
@@ -430,6 +455,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
 }
 @container album-stage (orientation:landscape) and (height < 480px) {
   .deck-stage > * { --tray:76px }
+  .deck-hear { min-height:44px; font-size:14px; padding:8px 15px; top:calc((100% - var(--tray)) * .43) }
   .deck-start { gap:8px }
   .deck-tray { padding-inline:var(--in) }
   .deck-bar { padding-bottom:5px }
@@ -440,7 +466,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-credit .deck-meta { display:none }
   .deck-credit .deck-author { grid-template-columns:26px minmax(0,1fr); grid-template-rows:auto; font-size:13px; gap:7px }
   .deck-credit .deck-author > :first-child,.deck-credit .avatar { width:26px!important; height:26px!important }
-  .deck-hear { min-height:37px; padding:7px 11px }
+  .deck-later { min-height:37px; padding:7px 11px }
   .deck-caption { bottom:calc(var(--tray) + 13px); max-width:39% }
   .deck-head .deck-permissions { width:auto; order:0 }
   .deck-head { flex-wrap:nowrap }
@@ -459,7 +485,7 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-thumb { width:30px }
   .deck-credit .deck-author,.deck-count { display:none }
   .deck-credit h1 { font-size:calc(22px * var(--scale)); margin:0 }
-  .deck-hear { min-height:34px; font-size:12px }
+  .deck-later { min-height:34px; font-size:12px }
   .deck-info { bottom:calc(var(--tray) + 3px) }
   .deck-photos::after { background:linear-gradient(0deg,#10120fac,transparent 30%,transparent 74%,#10120f63) }
 }
@@ -467,6 +493,6 @@ body.deck-full .album-entry { min-height:var(--desk-height) }
   .deck-bar { grid-template-columns:auto 1fr auto; gap:0 }
   .deck-strip { display:none }
   .deck-extras { grid-column:3 }
-  .deck-hear { padding:6px; font-size:11px }
+  .deck-later { padding:6px; font-size:11px }
   .deck-waves { display:none }
 }

@@ -112,12 +112,22 @@ async function open(
     ({ block, native, hidden }) => {
       const play = HTMLMediaElement.prototype.play;
       window.starts = [];
+      window.locks = [];
+      if (window.screen.orientation)
+        Object.defineProperty(window.screen.orientation, 'lock', {
+          configurable: true,
+          value: async (name) => {
+            window.locks.push(name);
+          },
+        });
       HTMLMediaElement.prototype.play = function () {
         if (this.nodeName === 'AUDIO') {
           window.audioTrack = this;
           window.starts.push({ muted: this.muted, at: this.currentTime });
           if (block && window.starts.length === 1)
-            return Promise.reject(new DOMException('Gesture required', 'NotAllowedError'));
+            return Promise.reject(
+              new DOMException('Cannot play', block === true ? 'NotAllowedError' : block)
+            );
         }
         return play.call(this);
       };
@@ -205,18 +215,18 @@ const running = (p) =>
   );
 const moving = (p) => p.waitForFunction(() => Number(document.querySelector('.deck-seek')?.value) > 0.18);
 const stage = (p) => p.locator('.deck-stage').evaluate((el) => [el.clientWidth, el.clientHeight]);
-async function hasFullStage(p) {
+async function hasFullStage(p, portrait = false) {
   // Firefox can gain several rows of pixels when the window chrome hides.
-  await p.waitForFunction(() => {
+  await p.waitForFunction((portrait) => {
     const stage = document.querySelector('.deck-viewer.expanded .deck-stage');
     if (!stage) return false;
     const box = stage.getBoundingClientRect();
     return (
-      stage.clientWidth >= stage.clientHeight &&
+      (portrait ? stage.clientWidth < stage.clientHeight : stage.clientWidth > stage.clientHeight) &&
       Math.abs(box.width - innerWidth) < 2 &&
       Math.abs(box.height - innerHeight) < 2
     );
-  });
+  }, portrait);
 }
 async function noAxeIssues(p) {
   const { violations } = await new AxeBuilder({ page: p })
@@ -255,7 +265,7 @@ await runSuite(async (check) => {
           });
           observer.observe(document, { childList: true, subtree: true });
         });
-        await open(ctx, { block: true, fromFeed: true });
+        await open(ctx, { fromFeed: true });
         await moving(p);
         assert.equal(await p.evaluate(() => window.firstView), 'deck-viewer');
         assert.equal(
@@ -267,7 +277,11 @@ await runSuite(async (check) => {
         assert.equal(await p.locator('.deck-below .deck-author,.deck-below .album-actions').count(), 2);
         assert.equal(await p.innerText('.album-cols .lede'), album.description);
         assert.equal(await p.locator('.album-cols .adaptive .video-cell').count(), 1);
-        assert.equal(await p.locator('.deck-hear:visible').count(), voice ? 1 : 0);
+        assert.equal(await p.locator('.deck-hear:visible').count(), 0);
+        if (voice) {
+          await running(p);
+          assert.deepEqual(await p.evaluate(() => window.starts), [{ at: 0, muted: false }]);
+        }
         assert.equal(requests('/narration_get').length, voice ? 1 : 0);
         assert.equal(requests('/stat_listen').length, 0);
         assert.ok(!scripts.some((path) => /\/(slideshow|story-draw|storyplayer)\.js$/.test(path)));
@@ -427,13 +441,14 @@ await runSuite(async (check) => {
       assert.equal(requests('/stat_listen').length, 0);
     }
   );
-  await check('blocked sound keeps slides moving, listen restarts at zero', options(), async (ctx) => {
+  await check('a browser refusal holds the very first word until a tap', options(), async (ctx) => {
     const { p, requests } = ctx;
     await open(ctx, { block: true });
-    await moving(p);
     await p.waitForSelector('.deck-hear:visible');
-    await seek(p, 6.1);
-    await p.waitForSelector('.deck-viewer[data-frame="2"]');
+    await p.waitForTimeout(350);
+    assert.equal(await time(p), 0);
+    assert.equal(await p.locator('.deck-viewer.playing').count(), 0);
+    assert.deepEqual(await p.evaluate(() => window.starts), [{ at: 0, muted: false }]);
     assert.equal(await p.evaluate(() => window.audioTrack.paused), true);
     assert.equal(requests('/stat_listen').length, 0);
     await p.click('.deck-hear');
@@ -450,6 +465,76 @@ await runSuite(async (check) => {
     await running(p);
     assert.ok((await time(p)) >= at);
   });
+  for (const selector of ['.deck-photos', '.deck-toggle', '.deck-sound', '.deck-expand']) {
+    await check(
+      'one tap on ' + selector + ' starts blocked sound',
+      options({ width: 390, touch: true }),
+      async (ctx) => {
+        const { p } = ctx;
+        await open(ctx, { block: true, native: false });
+        await p.waitForSelector('.deck-hear:visible');
+        await p.tap(selector, selector === '.deck-photos' ? { position: { x: 45, y: 105 } } : {});
+        await running(p);
+        assert.equal(await p.isVisible('.deck-hear'), false);
+        assert.deepEqual(await p.evaluate(() => window.starts), [
+          { at: 0, muted: false },
+          { at: 0, muted: false },
+        ]);
+        if (selector === '.deck-expand') await hasFullStage(p, true);
+      }
+    );
+  }
+  await check(
+    'a broken track shows a playback error, not a sound permission prompt',
+    options(),
+    async (ctx) => {
+      const { p } = ctx;
+      await open(ctx, { block: 'NotSupportedError' });
+      await p.waitForSelector('.deck-note:visible');
+      assert.equal(await p.isVisible('.deck-hear'), false);
+      assert.equal(await time(p), 0);
+      await p.click('.deck-toggle');
+      await running(p);
+      assert.equal(await p.isVisible('.deck-note'), false);
+    }
+  );
+  await check(
+    'a later voice can be played directly from its marker',
+    options({ voice: 'late', locale: 'ru' }),
+    async (ctx) => {
+      const { p } = ctx;
+      await open(ctx);
+      await moving(p);
+      assert.match(await p.innerText('.deck-later'), /0:03/);
+      await p.click('.deck-later');
+      await running(p);
+      assert.equal(await p.isVisible('.deck-later'), false);
+      assert.equal(await p.getAttribute('.deck-viewer', 'data-frame'), '1');
+      assert.deepEqual(await p.evaluate(() => window.starts), [{ at: 0, muted: false }]);
+    }
+  );
+  await check(
+    'a blocked note waits at the right photo and resumes from its first word',
+    options({ voice: 'late' }),
+    async (ctx) => {
+      const { p } = ctx;
+      await open(ctx, { block: true });
+      await moving(p);
+      await seek(p, 2.85);
+      await p.waitForSelector('.deck-hear:visible');
+      assert.equal(await p.isVisible('.deck-later'), false);
+      assert.equal(await p.getAttribute('.deck-viewer', 'data-frame'), '1');
+      assert.equal(await time(p), 3);
+      await p.click('.deck-hear');
+      await running(p);
+      assert.equal(await p.getAttribute('.deck-viewer', 'data-frame'), '1');
+      assert.ok((await time(p)) > 3);
+      assert.deepEqual(await p.evaluate(() => window.starts), [
+        { at: 0, muted: false },
+        { at: 0, muted: false },
+      ]);
+    }
+  );
   await check('new background tab waits for its first visit', options(), async (ctx) => {
     await open(ctx, { hidden: true });
     const { p } = ctx;
@@ -473,6 +558,7 @@ await runSuite(async (check) => {
       await p.click('.deck-expand');
       await p.waitForSelector('.deck-viewer.expanded');
       await hasFullStage(p);
+      assert.equal(await p.isVisible('.deck-rotate'), false);
       assert.equal(await p.locator('#shell').evaluate((el) => el.inert), true);
       await p.keyboard.press('ArrowRight');
       assert.equal(await time(p), 3);
@@ -498,12 +584,12 @@ await runSuite(async (check) => {
 
   for (const native of [true, false]) {
     await check(
-      'phone portrait, rotation and horizontal fullscreen ' + (native ? 'with API' : 'without API'),
+      'phone fullscreen follows both turns and preserves pause ' + (native ? 'with API' : 'without API'),
       options({ width: 390, touch: true, locale: 'ru' }),
       async (ctx) => {
         const { p } = ctx;
         await open(ctx, { native, block: true });
-        await moving(p);
+        await p.waitForSelector('.deck-hear:visible');
         const [w, h] = await stage(p);
         assert.equal(w, 390);
         assert.ok(h > w);
@@ -527,9 +613,20 @@ await runSuite(async (check) => {
         const state = await snapshot();
         await p.setViewportSize({ width: 390, height: 844 });
         await p.tap('.deck-expand');
-        await hasFullStage(p);
+        await hasFullStage(p, true);
         assert.deepEqual(await snapshot(), state);
+        assert.equal(await p.isVisible('.deck-rotate'), true);
+        assert.equal(await p.locator('.deck-stage').evaluate((s) => getComputedStyle(s).transform), 'none');
         assert.equal(await p.isVisible('.mobnav'), false);
+        await p.setViewportSize({ width: 844, height: 390 });
+        await hasFullStage(p);
+        await p.waitForSelector('.deck-rotate', { state: 'hidden' });
+        assert.deepEqual(await snapshot(), state);
+        await p.setViewportSize({ width: 390, height: 844 });
+        await hasFullStage(p, true);
+        assert.equal(await p.isVisible('.deck-rotate'), false);
+        assert.deepEqual(await p.evaluate(() => window.locks), []);
+        assert.deepEqual(await snapshot(), state);
         await p.tap('.deck-expand');
         await p.waitForSelector('.deck-viewer:not(.expanded)');
         await p.waitForFunction(
@@ -544,6 +641,76 @@ await runSuite(async (check) => {
       }
     );
   }
+  await check(
+    'turn prompt expires in five seconds while the same recording continues',
+    options({ width: 390, touch: true }),
+    async (ctx) => {
+      const { p } = ctx;
+      await open(ctx, { native: false });
+      await running(p);
+      await p.tap('.deck-expand');
+      await hasFullStage(p, true);
+      await p.waitForSelector('.deck-rotate:visible');
+      await p.waitForTimeout(4000);
+      assert.equal(await p.isVisible('.deck-rotate'), true);
+      await p.waitForSelector('.deck-rotate', { state: 'hidden', timeout: 2500 });
+      assert.ok((await time(p)) >= 4);
+      for (const [width, height] of [
+        [844, 390],
+        [390, 844],
+      ]) {
+        const before = await time(p);
+        await p.setViewportSize({ width, height });
+        await hasFullStage(p, width < height);
+        await p.waitForFunction((t) => Number(document.querySelector('.deck-seek').value) > t + 0.15, before);
+        assert.equal(await p.isVisible('.deck-rotate'), false);
+        assert.equal(await p.evaluate(() => window.starts.length), 1);
+        await running(p);
+      }
+      await p.tap('.deck-expand');
+      await p.setViewportSize({ width: 844, height: 390 });
+      await p.tap('.deck-expand');
+      await hasFullStage(p);
+      assert.equal(await p.isVisible('.deck-rotate'), false);
+      assert.deepEqual(await p.evaluate(() => window.locks), []);
+    }
+  );
+  await check(
+    'compact fullscreen keeps long localized return and rotate controls apart',
+    options({ width: 320, voice: null, touch: true, locale: 'id' }),
+    async (ctx) => {
+      const { p } = ctx;
+      await p.setViewportSize({ width: 320, height: 568 });
+      await open(ctx, { native: false });
+      await moving(p);
+      await p.tap('.deck-expand');
+      await hasFullStage(p, true);
+      await p.evaluate(() => document.fonts.ready);
+      const back = await p.locator('.deck-leave').boundingBox();
+      const rotate = await p.locator('.deck-rotate').boundingBox();
+      assert.ok(back.x + back.width + 8 <= rotate.x);
+      assert.ok(await p.getAttribute('.deck-leave', 'aria-label'));
+      await p.tap('.deck-leave');
+      await p.waitForSelector('.deck-viewer:not(.expanded)');
+    }
+  );
+  await check(
+    'a tall desktop monitor still gets a horizontal player',
+    options({ width: 1024, voice: null }),
+    async (ctx) => {
+      const { p } = ctx;
+      await p.setViewportSize({ width: 1024, height: 1440 });
+      await open(ctx, { native: false });
+      await moving(p);
+      const [w, h] = await stage(p);
+      assert.ok(w > h && h > 0);
+      await p.click('.deck-expand');
+      await p.waitForSelector('.deck-viewer.expanded');
+      const [wide, high] = await stage(p);
+      assert.ok(wide > high && high > 0);
+      assert.equal(await p.isVisible('.deck-rotate'), false);
+    }
+  );
   for (const voice of ['note', 'gallery', 'late']) {
     await check('automatic playback of ' + voice + ' audio', options({ voice }), async (ctx) => {
       const { p } = ctx;
@@ -657,7 +824,7 @@ await runSuite(async (check) => {
     async (ctx) => {
       const { p } = ctx;
       await open(ctx, { block: true });
-      await moving(p);
+      await p.waitForSelector('.deck-hear:visible');
       assert.equal(await p.getAttribute('.album-access a', 'href'), '/editor.html?id=' + id);
       assert.equal(await p.locator('.album-actions button:visible,.album-edit').count(), 0);
       await p.click('.album-more summary');
@@ -694,6 +861,11 @@ await runSuite(async (check) => {
       async (ctx) => {
         const { p } = ctx;
         await open(ctx, { block: true });
+        if (voice) {
+          await p.waitForSelector('.deck-hear:visible');
+          await noAxeIssues(p);
+          await p.click('.deck-hear');
+        }
         await moving(p);
         await p.click('.deck-toggle');
         await noAxeIssues(p);
@@ -706,17 +878,22 @@ await runSuite(async (check) => {
   }
 
   await check(
-    'silent autoplay does not count as listening, audible delivery counts once',
+    'waiting for a tap and deliberate mute do not count as listening, audible delivery counts once',
     options(),
     async (ctx) => {
       const { p, requests } = ctx;
       await open(ctx, { block: true });
-      await moving(p);
+      await p.waitForSelector('.deck-hear:visible');
+      assert.equal(requests('/stat_listen').length, 0);
+      await p.click('.deck-hear');
+      await running(p);
+      await p.click('.deck-sound');
       await p.waitForFunction(() => Number(document.querySelector('.deck-seek').value) > 5.25, null, {
         timeout: 9500,
       });
       assert.equal(requests('/stat_listen').length, 0);
-      await p.click('.deck-hear');
+      await seek(p, 0);
+      await p.click('.deck-sound');
       await running(p);
       await p.waitForFunction(() => window.audioTrack.currentTime > 5.5, null, { timeout: 9500 });
       assert.deepEqual(
@@ -735,8 +912,7 @@ await runSuite(async (check) => {
       const { p } = ctx;
       await p.setViewportSize({ width: 320, height: 568 });
       await open(ctx, { block: true });
-      await moving(p);
-      await p.click('.deck-toggle');
+      await p.waitForSelector('.deck-hear:visible');
       await p
         .locator('.deck-caption')
         .evaluate((el) => (el.textContent = 'Une longue légende au bord de la mer. '.repeat(9)));
@@ -854,12 +1030,18 @@ await runSuite(async (check) => {
       await moving(p);
       await p.tap('.deck-toggle');
       await p.tap('.deck-expand');
+      await hasFullStage(p, true);
+      await p.tap('.deck-rotate');
       await hasFullStage(p);
+      assert.equal(await p.getAttribute('.deck-rotate', 'aria-pressed'), 'true');
       const { x, y, width, height } = await p.locator('.deck-seek').boundingBox();
       assert.ok(width < height);
       await p.touchscreen.tap(x + width / 2, y + 0.68 * height);
       const value = await time(p);
       assert.ok(Math.abs(value - 0.68 * 33) < 1, 'rotated seek value ' + value);
+      await p.tap('.deck-rotate');
+      await hasFullStage(p, true);
+      assert.equal(await time(p), value);
       await p.locator('.deck-seek').focus();
       await p.keyboard.press('Escape');
       await p.waitForSelector('.deck-viewer:not(.expanded)');

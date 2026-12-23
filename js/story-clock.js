@@ -1,4 +1,4 @@
-// A shared timeline for the canvas preview and the desktop album. Drive
+// A shared timeline for the canvas preview and the album player. Drive
 // narrated segments from one Audio element; muted playback never calls play()
 // on that element or counts towards listening statistics.
 import { sb } from './sb.js?v=ink261223e';
@@ -7,7 +7,7 @@ import { country, lang } from './stats.js?v=ink261223e';
 import { END, atTime, clamp } from './story-layout.js?v=ink261223e';
 import { setDuration } from './story-timing.js?v=ink261223e';
 
-export function storyClock({ show, albumId, paint, buttons, onDuration, onError, onFinish, onSilentStart }) {
+export function storyClock({ show, albumId, paint, buttons, onDuration, onError, onFinish }) {
   const audio = el('audio', { preload: 'auto' });
   let track = null,
     playing = false,
@@ -17,7 +17,7 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
   let pos = 0,
     last = 0,
     raf = 0,
-    automatic = false;
+    blocked = false;
   let listened = 0,
     reported = false,
     playId = 0,
@@ -35,28 +35,20 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
     }
   }
   function pause() {
-    automatic = false;
     playing = false;
     ++playId;
     audio.pause();
     cancelAnimationFrame(raf);
     buttons();
   }
-  function fail() {
+  function fail(error) {
     if (disposed) return;
-    // A browser may refuse sound on a fresh navigation. Keep the visual
-    // timeline moving, without pretending this counted as a listen.
-    if (automatic && onSilentStart && playing) {
-      automatic = false;
-      silent = true;
-      sync();
-      onSilentStart();
-      paint(true);
-      return;
-    }
+    // A denied start is not a mute choice. Stop at the exact voice cue,
+    // including a note attached to a later photo, until the user presses play.
+    blocked = error?.name === 'NotAllowedError';
+    stalled = !blocked;
     pause();
-    stalled = true;
-    onError();
+    onError(error);
   }
   async function playAudio() {
     const id = ++playId;
@@ -64,7 +56,7 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
       await audio.play();
     } catch (err) {
       if (id !== playId || disposed || !playing || err.name === 'AbortError') return;
-      if (err.name === 'NotAllowedError' || !audio.error) fail();
+      if (err.name === 'NotAllowedError' || !audio.error) fail(err);
     }
   }
   function sync() {
@@ -103,9 +95,6 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
     if (track?.src && !silent) {
       pos = track.start + Math.min(audio.currentTime, track.duration);
       if (!audio.paused && !audio.muted && !audio.seeking) {
-        // Some devices resolve play() before producing any sound. Keep
-        // the opening fallback available until the audio actually advances.
-        if (pos - track.start > 0.2) automatic = false;
         count(pos - before);
       }
       if (audio.ended || (!track.estimate && pos >= track.start + track.duration)) advance();
@@ -127,14 +116,14 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
   }
   function play(auto = false) {
     if (disposed || playing || document.hidden) return;
-    automatic = auto === true;
+    blocked = false;
     if (ended) pos = 0;
     ended = stalled = false;
     playing = true;
     sync();
     // Unlock the single element on the first gesture, even if the first
     // few frames are silent. Do not play the beginning of a later note.
-    if (!automatic && !track?.src && !audio.src && !silent) {
+    if (!auto && !track?.src && !audio.src && !silent) {
       const first = show.tracks.find((s) => s.src);
       if (first) {
         audio.src = first.src;
@@ -213,6 +202,9 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
     get silent() {
       return silent;
     },
+    get blocked() {
+      return blocked;
+    },
     get stalled() {
       return stalled;
     },
@@ -224,7 +216,7 @@ export function storyClock({ show, albumId, paint, buttons, onDuration, onError,
       play();
     },
     mute(value) {
-      automatic = false;
+      blocked = false;
       silent = value;
       stalled = false;
       sync();

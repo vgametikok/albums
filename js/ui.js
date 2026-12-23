@@ -72,6 +72,7 @@ const I = {
   sound: '<path d="M11 4 6 8H3v8h3l5 4ZM15 8q4 4 0 8m3-11q7 7 0 14"/>',
   captions: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 12h4m3 0h6m-13 4h7m3 0h3"/>',
   replay: '<path d="M3.4 10a9 9 0 1 1 .6 6M3.4 4v6H9"/>',
+  rotate: '<g transform="rotate(-38 12 12)"><rect x="7.5" y="4.5" width="9" height="15" rx="1.8"/><path d="M11 17h2"/></g><path d="M13 2a9 9 0 0 1 9 9m-3-2 3 2 1-3M11 22a9 9 0 0 1-9-9m3 2-3-2-1 3"/>',
   expand: '<path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="2"/>',

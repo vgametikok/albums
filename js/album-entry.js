@@ -44,7 +44,8 @@ export function mountAlbumEntry(slot, ctx) {
   const show = { ...data.show, times: [...data.show.times], tracks: data.show.tracks.map((s) => ({ ...s })) };
   const { urls } = input;
   const { photos } = show;
-  const hasVoice = show.tracks.some((s) => s.src);
+  const firstVoice = show.tracks.find((s) => s.src);
+  const hasVoice = !!firstVoice;
   const visual = input.media.filter((m) =>
     m.kind === 'photo' ? urls[m.thumb] || urls[m.path] : m.kind === 'video' && urls[m.path]
   );
@@ -233,12 +234,32 @@ export function mountAlbumEntry(slot, ctx) {
   const byline = el('div', { class: 'deck-byline' });
   const below = el('div', { class: 'deck-below' }, byline);
   const counter = el('span', { class: 'deck-count' });
-  const hear = button('player_listen', 'deck-hear', hearFromStart, voiceIcon(), t('player_listen'));
+  const hear = button('player_listen', 'deck-hear', toggle, icon('sound', 24), t('player_listen'));
+  hear.hidden = true;
+  const later =
+    firstVoice?.start > 0
+      ? button(
+          'player_voice_at',
+          'deck-later',
+          () => {
+            auto = false;
+            playback.jump(firstVoice.start);
+            if (playback.silent) playback.mute(false);
+            if (!playback.playing) playback.play();
+          },
+          voiceIcon(),
+          t('player_voice_at', { time: clock(firstVoice.start) })
+        )
+      : null;
+  if (later) {
+    later.title = later.textContent;
+    later.setAttribute('aria-label', later.title);
+  }
   const info = el(
     'div',
     { class: 'deck-info' },
     creditLine,
-    el('div', { class: 'deck-status' }, counter, hasVoice && hear)
+    el('div', { class: 'deck-status' }, counter, later)
   );
   const prev = control('studio_previous', 'deck-arrow left', () => step(-1), 'chevL');
   const next = control('studio_next', 'deck-arrow right', () => step(1), 'chevR');
@@ -277,15 +298,15 @@ export function mountAlbumEntry(slot, ctx) {
   );
   captions.setAttribute('aria-pressed', 'true');
   const sound = control(
-    'player_sound',
+    'player_mute',
     'deck-sound',
     () => {
+      if (playback.blocked) return toggle();
       const start = playback.silent;
-      if (start) hear.hidden = true;
       playback.mute(!start);
       if (start && !playback.playing) playback.play();
     },
-    'muted'
+    'sound'
   );
   const pace = el('span', { text: t('player_seconds', { n: seconds }) });
   const speed = el(
@@ -318,6 +339,8 @@ export function mountAlbumEntry(slot, ctx) {
     icon('back', 17),
     t('back_to_album')
   );
+  const rotate = button('player_rotate', 'deck-rotate', turnStage, icon('rotate', 23), t('player_rotate'));
+  rotate.hidden = true;
   const stage = el(
     'div',
     { class: 'deck-stage' },
@@ -325,6 +348,8 @@ export function mountAlbumEntry(slot, ctx) {
     ending,
     heads,
     leave,
+    rotate,
+    hasVoice && hear,
     frameCount > 1 && prev,
     frameCount > 1 && next,
     frameAuthor,
@@ -348,11 +373,8 @@ export function mountAlbumEntry(slot, ctx) {
     buttons,
     paint,
     onDuration: durationChanged,
-    onSilentStart() {
-      hear.hidden = false;
-    },
     onError() {
-      announce(t('studio_play_error'));
+      if (!playback.blocked) announce(t('studio_play_error'));
     },
     onFinish() {
       // Leave the first photo visible after the credit instead of covering
@@ -395,7 +417,9 @@ export function mountAlbumEntry(slot, ctx) {
   function buttons() {
     if (disposed) return;
     play.replaceChildren(playback.playing ? icon('pause', 21) : playTriangle(21, 'currentColor'));
-    const key = playback.playing ? 'voice_pause' : 'studio_play';
+    hear.hidden = !playback.blocked;
+    const key = playback.playing ? 'voice_pause' : playback.blocked ? 'player_listen' : 'studio_play';
+    if (hasVoice) label(sound, playback.blocked || playback.silent ? 'player_sound' : 'player_mute');
     label(play, key);
     label(screen, key);
     viewer.classList.toggle('playing', playback.playing);
@@ -412,14 +436,6 @@ export function mountAlbumEntry(slot, ctx) {
   function toggle() {
     auto = false;
     playback.toggle();
-  }
-  function hearFromStart() {
-    auto = false;
-    playback.pause();
-    playback.jump(0);
-    playback.mute(false);
-    hear.hidden = true;
-    playback.play();
   }
   function maybeStart() {
     if (!auto || !firstReady || document.hidden || disposed || mode !== 'show') return;
@@ -495,6 +511,7 @@ export function mountAlbumEntry(slot, ctx) {
     if (!force && Math.abs(drawAt - pos) < 1 / 30) return;
     drawAt = pos;
     const credits = pos >= show.duration;
+    if (later) later.hidden = pos >= firstVoice.start || playback.blocked;
     const index = atTime(show.times, show.duration, pos).current;
     if (index !== selected || credits !== viewer.classList.contains('credits')) {
       viewer.classList.toggle('credits', credits);
@@ -508,7 +525,7 @@ export function mountAlbumEntry(slot, ctx) {
     if (force) {
       if (hasVoice) {
         sound.replaceChildren(icon(playback.silent ? 'muted' : 'sound', 21));
-        label(sound, playback.silent ? 'player_sound' : 'player_mute');
+        label(sound, playback.blocked || playback.silent ? 'player_sound' : 'player_mute');
       }
       if (!playback.stalled && firstReady && !missingImage) announce('');
     }
@@ -581,6 +598,7 @@ export function mountAlbumEntry(slot, ctx) {
     mode = 'preparing';
     playback.pause();
     playback.mute(false);
+    buttons();
     playback.jump(show.times[index]);
     mode = 'show';
     placeDetails();
@@ -594,7 +612,6 @@ export function mountAlbumEntry(slot, ctx) {
     }
     if (playNow) playback.play();
   }
-  let locked = false;
   const inactive = [];
   function isolateScreen(active) {
     if (!active) {
@@ -611,15 +628,33 @@ export function mountAlbumEntry(slot, ctx) {
       }
     }
   }
-  function unlockScreen() {
-    if (!locked) return;
-    locked = false;
-    try {
-      window.screen.orientation?.unlock();
-    } catch {
-      /* WebView */
-    }
+  // The device stays in control of orientation. A temporary button also
+  // lets someone turn the stage by hand when system rotation is disabled.
+  const upright = matchMedia('(orientation: portrait)');
+  const touchScreen = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+  viewer.classList.toggle('touch', touchScreen);
+  let turnTimer;
+  function resetTurn() {
+    clearTimeout(turnTimer);
+    rotate.hidden = true;
+    viewer.classList.remove('turned');
+    rotate.setAttribute('aria-pressed', 'false');
   }
+  function turnStage() {
+    clearTimeout(turnTimer);
+    if (viewer.classList.contains('turned')) {
+      resetTurn();
+      expand.focus({ preventScroll: true });
+    } else {
+      viewer.classList.add('turned');
+      rotate.setAttribute('aria-pressed', 'true');
+    }
+    scrollStrip();
+  }
+  listen(upright, 'change', () => {
+    resetTurn();
+    scrollStrip();
+  });
   function styleFull(value) {
     full = value;
     placeDetails();
@@ -628,26 +663,28 @@ export function mountAlbumEntry(slot, ctx) {
     document.body.classList.toggle('deck-full', full);
     expand.replaceChildren(icon(full ? 'shrink' : 'expand', 21));
     label(expand, full ? 'player_exit' : 'studio_expand');
-    if (!full) unlockScreen();
+    resetTurn();
+    if (full && upright.matches && touchScreen) {
+      rotate.hidden = false;
+      turnTimer = setTimeout(() => {
+        if (document.activeElement === rotate) expand.focus({ preventScroll: true });
+        rotate.hidden = true;
+      }, 5000);
+    }
     if (!disposed) expand.focus({ preventScroll: true });
     scrollStrip();
   }
   async function toggleFull() {
     if (full) return leaveFull();
     closeMenu();
-    // The CSS stage covers the viewport immediately, including iOS browsers
-    // without element fullscreen or permission to lock orientation.
+    // Expanding a blocked player is a playback gesture. Do not resume a
+    // manually paused album or override a deliberate mute.
+    if (playback.blocked) toggle();
     styleFull(true);
     try {
-      if (!viewer.requestFullscreen) return;
-      await viewer.requestFullscreen({ navigationUI: 'hide' });
-      const orientation = window.screen.orientation;
-      if (!full || !matchMedia('(pointer: coarse)').matches || !orientation?.lock) return;
-      await orientation.lock('landscape');
-      locked = true;
-      if (!full || disposed) unlockScreen();
+      await viewer.requestFullscreen?.({ navigationUI: 'hide' });
     } catch {
-      /* Keep the landscape stage if either API is unavailable. */
+      /* The CSS stage still fills the viewport on embedded and iOS browsers. */
     }
   }
   function leaveFull() {
@@ -703,7 +740,7 @@ export function mountAlbumEntry(slot, ctx) {
     if (!e.isPrimary || e.button !== 0) return;
     auto = false;
     scrolling = true;
-    resume = playback.playing;
+    resume = playback.playing || playback.blocked;
     if (resume) playback.pause();
     // Native range controls capture their own thumb, including on WebKit.
   });
