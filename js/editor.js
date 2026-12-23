@@ -2,8 +2,9 @@
 import { sb, currentUser, isAuthed, isGuest } from './sb.js?v=ink261221c';
 import { signInPanel } from './first-album.js?v=ink261221c';
 import { CATEGORIES } from './config.js?v=ink261221c';
-import { el, $, clear, mountShell, toast, icon, emptyState, avatarImg, t, modal, thumbEl } from './ui.js?v=ink261221c';
-import { uploadMedia, kindOf, backfillPoster } from './upload.js?v=ink261221c';
+import { el, $, clear, mountShell, toast, icon, emptyState, avatarImg, t, modal, playTriangle } from './ui.js?v=ink261221c';
+import { albumUploads } from './album-uploads.js?v=ink261221c';
+import { backfillPoster } from './upload.js?v=ink261221c';
 import { createStoryEditor, storySettingsBox } from './storyeditor.js?v=ink261221c';
 
 // Колонки album_media: media — сам файл, voice — голосовая заметка кадра.
@@ -25,7 +26,7 @@ let busy = 0;              // файлов в обработке/загрузк�
 let sharedAllowed = true;
 let collaborators = [];    // соавторы альбома
 let collabSlots = null;    // {used, max, left, plan} — сколько мест осталось (RPC 047)
-let isOwner = true;        // владелец или соавтор (у соавтора прав меньше)
+let isOwner = true;        // только владелец, у соавтора прав меньше
 let storyEd = null;        // блочный редактор истории (storyeditor.js)
 let storyBox = null;       // блок «История»: сводка и переключатель источника
 
@@ -36,15 +37,18 @@ const storyCtx = () => ({
   busyInc: () => { busy++; refreshBusy(); },
   busyDec: () => { busy--; refreshBusy(); },
   storyRefresh: () => storyBox?.refresh(),
-  onDraw: renderStrip,
+  onDraw: urls => uploads?.draw(urls),
+  onPhotoVoice: isOwner && !album?.is_event ? it => openVoice(it.id) : null,
   onCover: (mid) => { if (album) album.cover_media_id = mid; },
 });
 
 let creating = null;
 let settingsReady = true;
 let storedExclusions = new Map();
-let pendingUploads = Promise.resolve();
+let uploads = null;
+let wholeStory;
 let touched = false;
+let detailsDirty = false, detailsTimer, detailsWrite;
 let actor = null;
 
 (async function main() {
@@ -92,12 +96,13 @@ let actor = null;
     }
   }
   render();
+  if (!albumId) offerResume();
   if (location.hash === '#audience') {
     $('#audience')?.scrollIntoView({ block: 'center' });
     $('#audience input:checked')?.focus({ preventScroll: true });
   }
   addEventListener('beforeunload', e => {
-    if (busy || touched || saving) {
+    if (busy || touched || detailsDirty || detailsWrite || saving || uploads?.hasErrors()) {
       e.preventDefault();
       e.returnValue = '';
     }
@@ -134,8 +139,44 @@ async function createAlbum() {
   const url = new URL('/editor.html', location.origin);
   url.searchParams.set('id', albumId);
   history.replaceState(null, '', url.href);
+  if (detailsDirty) queueDetails();
   refreshStatus();
   return albumId;
+}
+
+// Draft autosave never sends a visibility value, publish date or access list.
+// Existing public/shared albums keep their explicit Save action.
+function queueDetails() {
+  detailsDirty = true;
+  clearTimeout(detailsTimer);
+  if (albumId && isOwner && !album?.published_at && !album?.is_event && album?.visibility === 'private') {
+    detailsTimer = setTimeout(writeDetails,700);
+  }
+}
+function detailsFields() {
+  return {
+    title:$('#f-title').value.trim() || t('draft_untitled'),
+    description:$('#f-desc').value.trim() || null,
+    category:$('#f-cat').value || null,
+  };
+}
+async function writeDetails() {
+  if (!detailsDirty || saving || detailsWrite || !isOwner || currentUser()?.id!==actor) return;
+  const patch=detailsFields();
+  const info=$('#draft-state');
+  info.hidden=false;
+  info.textContent=t('studio_saving');
+  detailsWrite=sb.from('albums').update(patch).eq('id',albumId).eq('author_id',actor)
+    .eq('visibility','private').is('published_at',null).eq('is_event',false).select('id').maybeSingle()
+    .then(r=>r,()=>({error:true}));
+  const {data,error}=await detailsWrite;
+  detailsWrite=null;
+  if (saving || currentUser()?.id!==actor) return;
+  if (error || !data) { info.textContent=t('save_error');return; }
+  Object.assign(album,patch);
+  if (JSON.stringify(patch)!==JSON.stringify(detailsFields())) {queueDetails();return;}
+  detailsDirty=false;
+  info.textContent=t('draft_saved');
 }
 
 function currentVisibility() {
@@ -153,40 +194,65 @@ function stepTitle(n, key) {
   return el('h2', { class: 'step-heading' }, el('span', { 'aria-hidden': 'true' }, String(n)), t(key));
 }
 
-// A large batch must not push the audience and save controls down by one
-// entire editor per photo. Keep the full block editor behind the preview.
-function renderStrip(urls) {
-  const details = $('#media-settings');
-  if (!details) return;
-  const total = items.length + texts.length;
+// Query the owner's server drafts, including when the editor is opened on
+// another device. A new selection always starts a separate private album.
+async function offerResume() {
+  const { data } = await sb.from('albums').select('id,title')
+    .eq('author_id',actor).eq('is_event',false).is('event_source_id',null)
+    .is('published_at',null).order('updated_at',{ascending:false}).limit(1);
+  if (!data?.length || albumId || currentUser()?.id !== actor || uploads?.running()) return;
+  const a = data[0];
+  $('#upload-welcome')?.append(el('a',{class:'resume-story',href:'/editor.html?id='+encodeURIComponent(a.id)},
+    icon('grid',19),el('span',{},el('strong',{},t('draft_resume')),el('small',{},a.title || t('draft_untitled'))),icon('chevR',18)));
+}
+
+function showSelection(total, pending, failed, photoComing, videoComing) {
   if (total && app.classList.contains('upload-start')) {
     app.classList.remove('upload-start');
     $('#upload-welcome')?.remove();
     $('#editor-text').textContent = t('text_add');
     $('#choose-files .upload-invite')?.remove();
+    window.scrollTo({top:0,behavior:'instant'});
   }
+  const details = $('#media-settings');
   details.hidden = total === 0;
-  const voice = $('#voice-tools');
-  if (voice) voice.hidden = !isOwner || !items.some(i => ['photo', 'video'].includes(i.media?.kind));
+  details.inert = pending || failed;
+  if (details.inert) details.open = false;
   $('#editor-text').hidden = total > 0;
-  $('#choose-files').classList.toggle('filled', total > 0);
+  $('#choose-files').classList.toggle('filled',total>0);
   $('#preview-count').textContent = t('media_section') + ' · ' + total;
-  const strip = clear($('#quick-preview'));
-  for (const item of [...items].sort((a, b) => a.position - b.position).slice(0, 4)) {
-    const media = item.media || {};
-    const path = media.thumb_path || media.storage_path;
-    const cell = el('span', { class: 'quick-thumb' });
-    if (path && urls[path] && (media.kind === 'photo' || media.thumb_path)) {
-      const img = thumbEl(path, urls[path], 'photo', '');
-      if (img) cell.append(img);
-    } else cell.append(icon(media.kind === 'audio' ? 'mic' : 'grid', 22));
-    if (item.is_private || item.mod_hold) cell.append(el('span', { class: 'thumb-privacy' }, icon('lock', 14)));
-    strip.append(cell);
-  }
-  if (!items.length && texts.length) {
-    strip.append(el('span', { class: 'text-sample', text: texts[0].body || t('text_block') }));
-  }
-  if (total > 4) strip.append(el('span', { class: 'quick-thumb' }, '+' + (total - 4)));
+  const photos = items.filter(i => i.media?.kind === 'photo');
+  const clips = items.some(i => i.media?.kind === 'video');
+  const tools = $('#studio-tools');
+  tools.hidden = !isOwner || (!photos.length && !photoComing) || !!album?.is_event;
+  $('#clips-note').hidden = !clips && !videoComing;
+  $('#voice-count').textContent = photos.some(i=>i.voice_media_id)
+    ? t('studio_voiced',{n:photos.filter(i=>i.voice_media_id).length,total:photos.length})
+    : t('studio_optional');
+  const whole = $('#whole-audio');
+  if (whole) whole.hidden = !photos.length;
+  storyBox?.refresh();
+}
+
+const studioContext = () => ({
+  ...storyCtx(), actor, isOwner, albumId, title:$('#f-title').value.trim(),
+  redraw:() => storyEd.draw(), openVoice, openPreview, openWhole:wholeStory,
+});
+
+async function openVoice(itemId) {
+  if (busy || saving || !isOwner) return;
+  try {
+    const { composeVoice } = await import('./photo-voice.js?v=ink261221c');
+    if (!busy && !saving) composeVoice(studioContext(),itemId);
+  } catch { toast(t('editor_retry')); }
+}
+
+async function openPreview(mode) {
+  if (busy || saving || !isOwner) return;
+  try {
+    const { editSlideshow } = await import('./slideshow.js?v=ink261221c');
+    if (!busy && !saving) await editSlideshow(studioContext(),mode);
+  } catch { toast(t('editor_retry')); }
 }
 
 function render() {
@@ -215,19 +281,19 @@ function render() {
 
   const fileInput = el('input', {
     type: 'file', multiple: 'multiple', hidden: true, 'aria-label': t('step_photos'),
-    accept: 'image/*,.heic,.heif,video/*,audio/*',
-    onchange: e => { addFiles([...e.currentTarget.files]); e.currentTarget.value = ''; },
+    accept: 'image/*,video/*',
+    onchange: e => { uploads.add([...e.currentTarget.files]); e.currentTarget.value = ''; },
   });
   const drop = el('button', {
     type: 'button', class: 'drop', id: 'choose-files',
     onclick: () => fileInput.click(),
     ondragover: e => { e.preventDefault(); drop.classList.add('over'); },
     ondragleave: () => drop.classList.remove('over'),
-    ondrop: e => { e.preventDefault(); drop.classList.remove('over'); addFiles([...e.dataTransfer.files]); },
+    ondrop: e => { e.preventDefault(); drop.classList.remove('over'); uploads.add([...e.dataTransfer.files]); },
   }, el('span', { class: 'drop-plus' }, icon('plus', 24)),
      el('strong', { class: 'choose-wide', text: t('drop_hint') }),
      el('strong', { class: 'choose-small', text: t('choose_files') }),
-     el('small', { text: t('drop_formats') }));
+     el('small', { text: 'JPG · PNG · HEIC · WebP · MP4 · WebM' }));
   if (starting) {
     drop.append(el('span', { class:'upload-invite' },
       el('span', { class:'upload-prints', 'aria-hidden':'true' }, el('i'), el('i'), el('i')),
@@ -241,7 +307,7 @@ function render() {
 
   const title = el('input', { class: 'input', id: 'f-title', maxlength: '120',
     placeholder: t('f_title_ph'), value: !existing && ['Untitled album', t('draft_untitled')].includes(album?.title) ? '' : album?.title || '',
-    oninput: () => { touched = true; title.removeAttribute('aria-invalid'); },
+    oninput: () => { queueDetails(); title.removeAttribute('aria-invalid'); },
   });
   const titleHead = stepTitle(2, 'step_name');
   titleHead.id = 'name-prompt';
@@ -250,16 +316,29 @@ function render() {
 
   const mlist = el('div', { class: 'mlist', id: 'mlist' });
   const strip = el('details', { id: 'media-settings', hidden: true },
-    el('summary', {}, el('span', { id: 'quick-preview', 'aria-hidden': 'true' }),
+    el('summary', {},
       el('span', { class: 'review-link' }, el('span', { id: 'preview-count' }), t('edit'))),
     mlist);
   const addText = el('button', {
     class: 'text-album', id: 'editor-text', type: 'button', onclick: () => storyEd.addText(),
   }, t(starting ? 'upload_text' : 'text_add'));
-  const voice = el('div', { id:'voice-tools', hidden:true },
-    el('button', { type:'button', onclick:openStory }, icon('mic',19), t('album_add_voice')),
-    el('span', { text:t('voice_next') }));
-  left.append(strip, addText, voice, titleHead, title);
+  const studio = el('section', { id:'studio-tools', hidden:true },
+    el('div',{class:'studio-row'},
+      el('div',{id:'voice-tools'}, el('button',{type:'button', 'data-needs-ready':'', onclick:()=>openVoice()},
+        icon('mic',19),t('album_add_voice'))),
+      el('button',{type:'button',id:'preview-story','data-needs-ready':'',onclick:()=>openPreview()},
+        playTriangle(15,'currentColor'), t('studio_preview'))),
+    el('p',{id:'voice-count'}),
+    el('p',{id:'clips-note',text:t('studio_clips'),hidden:true}));
+  left.append(el('div',{id:'quick-preview',hidden:true}),strip,addText,studio,titleHead,title,
+    el('div',{id:'draft-state',class:'muted',role:'status',hidden:true}));
+  // Keep the standalone audio block, out of the Android visual picker.
+  const audio = el('input',{type:'file',accept:'audio/*',hidden:true,multiple:true,
+    onchange:e=>{ uploads.add([...e.currentTarget.files]); e.currentTarget.value=''; }});
+  uploads = albumUploads({
+    ...storyCtx(), owner:()=>actor, isSaving:()=>saving, onGrid:showSelection,
+    redraw:() => storyEd.draw().then(()=>{void fillMissingPosters();}),
+  });
   storyEd = createStoryEditor(mlist, storyCtx());
   storyEd.draw();
   fillMissingPosters();
@@ -269,26 +348,30 @@ function render() {
   extras.append(el('div', { class: 'form-row' },
     el('label', { class: 'label', for: 'f-desc', text: t('f_desc') }),
     el('textarea', { class: 'textarea', id: 'f-desc', maxlength: '2000', placeholder: t('f_desc_ph'),
-      oninput: () => { touched = true; } }, album?.description || '')));
+      oninput: queueDetails }, album?.description || '')));
 
-  const catSel = el('select', { class: 'select', id: 'f-cat', onchange: () => { touched = true; } },
+  const catSel = el('select', { class: 'select', id: 'f-cat', onchange: queueDetails },
     el('option', { value: '' }, '—'),
     ...CATEGORIES.map(c => el('option', { value: c, selected: album?.category === c ? 'selected' : null }, t('cat_' + c))));
   extras.append(el('div', { class: 'form-row' }, el('label', { class: 'label', for: 'f-cat', text: t('f_category') }), catSel));
+  extras.append(audio,el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>audio.click()},t('narr_upload')));
   if (isOwner) extras.append(datesBox());
   left.append(extras);
 
   /* ---- история: голосовые, источник, редактор меток рассказа ---- */
   async function openStory() {
     await ensureAlbum();
-    const media = items.map(it => ({
+    const media = items.filter(it => it.media?.kind === 'photo').map(it => ({
       am_id: it.id, id: it.media?.id, kind: it.media?.kind,
       path: it.media?.storage_path, thumb: it.media?.thumb_path, caption: it.caption,
     }));
     const { openNarrationEditor } = await import('./narration.js?v=ink261221c');
-    openNarrationEditor(albumId, media);
+    openNarrationEditor(albumId, media, () => openPreview('narration'));
   }
+  wholeStory = openStory;
   storyBox = storySettingsBox(storyCtx(), openStory);
+  storyBox.node.id = 'whole-audio';
+  storyBox.node.hidden = !items.length;
   extras.append(storyBox.node);
 
   /* ---- главы ---- */
@@ -482,60 +565,6 @@ function collaboratorsBox() {
 }
 
 /* ---------------------------------------------------------------- медиа */
-const STAGE_TEXT = {
-  get converting() { return t('stage_heic'); },
-  get transcoding() { return t('stage_video'); },
-  get processing() { return t('stage_processing'); },
-  get uploading() { return t('stage_uploading'); },
-};
-
-function addFiles(files) {
-  if (!files.length || saving) return;
-  const issue = $('#upload-error');
-  $('#save-error').hidden = true;
-  if (!busy) { issue.hidden = true; issue.textContent = ''; }
-  busy += files.length;
-  refreshBusy();
-  // Serialize batches so two quick selections can't reuse a position or
-  // race the cover image. A failed file does not cancel subsequent uploads.
-  for (const file of files) {
-    pendingUploads = pendingUploads.then(() => addOne(file)).catch(err => {
-      issue.textContent = err instanceof Error && !(err instanceof DOMException) && err.message
-        ? err.message : t('upload_retry');
-      issue.hidden = false;
-    }).finally(() => {
-      busy--;
-      refreshBusy();
-      if (!busy) {
-        $('#upload-progress').textContent = issue.hidden ? t('upload_done') : '';
-        fillMissingPosters();
-      }
-    });
-  }
-}
-
-async function addOne(file) {
-  const status = $('#upload-progress');
-  status.textContent = file.name + ' · ' + t('queued');
-  if (!kindOf(file) || !file.size || file.type === 'image/svg+xml') {
-    throw new Error(t('err_unsupported', { name: file.name }));
-  }
-  const media = await uploadMedia(file, (stage, p) => {
-    const pct = stage === 'transcoding' && p ? ' ' + Math.round(p * 100) + '%' : '';
-    status.textContent = file.name + ' · ' + (STAGE_TEXT[stage] || t('stage_processing')) + pct;
-  }, { event: !!album?.is_event, beforeUpload: ensureAlbum });
-  const pos = Math.max(-1, ...items.map(i => i.position), ...texts.map(x => x.position)) + 1;
-  const { data, error } = await sb.from('album_media')
-    .insert({ album_id: albumId, media_id: media.id, position: pos }).select('*').single();
-  if (error || !data) throw new Error(t('editor_error'));
-  items.push({ ...data, media, voice: null });
-  if (!album.cover_media_id && media.kind === 'photo') {
-    const cover = await sb.from('albums').update({ cover_media_id: media.id }).eq('id', albumId);
-    if (!cover.error) album.cover_media_id = media.id;
-  }
-  await storyEd?.draw();
-}
-
 /** Пока что-то конвертируется/грузится — альбом остаётся черновиком, публикация заблокирована. */
 function refreshBusy() {
   $('#choose-files')?.setAttribute('aria-busy', String(busy > 0));
@@ -816,11 +845,11 @@ function actionsBox() {
       tools.append(el('button', {
         ...ready, class: 'mini',
         onclick: async () => {
-          if (touched && !confirm(t('editor_leave'))) return;
+          if ((touched || detailsDirty) && !confirm(t('editor_leave'))) return;
           const { error } = await sb.from('albums').update({ published_at: null }).eq('id', albumId)
             .eq('author_id', actor).select('id').single();
           if (error) { toast(t('save_error')); return; }
-          touched = false;
+          detailsDirty=touched=false;
           location.reload();
         },
       }, t('unpublish')));
@@ -831,7 +860,7 @@ function actionsBox() {
         if (!confirm(t('delete_album_confirm'))) return;
         const { error } = await sb.from('albums').delete().eq('id', albumId).eq('author_id', actor).select('id').single();
         if (error) { toast(t('save_error')); return; }
-        touched = false;
+        detailsDirty=touched=false;
         location.assign('/start.html');
       },
     }, t('delete_album')));
@@ -917,6 +946,10 @@ async function save(publish, btn) {
   };
   problem.hidden = true;
   if (busy > 0) return fail('wait_processing');
+  if (uploads?.hasErrors()) {
+    $('#upload-error').scrollIntoView({block:'center'});
+    return fail('studio_failed');
+  }
   const title = $('#f-title').value.trim();
   if (publish && !items.length && !texts.length && !album?.published_at) {
     return fail('editor_empty', $('#choose-files'));
@@ -939,16 +972,14 @@ async function save(publish, btn) {
     if (!await confirmAudience(title, true)) return;
   }
   if (busy || saving) return;
-  const patch = {
-    title: title || t('draft_untitled'),
-    description: $('#f-desc').value.trim() || null,
-    category: $('#f-cat').value || null,
-  };
+  const patch = detailsFields();
   saving = true;
+  clearTimeout(detailsTimer);
   refreshBusy();
   btn.setAttribute('aria-busy', 'true');
   app.inert = true;
   try {
+    if (detailsWrite) await detailsWrite;
     await ensureAlbum();
     if (isOwner) {
       if (vis.shared) {
@@ -977,7 +1008,7 @@ async function save(publish, btn) {
       if (removed.error || removed.data?.length !== remove.length) throw new Error('audience');
       remove.forEach(([name]) => storedExclusions.delete(name));
     }
-    touched = false;
+    detailsDirty=touched=false;
     if (!isOwner) { toast(t('changes_saved')); return; }
     saving = false;
     if (!publish) { location.assign('/start.html'); return; }

@@ -45,7 +45,7 @@ async function workspace() {
   app.setAttribute('aria-busy','true');
   app.append(el('div', { class:'workspace-pending', role:'status' }, t('my_albums')));
   const [pending, albums, credits, events, shared] = await Promise.all([
-    mine().is('published_at', null).order('created_at', { ascending: false }).limit(5),
+    mine().is('published_at', null).order('updated_at', { ascending: false }).limit(5),
     mine().not('published_at', 'is', null).order('published_at', { ascending: false }).limit(5),
     sb.rpc('my_event_credits'), sb.rpc('my_event_albums'), sb.rpc('my_shared_albums'),
   ]);

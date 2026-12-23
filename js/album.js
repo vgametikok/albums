@@ -94,15 +94,15 @@ async function render(d) {
     details);
   app.appendChild(hero);
 
-  if (d.has_narration || d.has_voices) {
+  const actions = el('div', { class: 'album-actions' });
+  if ((d.has_narration || d.has_voices) && firstPhoto && !a.is_event) {
     const sound = el('div', { class: 'album-sound' });
     details.append(sound);
-    mountStoryEntry(sound, d, a, all, urls);
+    mountStoryEntry(sound, d, actions, all, urls);
   }
 
-  const actions = el('div', { class: 'album-actions' });
   if (visual.length) actions.append(el('button', { class: 'btn btn-primary', onclick: watch },
-    playTriangle(16), t('watch_album')));
+    playTriangle(16), t(firstPhoto && !a.is_event ? 'studio_preview' : 'watch_album')));
   if (!d.is_author && canShare) actions.append(likeBtn(a, d.liked), saveBtn(a, d.saved));
   if (canShare || (d.is_author && sharedDraft)) actions.append(shareBtn());
   if (!d.is_author) actions.append(moreButton('album', a.id, author.username));
@@ -193,38 +193,25 @@ async function render(d) {
   left.appendChild(cHost);
   mountComments(cHost, 'album', a.id, { isOwner: d.is_author, creator: { name: author?.name || author?.username, avatar: author?.avatar } });
 
-  function watch() { lightbox(visual, urls, 0); }
+  async function watch() {
+    if (!firstPhoto || a.is_event) return lightbox(visual, urls, 0);
+    try {
+      const { viewSlideshow } = await import('./slideshow.js?v=ink261221c');
+      await viewSlideshow(d,all,urls);
+    } catch { toast(t('net_error_text')); lightbox(visual,urls,0); }
+  }
 }
 
-/**
- * Кнопка истории. Источник решает автор (albums.story_mode); «авто» = сборка
- * из голосовых, если они есть, иначе единый рассказ. Если выбранная сборка
- * зрителю не видна (все озвученные кадры скрыты), показываем рассказ — лучше
- * запасная история, чем мёртвая кнопка.
- */
-async function mountStoryEntry(host, d, a, all, urls) {
-  const wantVoices = a.story_mode === 'voices' || (!a.story_mode && d.has_voices);
-  if (wantVoices && d.has_voices) {
-    const { buildVoiceSegments, openVoicesShow } = await import('./storyplayer.js?v=ink261221c');
-    const { segments, total, voiced } = buildVoiceSegments(d, urls);
-    if (voiced > 0 && total > 0) {
-      clear(host).append(el('div', {
-        class: 'narr-player', style: 'cursor:pointer',
-        onclick: () => openVoicesShow({ albumId: a.id, segments, total, urls }),
-      },
-        el('button', { class: 'narr-play', 'aria-label': t('narr_listen') }, playTriangle(16)),
-        el('div', { class: 'narr-info' },
-          el('div', { class: 'narr-label', text: t('story_watch') }),
-          el('div', { class: 'muted', style: 'font-size:13.5px', text: dur(total) }))));
-      return;
+// Replace the generic slideshow action only once the voice track is ready.
+// The grid and media lightbox keep playing uploaded videos normally.
+async function mountStoryEntry(host, d, actions, all, urls) {
+  try {
+    const { mountSlideshow } = await import('./slideshow.js?v=ink261221c');
+    if (await mountSlideshow(host,d,all,urls)) {
+      actions.querySelector('.btn-primary')?.remove();
+      if (!actions.childElementCount) actions.remove();
     }
-  }
-  if (d.has_narration) {
-    const { mountNarrationPlayer } = await import('./narration.js?v=ink261221c');
-    mountNarrationPlayer(host, a.id, all.filter(m => m.kind !== 'audio'), urls);
-    return;
-  }
-  host.remove();   // ни одна история зрителю не доступна — пустой отступ не нужен
+  } catch { host.remove(); }
 }
 
 /* ---- пост из альбома ---- */

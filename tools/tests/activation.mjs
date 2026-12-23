@@ -59,7 +59,8 @@ await runSuite(async check=>{
     await p.waitForSelector('#upload-error:visible');
     assert.equal(tables.albums.length,0);
     assert.equal(requests('/sign-upload').length,0);
-    await p.waitForSelector(first);
+    await p.waitForSelector('.quick-thumb.failed');
+    await p.click('.upload-failure button:last-child');
     await p.locator(input).first().setInputFiles([photo,photo,photo]);
     await p.waitForSelector('#finish-album:enabled');
     assert.equal(await p.locator('#upload-label:visible,#upload-error:visible').count(),0);

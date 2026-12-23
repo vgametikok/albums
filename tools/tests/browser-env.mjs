@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { sandbox } from './fixture.mjs';
 import assert from 'node:assert/strict';
 
@@ -20,11 +20,12 @@ export async function runSuite(define) {
   try {
     await Promise.race([once(serve.stdout,'data'), once(serve,'exit').then(() => { throw Error('Dev server exited'); })]);
     const executablePath = process.env.CHROMIUM || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
-    browser = await chromium.launch({headless:true, executablePath});
+    const engine = {chromium,firefox,webkit}[process.env.TEST_ENGINE || 'chromium'];
+    browser = await engine.launch({headless:true, executablePath:engine===chromium?executablePath:engine.executablePath()});
     async function check(name, options, fn) {
       if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
       const context = await browser.newContext({ locale:options.locale || 'en-US', viewport:{width:options.width || 390,height:844},
-        serviceWorkers:'block', reducedMotion:'reduce' });
+        serviceWorkers:'block', reducedMotion:options.motion?'no-preference':'reduce', hasTouch:!!options.touch, isMobile:engine!==firefox && !!options.touch });
       const errors = [];
       const data = await sandbox(context, origin, options);
       const p = await context.newPage();

@@ -6,6 +6,7 @@
     "vendor": "node vendor.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
+    "test:stories": "node tests/stories.mjs",
     "test:paths": "node tests/paths.mjs",
     "test:activation": "node tests/activation.mjs",
     "test:discovery": "node tests/discovery.mjs",

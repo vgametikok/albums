@@ -77,7 +77,7 @@ let trendPeriod = 'week';
   if (currentUser() && !isGuest()) {
     const { data } = await sb.from('albums').select('id').eq('author_id', currentUser().id)
       .eq('is_event', false).is('event_source_id', null).is('published_at', null)
-      .order('created_at', { ascending:false }).limit(1);
+      .order('updated_at', { ascending:false }).limit(1);
     if (data?.length) head.firstElementChild.append(el('a', {
       class:'continue-album', href:'/editor.html?id=' + encodeURIComponent(data[0].id),
     }, t('draft_resume'), icon('chevR',15)));

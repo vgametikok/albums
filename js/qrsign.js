@@ -1005,7 +1005,7 @@ export function openSignEditor({ album, url, media, current, onSaved }) {
     };
     const tile = (p, src, badge) => el('button', { type: 'button', class: 'qs-ph', 'data-v': p.path, onclick: () => choose(p) },
       el('img', { src: src || '', alt: '', loading: 'lazy' }), badge ? el('span', { class: 'qs-badge', text: badge }) : null);
-    const fileIn = el('input', { type: 'file', accept: 'image/*,.heic,.heif', hidden: true });
+    const fileIn = el('input', { type: 'file', accept: 'image/*', hidden: true });
     const upTile = el('button', { type: 'button', class: 'qs-ph qs-ph-up', onclick: () => fileIn.click() }, t('qs_photo_upload'));
     fileIn.onchange = async () => {
       const f = fileIn.files[0]; fileIn.value = '';

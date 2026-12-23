@@ -33,6 +33,7 @@ export async function sandbox(context, origin, options = {}) {
   const roles = options.user === 'guest' ? 'guest' : 'person';
   const json = (r, data, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
   let uploads = 0;
+  const storage = new Map(), designs = new Map(), narration = new Map();
   await context.route('**/*', async r => {
     const request = r.request();
     const url = new URL(request.url());
@@ -58,14 +59,26 @@ export async function sandbox(context, origin, options = {}) {
     if (path === '/auth/v1/signup') return options.limited
       ? json(r,{code:'over_request_rate_limit',message:'Rate limit exceeded'},429) : json(r, session(true));
     if (path === '/auth/v1/authorize') return r.fulfill({ contentType: 'text/html', body: 'Sign-in' });
+    if (path.startsWith('/fixture/') && options.storeMedia) {
+      const key=url.searchParams.get('key');
+      if (method==='PUT') {
+        // Playwright WebKit does not expose Blob PUT bytes. It still sends
+        // the request, but use the bundled fallback image when serving it.
+        const bytes=request.postDataBuffer();
+        if (bytes) storage.set(key,{contentType:request.headers()['content-type'],body:bytes});
+        return json(r,{});
+      }
+      if (storage.has(key)) return r.fulfill(storage.get(key));
+    }
     if (path.startsWith('/fixture/')) return json(r, {});
     if (path === '/functions/v1/r2-sign/sign-upload') {
       const mediaId = String(++uploads);
       return json(r, { mediaId, path: 'r2/photo-' + mediaId, thumbPath: 'r2/thumb-' + mediaId,
-        putUrl: origin + '/fixture/put', thumbPutUrl: origin + '/fixture/thumb' });
+        putUrl: origin + '/fixture/put' + (options.storeMedia?'?key=r2/photo-'+mediaId:''),
+        thumbPutUrl: origin + '/fixture/thumb' + (options.storeMedia?'?key=r2/thumb-'+mediaId:'') });
     }
     if (path === '/functions/v1/r2-sign/sign-view') {
-      return json(r, { urls: Object.fromEntries((body.paths || []).map(k => [k, origin + '/img/demo/guest-photos.webp'])) });
+      return json(r, { urls: Object.fromEntries((body.paths || []).map(k => [k, origin + (storage.has(k)?'/fixture/view?key='+k:'/img/demo/guest-photos.webp')])) });
     }
     if (path.startsWith('/functions/v1/paypal-webhook/')) {
       const charge = { small: '39.99', medium: '69.99', large: '129.99' };
@@ -79,6 +92,37 @@ export async function sandbox(context, origin, options = {}) {
         tables.album_collaborators.push({ role:'editor', album_id:body.p_album, user_id:friend,
           profiles:{ username:body.p_username,display_name:'Chris' } });
         return json(r,{ok:true});
+      }
+      if (options.storeMedia) {
+        if (rpc==='album_voice_set' || rpc==='album_voice_clear') {
+          const item=tables.album_media.find(x=>x.id===body.p_am);
+          const media=tables.media.find(x=>x.id===body.p_media);
+          if (!item || rpc==='album_voice_set' && media?.kind!=='audio') return json(r,{message:'invalid link'},400);
+          item.voice_media_id=media?.id || null;
+          item.voice=media || null;
+          return json(r,{ok:true});
+        }
+        if (rpc==='narration_set') {
+          const m=tables.media.find(x=>x.id===body.p_media);
+          narration.set(body.p_album,{path:m.storage_path,media_id:m.id,duration:body.p_duration,cues:[]});
+          return json(r,{ok:true});
+        }
+        if (rpc==='narration_cues_set') {
+          narration.get(body.p_album).cues=body.p_cues.map(c=>({...c,at:c.at_seconds}));
+          return json(r,{ok:true});
+        }
+        if (rpc==='narration_get' && narration.has(body.p_album)) return json(r,narration.get(body.p_album));
+        if (rpc==='album_story_design_set') {
+          const updated_at=new Date().toISOString();
+          const obj=Object.fromEntries(Object.entries(body).map(([k,v])=>[k.slice(2),v]));
+          designs.set(body.p_album,{...obj,updated_at});
+          return json(r,updated_at);
+        }
+        if (rpc==='album_story_design_get') return json(r,{username:roles,...designs.get(body.p_album)});
+        if (rpc==='album_story_mode_set') {
+          tables.albums.find(a=>a.id===body.p_album).story_mode=body.p_mode;
+          return json(r,{ok:true});
+        }
       }
       const values = {
         ensure_profile: { id: owner, display_name:'Alex', username:roles, plan:'free' },
@@ -104,7 +148,7 @@ export async function sandbox(context, origin, options = {}) {
     if (method === 'POST') {
       rows = (Array.isArray(body) ? body : [body]).map((x, i) => ({
         id: name === 'albums' ? example : name + '-' + (tables[name].length + i),
-        ...x,
+        ...(name==='albums'?{is_event:false, event_source_id:null, published_at:null}:{}), ...x,
       }));
       tables[name].push(...rows);
     }

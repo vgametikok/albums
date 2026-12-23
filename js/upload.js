@@ -51,35 +51,61 @@ const cleanType = (m) => (m || '').split(';')[0].trim().toLowerCase();
 async function authToken() {
   return (await sb.auth.getSession()).data.session?.access_token || SUPABASE_KEY;
 }
-async function r2SignUpload(payload) {
+async function r2SignUpload(payload, onThrottle) {
   const resp = await fetch(SUPABASE_URL + '/functions/v1/r2-sign/sign-upload', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + await authToken() },
     body: JSON.stringify(payload),
   });
+  // The signer allows 30 upload tickets per minute. Back off once for a
+  // large batch, rather than failing the remaining files in quick succession.
+  if (resp.status === 429 && onThrottle) {
+    const owner=currentUser()?.id;
+    onThrottle();
+    const wait=Number(resp.headers.get('Retry-After')) || 61;
+    await new Promise(resolve=>setTimeout(resolve, Math.max(1,Math.min(wait,120))*1000));
+    if (!owner || owner!==currentUser()?.id) throw new Error(t('err_signin_first'));
+    return r2SignUpload(payload);
+  }
   if (!resp.ok) {
     const e = await resp.json().catch(() => ({}));
     throw new Error(t('err_upload') + (e.error ? ` (${e.error})` : ''));
   }
   return resp.json();
 }
-async function r2Put(url, blob, contentType) {
+async function r2Put(url, blob, contentType, progress) {
+  // Only the editor needs upload events. Keep the same signed PUT, without
+  // credentials or extra headers. An uploaded body still needs a database link.
+  if (progress && typeof XMLHttpRequest !== 'undefined') {
+    return new Promise(resolve => {
+      const xhr = new XMLHttpRequest();
+      xhr.upload.onprogress = e => {
+        if (e.lengthComputable && e.total) progress(e.loaded / e.total);
+      };
+      xhr.open('PUT', url);
+      xhr.timeout = 20 * 60 * 1000;
+      xhr.setRequestHeader('Content-Type', contentType);
+      xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300);
+      xhr.onerror = xhr.onabort = xhr.ontimeout = () => resolve(false);
+      xhr.send(blob);
+    });
+  }
   const r = await fetch(url, { method: 'PUT', body: blob, headers: { 'Content-Type': contentType } });
   return r.ok;
 }
 // Основная загрузка: подпись -> миниатюра первой (мелкая) -> оригинал -> вернуть пути.
-async function r2Write({ kind, body, origType, thumb, thumbType }) {
+async function r2Write({ kind, body, origType, thumb, thumbType, progress, onThrottle }) {
   const sign = await r2SignUpload({
     kind, contentType: origType, size: body.size,
     thumbType: thumb ? thumbType : undefined, thumbSize: thumb ? thumb.size : undefined,
-  });
+  }, onThrottle);
   let thumbPath = sign.thumbPath;
   if (thumb && sign.thumbPutUrl) {
     if (!(await r2Put(sign.thumbPutUrl, thumb, thumbType))) thumbPath = null;   // без превью не критично
   } else {
     thumbPath = null;
   }
-  if (!(await r2Put(sign.putUrl, body, origType))) throw new Error(t('err_upload'));   // ретрай = новая загрузка
+  if (!(await r2Put(sign.putUrl, body, origType, progress))) throw new Error(t('err_upload'));   // ретрай = новая загрузка
   return { id: sign.mediaId, path: sign.path, thumbPath };
 }
 // GET-ссылка на собственный объект (для backfill постера R2-видео).
@@ -189,6 +215,16 @@ async function videoMeta(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 
+// Small previews for queued items. Decoding full camera images concurrently
+// on mobile can exhaust the tab before the first PUT completes.
+export async function localPreview(file) {
+  if (kindOf(file) === 'video') return (await videoMeta(file)).thumb;
+  if (kindOf(file) !== 'photo' || file.type === 'image/svg+xml') return null;
+  const bmp = await createImageBitmap(file, { resizeWidth: 128, resizeQuality: 'low' });
+  try { return (await encodeFrom(bmp, 128, .55)).blob; }
+  finally { bmp.close?.(); }
+}
+
 async function audioDuration(file) {
   const url = URL.createObjectURL(file);
   try {
@@ -247,6 +283,7 @@ export async function uploadMedia(file, onStage, opts = {}) {
     onStage && onStage('processing');
     try {
       thumb = (await encodeFrom(bmp, THUMB_EDGE, Q_THUMB)).blob;
+      opts.onPreview?.(thumb);
       if (animated) {
         body = file; width = bmp.width; height = bmp.height;   // анимацию не трогаем
       } else {
@@ -281,20 +318,28 @@ export async function uploadMedia(file, onStage, opts = {}) {
     }
   } else {
     onStage && onStage('processing');
-    duration = await audioDuration(file);
+    duration = opts.audioSeconds > 0 && Number.isFinite(opts.audioSeconds)
+      ? opts.audioSeconds : await audioDuration(file);
+    if (opts.maxAudioSeconds && (!(duration>0) || duration>opts.maxAudioSeconds)) {
+      throw new Error(t('studio_audio_limit'));
+    }
   }
+
+  if (kind === 'video' && thumb) opts.onPreview?.(thumb);
 
   // Let the editor create a private draft only after local validation
   // and conversion, before issuing a URL or writing a file.
   if (opts.beforeUpload) await opts.beforeUpload();
   if (user.id !== currentUser()?.id) throw new Error(t('err_signin_first'));
   onStage && onStage('uploading');
-  const origType = cleanType(body.type) || cleanType(file.type);
+  const inputType = cleanType(body.type) || cleanType(file.type);
+  const origType = kind === 'audio' && ['audio/x-wav','audio/wave'].includes(inputType) ? 'audio/wav'
+    : kind === 'audio' && inputType === 'audio/x-m4a' ? 'audio/mp4' : inputType;
   const thumbType = thumb ? (cleanType(thumb.type) || 'image/jpeg') : null;
 
   let id, path, thumbPath;
   if (MEDIA_BACKEND === 'r2') {
-    ({ id, path, thumbPath } = await r2Write({ kind, body, origType, thumb, thumbType }));
+    ({ id, path, thumbPath } = await r2Write({ kind, body, origType, thumb, thumbType, progress: opts.onProgress, onThrottle: opts.onThrottle }));
   } else {
     id = crypto.randomUUID();
     path = `${user.id}/${id}/orig.${EXT[origType] || 'bin'}`;

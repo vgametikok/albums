@@ -358,7 +358,7 @@ async function coverBox(host, a) {
   };
 
   const file = el('input', {
-    type: 'file', accept: 'image/*,.heic,.heif', class: 'hide',
+    type: 'file', accept: 'image/*', class: 'hide',
     onchange: async (e) => {
       const f = e.currentTarget.files[0];
       e.currentTarget.value = '';

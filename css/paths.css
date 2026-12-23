@@ -138,3 +138,5 @@ h3 { font-size:1.24rem; letter-spacing:-.026em }
   .voice-strip button { width:48px }
   .voice-strip { margin-top:-24px }
 }
+.path-resume { color:#194c42; display:inline-flex; align-items:center; gap:9px; font-weight:750; font-size:15px; min-height:44px; background:#e7f1eb; padding:9px 16px; border-radius:25px; margin-bottom:16px }
+.path-resume:hover { background:#dae9e0 }

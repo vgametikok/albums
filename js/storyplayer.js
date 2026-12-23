@@ -1,438 +1,476 @@
-// Общий полноэкранный плеер «Истории» — один на оба режима озвучки:
-//
-//   «рассказ»   (вариант 1, миграция 012) — один трек на альбом, кадры
-//               сменяются по меткам narration_cues;
-//   «голосовые» (вариант 2, миграция 034) — виртуальная склейка: плеер играет
-//               голосовые дорожки кадров и галерей ПОДРЯД, единый таймлайн
-//               рисуется поверх (кумулятивные смещения, ничего не
-//               перекодируется).
-//
-// Технические решения:
-//   - ОДИН <audio> на весь показ, src переключается между дорожками: iOS
-//     разрешает программный play() только на элементе, уже активированном
-//     жестом пользователя. Если история начинается с немого кадра, элемент
-//     разблокируется первым жестом принудительно (play->pause первой дорожки).
-//   - Длительности дорожек могут отсутствовать в базе (Chrome у webm-записей
-//     с микрофона отдаёт Infinity) — тогда сегмент дотягивается по
-//     loadedmetadata/durationchange, таймлайн и метки пересчитываются.
-//   - Кадр без голосовой — SILENT_SEC секунды тишины (таймер, не дорожка).
-//   - Видео без голосовой играет СО СВОИМ звуком целиком; с голосовой — немое
-//     на длительность дорожки (как в варианте 1).
-//   - Галерея с голосовой — один сегмент: кадры сменяются каждые dur/n.
-//   - Прослушивание: 5 секунд РЕАЛЬНОГО продвижения таймлайна (паузы и
-//     зависшие дорожки не считаются) -> один stat_listen; ошибки статистики
-//     глушатся.
+// One audio element across the whole show, including iOS. A clip's clock
+// follows actual playback. Silent slides and the outro use elapsed time.
 import { sb } from './sb.js?v=ink261221c';
-import { el, clear, dur as fmtDur, t, resignUrl, attachMediaRefresh, playTriangle } from './ui.js?v=ink261221c';
+import { el, icon, t, playTriangle, resignUrl } from './ui.js?v=ink261221c';
 import { country, lang } from './stats.js?v=ink261221c';
+import {
+  END,
+  asPhoto,
+  atTime,
+  clamp,
+  clock,
+  fontFor,
+  fontString,
+  geometry,
+} from './story-layout.js?v=ink261221c';
+import { makeRenderer } from './story-canvas.js?v=ink261221c';
+import { setDuration } from './story-timing.js?v=ink261221c';
 
-const SILENT_SEC = 2.5;          // немой кадр в истории
-const LISTEN_AT_MS = 5000;       // порог засчитанного прослушивания
+export function makeCanvas(w, h) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  return canvas;
+}
 
-/* ================================================== сегменты варианта 2 */
-
-/**
- * Собирает историю из данных get_album: кадры в порядке повествования
- * (главы по позициям, затем прочее), подряд идущие кадры одной галереи —
- * один блок. Возвращает { segments, total, voiced }.
- *
- * Сегмент: { frames:[m], dur, durGuess, track|null, trackPath|null, ownSound }.
- * durGuess = длительности в базе не было, плеер уточнит её по метаданным.
- * У галереи без общей голосовой кадры идут отдельными сегментами — так
- * играет и голос, случайно оставшийся на кадре до объединения.
- */
-export function buildVoiceSegments(d, urls) {
-  const galleries = new Map((d.galleries || []).map(g => [g.id, g]));
-  const ordered = [...(d.chapters || []).flatMap(c => c.media || []), ...(d.loose || [])]
-    .filter(m => m.kind !== 'audio');
-
-  const blocks = [];
-  for (const m of ordered) {
-    const last = blocks[blocks.length - 1];
-    if (m.gallery_id && last && last.galleryId === m.gallery_id) last.frames.push(m);
-    else blocks.push({ galleryId: m.gallery_id || null, frames: [m] });
-  }
-
-  const segments = [];
-  let voiced = 0;
-  const single = (m) => {
-    if (m.voice_path) {
-      voiced++;
-      const vd = Number(m.voice_duration);
-      segments.push({ frames: [m], dur: vd > 0 ? vd : SILENT_SEC, durGuess: !(vd > 0),
-                      track: urls[m.voice_path] || null, trackPath: m.voice_path, ownSound: false });
-    } else if (m.kind === 'video') {
-      const md = Number(m.duration);
-      segments.push({ frames: [m], dur: md > 0 ? md : SILENT_SEC, durGuess: !(md > 0),
-                      track: null, trackPath: null, ownSound: true });
-    } else {
-      segments.push({ frames: [m], dur: SILENT_SEC, durGuess: false, track: null, trackPath: null, ownSound: false });
+// Do not preload an entire camera roll into RAM. At most two large photos
+// and a strip of thumbnails remain decoded, regardless of album length.
+function pictures(show, urls, author, changed) {
+  const cache = new Map(),
+    thumbs = new Map();
+  const fallback = makeCanvas(240, 240),
+    c = fallback.getContext('2d');
+  c.fillStyle = '#d8e3db';
+  c.fillRect(0, 0, 240, 240);
+  const empty = asPhoto(fallback);
+  const portrait = makeCanvas(440, 440),
+    p = portrait.getContext('2d');
+  p.fillStyle = '#174f45';
+  p.fillRect(0, 0, 440, 440);
+  p.textAlign = 'center';
+  p.textBaseline = 'middle';
+  p.fillStyle = '#fffaf5';
+  p.font = 'bold 190px Manrope,sans-serif';
+  p.fillText(Array.from(author?.username || author?.name || 'a')[0].toUpperCase(), 220, 220);
+  let avatar = asPhoto(portrait),
+    disposed = false;
+  const avatarImg = new Image();
+  avatarImg.onload = () => {
+    if (!disposed && avatarImg.naturalWidth) {
+      avatar = asPhoto(avatarImg);
+      changed();
     }
   };
-  for (const b of blocks) {
-    const g = b.galleryId ? galleries.get(b.galleryId) : null;
-    if (g && g.voice_path && b.frames.length) {
-      voiced++;
-      const gd = Number(g.voice_duration);
-      segments.push({ frames: b.frames, dur: gd > 0 ? gd : SILENT_SEC, durGuess: !(gd > 0),
-                      track: urls[g.voice_path] || null, trackPath: g.voice_path, ownSound: false });
-    } else {
-      b.frames.forEach(single);
+  avatarImg.referrerPolicy = 'no-referrer';
+  if (author?.avatar) avatarImg.src = author.avatar;
+  function get(store, path, limit) {
+    if (!path || !urls[path]) return null;
+    const existing = store.get(path);
+    if (existing) {
+      store.delete(path);
+      store.set(path, existing);
+      return existing;
     }
-  }
-  const total = segments.reduce((s, x) => s + x.dur, 0);
-  return { segments, total, voiced };
-}
-
-/* ================================================== публичные входы */
-
-/** Вариант 2: сборка из голосовых. */
-export function openVoicesShow({ albumId, segments, total, urls }) {
-  openShow({ albumId, segments, total, urls, cueTicks: null });
-}
-
-/** Вариант 1: единый рассказ + метки. Поведение прежнего плеера сохранено. */
-export function openNarrationShow({ albumId, audioUrl, audioPath, duration, cues, mediaItems, urls }) {
-  const frames = cues
-    .map(c => ({ at: c.at, m: mediaItems.find(x => x.am_id === c.id) }))
-    .filter(f => f.m);
-  if (!frames.length) return;
-  const d = Number(duration);
-  openShow({
-    albumId, urls,
-    segments: [{
-      frames: frames.map(f => f.m), cueTimes: frames.map(f => f.at),
-      dur: d > 0 ? d : 0, durGuess: !(d > 0),
-      track: audioUrl, trackPath: audioPath, ownSound: false,
-    }],
-    total: d > 0 ? d : 0,
-    cueTicks: frames.map(f => f.at),
-  });
-}
-
-/* ================================================== сам плеер */
-
-function segStarts(segments) {
-  const starts = [];
-  let acc = 0;
-  for (const s of segments) { starts.push(acc); acc += s.dur; }
-  return starts;
-}
-
-function openShow({ albumId, segments, total, urls, cueTicks }) {
-  if (!segments.length) return;
-  let totalDur = Math.max(Number(total) || 0, 0);
-  // без известной длительности открываться имеет смысл, только если есть
-  // дорожка, по метаданным которой длительность дотянется
-  if (!(totalDur > 0) && !segments.some(s => s.track)) return;
-  let starts = segStarts(segments);
-
-  /* ---------- сцена ---------- */
-  const stage = el('div', { class: 'narr-stage' });
-  let shownKey = null;
-  let stageVideo = null;         // видео текущего кадра (для ownSound-сегментов)
-
-  // Кадр сегмента seg на локальной секунде lt. У рассказа кадр выбирает метка,
-  // у галереи — равномерная нарезка, у одиночного кадра он один.
-  const frameOf = (seg2, lt) => {
-    if (seg2.cueTimes) {
-      let i = 0;
-      for (let k = 0; k < seg2.cueTimes.length; k++) if (seg2.cueTimes[k] <= lt + 0.05) i = k;
-      return { m: seg2.frames[i], key: 'c' + i };
+    if (store.size >= limit) {
+      const oldest = store.keys().next().value;
+      const old = store.get(oldest);
+      old.img.onload = old.img.onerror = null;
+      old.img.removeAttribute('src');
+      store.delete(oldest);
     }
-    if (seg2.frames.length === 1) return { m: seg2.frames[0], key: 's0' };
-    const step = Math.max(seg2.dur, 0.1) / seg2.frames.length;
-    const i = Math.min(seg2.frames.length - 1, Math.floor(lt / step));
-    return { m: seg2.frames[i], key: 'g' + i };
-  };
-
-  const drawFrame = (segIdx, lt) => {
-    const s = segments[segIdx];
-    const { m, key } = frameOf(s, lt);
-    const fullKey = segIdx + '/' + key;
-    if (!m || fullKey === shownKey) return;
-    shownKey = fullKey;
-    if (stageVideo) { stageVideo.onended = null; stageVideo.pause?.(); }   // прежний ролик не должен дострелить next()
-    clear(stage);
-    stageVideo = null;
-    if (m.kind === 'video') {
-      const v = el('video', { playsinline: 'playsinline' });
-      if (urls[m.thumb]) v.poster = urls[m.thumb];
-      if (urls[m.path]) v.src = urls[m.path];
-      attachMediaRefresh(v, m.path);
-      if (s.ownSound) {
-        // видео говорит само; звук может быть запрещён автоплей-политикой —
-        // тогда играем немым, таймлайн ведёт время видео в любом случае
-        v.muted = false;
-        stageVideo = v;
-        // durGuess-сегмент таймер не закрывает — конец даёт сам ролик
-        v.onended = () => { if (playing && stageVideo === v) { next(); paint(); } };
-        v.addEventListener('loadedmetadata', () => {
-          if (s.durGuess && isFinite(v.duration) && v.duration > 0) {
-            s.dur = v.duration; s.durGuess = false; recompute();
-          }
-        });
+    const img = new Image();
+    const slot = { img, pic: null, failed: false };
+    store.set(path, slot);
+    img.decoding = 'async';
+    img.onload = () => {
+      if (disposed || store.get(path) !== slot || !img.naturalWidth) return;
+      slot.pic = asPhoto(img);
+      changed();
+    };
+    img.onerror = async () => {
+      img.onerror = () => {
+        slot.failed = true;
+        changed();
+      };
+      const fresh = await resignUrl(path).catch(() => null);
+      if (disposed || store.get(path) !== slot) return;
+      if (fresh) {
+        urls[path] = fresh;
+        img.src = fresh;
       } else {
-        v.muted = true;
-        v.loop = true;
-        v.autoplay = true;
-        v.play?.().catch?.(() => {});
+        slot.failed = true;
+        changed();
       }
-      stage.appendChild(v);
-    } else {
-      const img = el('img', { alt: m.caption || '' });
-      const full = urls[m.path], th = urls[m.thumb];
-      if (th || full) img.src = th || full;
-      if (full && th && full !== th) {
-        const pre = new Image();
-        pre.onload = () => { img.src = full; };
-        pre.src = full;
+    };
+    img.src = urls[path];
+    return slot;
+  }
+  return {
+    image(i, small) {
+      const m = show.photos[i];
+      const thumb = get(thumbs, m.thumb || m.path, 12);
+      const full = !small && m.thumb ? get(cache, m.path, 2) : null;
+      return full?.pic || thumb?.pic || empty;
+    },
+    prepare(i) {
+      const m = show.photos[i],
+        next = show.photos[i + 1];
+      const thumb = get(thumbs, m.thumb || m.path, 12);
+      const full = m.thumb ? get(cache, m.path, 2) : null;
+      if (next) get(thumbs, next.thumb || next.path, 12);
+      return { ready: !!(thumb?.pic || full?.pic), failed: (!thumb || thumb.failed) && (!full || full.failed) };
+    },
+    portrait: () => avatar,
+    dispose() {
+      disposed = true;
+      for (const { img } of [...cache.values(), ...thumbs.values(), { img: avatarImg }]) {
+        img.onload = img.onerror = null;
+        img.removeAttribute('src');
       }
-      stage.appendChild(img);
-    }
-    if (m.caption) stage.appendChild(el('div', { class: 'narr-show-cap', text: m.caption }));
+      cache.clear();
+      thumbs.clear();
+    },
   };
+}
 
-  /* ---------- источник времени ---------- */
+export function storyPlayer({ show, urls, author, albumId, design, onExpand, onTitle }) {
+  const stage = el('canvas', { class: 'narr-stage', role: 'img', 'aria-label': t('studio_preview') });
+  const screen = el('button', { type: 'button', class: 'studio-screen', onclick: clickScreen }, stage);
+  const note = el('div', { class: 'screen-notice', role: 'status', hidden: true });
+  const button = el('button', { class: 'player-toggle', type: 'button', onclick: toggle });
+  const time = el('span', { class: 'player-clock' });
+  const seek = el('input', {
+    type: 'range',
+    class: 'player-seek',
+    min: 0,
+    step: 0.01,
+    value: 0,
+    'aria-label': t('studio_seek'),
+    oninput: (e) => jump(Number(e.target.value)),
+  });
+  const larger = el(
+    'button',
+    {
+      type: 'button',
+      class: 'player-wide',
+      'aria-label': t('studio_expand'),
+      title: t('studio_expand'),
+      onclick: onExpand,
+    },
+    icon('expand', 22)
+  );
+  const caption = el('div', { class: 'studio-caption' });
+  const node = el(
+    'div',
+    { class: 'studio-player' },
+    el('div', { class: 'player-display' }, screen, note),
+    caption,
+    el('div', { class: 'player-controls' }, button, seek, time, larger)
+  );
   const audio = el('audio', { preload: 'auto' });
-  let seg = 0;                   // индекс текущего сегмента
-  let playing = false;
-  let silentBase = 0;            // накопленная тишина текущего сегмента, сек
-  let silentFrom = 0;            // performance.now() старта отсчёта тишины
-  let ended = false;
-
-  const localTime = () => {
-    const s = segments[seg];
-    if (s.track) return Math.min(audio.currentTime || 0, s.dur);
-    if (s.ownSound && stageVideo) return Math.min(stageVideo.currentTime || 0, s.dur);
-    return Math.min(silentBase + (playing ? (performance.now() - silentFrom) / 1000 : 0), s.dur);
-  };
-  const globalTime = () => starts[seg] + localTime();
-
-  // Протухшая R2-ссылка дорожки: ОДИН обработчик на весь показ, путь берётся
-  // из текущего сегмента (вешать attachMediaRefresh на каждый arm нельзя —
-  // обработчики копились бы и наперегонки переписывали src).
-  let lastResign = 0;
-  audio.addEventListener('error', async () => {
-    const s = segments[seg];
-    if (!s?.track || !s.trackPath) return;
-    const now = Date.now();
-    if (now - lastResign < 30000) return;
-    lastResign = now;
-    const fresh = await resignUrl(s.trackPath);
-    if (!fresh) return;
-    const pos = localTime();
-    s.track = fresh;
-    audio.src = fresh;
-    try { audio.currentTime = pos; } catch (_) { /* no-op */ }
-    if (playing) audio.play().catch(() => {});
-  });
-
-  // Длительности не было в базе — дотягиваем по метаданным текущей дорожки.
-  audio.addEventListener('durationchange', () => {
-    const s = segments[seg];
-    if (s?.track && s.durGuess && isFinite(audio.duration) && audio.duration > 0) {
-      s.dur = audio.duration;
-      s.durGuess = false;
-      recompute();
-    }
-  });
-
-  // Запуск источника текущего сегмента с локальной секунды lt.
-  const arm = (lt) => {
-    const s = segments[seg];
-    audio.pause();
-    drawFrame(seg, lt);
-    if (s.track) {
-      if (audio.src !== s.track) audio.src = s.track;
-      try { audio.currentTime = lt; } catch (_) { /* ниже дожмём после метаданных */ }
-      if (lt > 0 && audio.readyState < 1) {
-        audio.addEventListener('loadedmetadata', function once() {
-          audio.removeEventListener('loadedmetadata', once);
-          try { audio.currentTime = lt; } catch (_) { /* no-op */ }
-        });
-      }
-      if (playing) audio.play().catch(() => {});
-    } else if (s.ownSound && stageVideo) {
-      try { stageVideo.currentTime = lt; } catch (_) { /* no-op */ }
-      if (playing) {
-        stageVideo.play().catch(() => {
-          stageVideo.muted = true;                    // iOS: без жеста звук нельзя — играем немым
-          stageVideo.play().catch(() => {});
-        });
-      }
-    } else {
-      silentBase = lt;
-      silentFrom = performance.now();
-    }
-  };
-
-  const next = () => {
-    if (seg + 1 >= segments.length) { finish(); return; }
-    seg++;
-    arm(0);
-  };
-
-  /* ---------- прослушивание для статистики ---------- */
-  // Считаем РЕАЛЬНОЕ продвижение таймлайна: зависшая дорожка или отклонённый
-  // play() время не наматывают. Скачок seek ограничен капом за тик.
-  let playedMs = 0, lastG = 0, listenSent = false;
-  const countListen = () => {
-    if (listenSent || !albumId) return;
-    if (playedMs >= LISTEN_AT_MS) {
-      listenSent = true;
-      sb.rpc('stat_listen', { p_album: albumId, p_country: country(), p_lang: lang() })
-        .then(() => {}, () => {});   // supabase-js ленив: без then запрос не уйдёт
-    }
-  };
-
-  /* ---------- панель управления ---------- */
-  const fill = el('i');
-  const bar = el('div', { class: 'narr-show-bar' }, fill);
-  const timeCur = el('span', { class: 'narr-show-time', text: fmtDur(0) });
-  const timeTot = el('span', { class: 'narr-show-time', text: fmtDur(totalDur) });
-
-  const ticksAt = () => cueTicks || starts.slice(1);
-  const placeTicks = () => {
-    bar.querySelectorAll('b').forEach(b => b.remove());
-    if (!(totalDur > 0)) return;
-    ticksAt().forEach(at => {
-      const b = el('b');
-      b.style.left = `${Math.min(100, (at / totalDur) * 100)}%`;
-      bar.appendChild(b);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let renderer = null,
+    track = null,
+    playing = false,
+    ended = false,
+    disposed = false,
+    silent = false;
+  let pos = 0,
+    last = 0,
+    raf = 0,
+    redraw = 0,
+    paintAt = -1,
+    version = 0,
+    previous = -1;
+  let listened = 0,
+    reported = false,
+    playId = 0,
+    stalled = false;
+  const duration = () => show.duration + END;
+  const refresh = () => {
+    if (disposed || redraw) return;
+    redraw = requestAnimationFrame(() => {
+      redraw = 0;
+      paint(true);
     });
   };
-  placeTicks();
-
-  // Пересчёт после уточнения длительности сегмента по метаданным.
-  const recompute = () => {
-    starts = segStarts(segments);
-    totalDur = starts[starts.length - 1] + segments[segments.length - 1].dur;
-    timeTot.textContent = fmtDur(totalDur);
-    placeTicks();
+  const resources = pictures(show, urls, author, refresh);
+  const total = () => {
+    seek.max = duration();
   };
-
-  const pp = el('button', { class: 'narr-show-pp', 'aria-label': t('narr_listen') });
-  const paintPP = () => {
-    clear(pp);
-    if (!playing || ended) pp.appendChild(playTriangle(16));
-    else {
-      const s = el('span');
-      s.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" style="display:block"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-      pp.appendChild(s.firstElementChild);
+  total();
+  function build() {
+    const g = geometry(design.format);
+    node.classList.toggle('tall', g.tall);
+    if (stage.width !== g.w || stage.height !== g.h) {
+      stage.width = g.w;
+      stage.height = g.h;
+    }
+    renderer?.dispose();
+    renderer = makeRenderer(
+      stage,
+      { ...show, ...design, author, image: resources.image, portrait: resources.portrait, still: reduce },
+      makeCanvas
+    );
+    paint(true);
+  }
+  function configure(next) {
+    const token = ++version;
+    design = next;
+    build();
+    if (!document.fonts) return;
+    const [family, weight] = fontFor(design.locale, design.style);
+    Promise.all([
+      document.fonts.load(fontString(family, weight, 90), design.title || 'Aa'),
+      document.fonts.load(
+        '800 60px Manrope',
+        'albums.ink 0123456789 @' + (author?.username || '') + (design.custom_name || '')
+      ),
+    ])
+      .then(() => {
+        if (token === version && !disposed) build();
+      })
+      .catch(() => {});
+  }
+  function announce(text) {
+    if (note.textContent !== text) note.textContent = text;
+    note.hidden = !text;
+  }
+  function buttons() {
+    button.replaceChildren(playing ? icon('pause', 19) : playTriangle(19));
+    const label = t(playing ? 'voice_pause' : 'studio_play');
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    screen.setAttribute('aria-label', label + ' · ' + t('studio_preview'));
+    node.classList.toggle('playing', playing);
+  }
+  function paint(force = false) {
+    if (disposed || !renderer) return;
+    if (!force && Math.abs(paintAt - pos) < 1 / 30) return;
+    paintAt = pos;
+    const frame = atTime(show.times, show.duration, pos).current;
+    const credits = pos >= show.duration;
+    const i = credits ? -1 : frame;
+    const state = credits ? { ready: true } : resources.prepare(frame);
+    if (i !== previous || force) {
+      const m = show.photos[i];
+      stage.dataset.frame = credits ? 'end' : String(i);
+      stage.setAttribute(
+        'aria-label',
+        credits ? t('studio_credit') : m.caption || t('studio_frame', { n: i + 1, total: show.photos.length })
+      );
+      caption.textContent = (albumId && m?.caption) || '';
+      caption.hidden = !caption.textContent;
+      previous = i;
+    }
+    if (!stalled) announce(state.failed ? t('studio_no_image') : state.ready ? '' : t('studio_loading'));
+    renderer.draw(pos);
+    if (force && onTitle) onTitle(renderer.title, stage, renderer.g, credits);
+    seek.value = String(pos);
+    const label = clock(pos) + ' / ' + clock(duration());
+    if (time.textContent !== label) {
+      time.textContent = label;
+      seek.setAttribute('aria-valuetext', label);
+    }
+  }
+  function count(delta) {
+    if (!albumId || reported || silent || !track?.src) return;
+    listened += Math.max(0, Math.min(0.5, delta));
+    if (listened >= 5) {
+      reported = true;
+      sb.rpc('stat_listen', { p_album: albumId, p_country: country(), p_lang: lang() }).then(
+        () => {},
+        () => {}
+      );
+    }
+  }
+  function pause() {
+    playing = false;
+    ++playId;
+    audio.pause();
+    cancelAnimationFrame(raf);
+    buttons();
+  }
+  function fail() {
+    if (disposed) return;
+    pause();
+    stalled = true;
+    announce(t('studio_play_error'));
+  }
+  async function playAudio() {
+    const id = ++playId;
+    try {
+      await audio.play();
+    } catch (err) {
+      if (id !== playId || disposed || !playing || err.name === 'AbortError') return;
+      if (err.name === 'NotAllowedError' || !audio.error) fail();
+    }
+  }
+  function sync() {
+    ++playId;
+    audio.pause();
+    const idx = show.tracks.findIndex((s) => pos >= s.start && pos < s.start + s.duration);
+    track = show.tracks[idx] || null;
+    last = performance.now();
+    if (track?.src && !silent) {
+      if (audio.src !== track.src || audio.error) audio.src = track.src;
+      try {
+        audio.currentTime = Math.max(0, pos - track.start);
+      } catch {
+        /* start from metadata */
+      }
+      if (playing) playAudio();
+    }
+  }
+  function jump(seconds) {
+    pos = clamp(seconds, 0, duration());
+    ended = pos >= duration();
+    stalled = false;
+    if (ended) pause();
+    sync();
+    paint(true);
+  }
+  function advance() {
+    if (!track) return;
+    const i = show.tracks.indexOf(track);
+    jump(show.tracks[i + 1]?.start ?? show.duration);
+  }
+  function tick(now) {
+    if (!playing || disposed) return;
+    const before = pos;
+    if (track?.src && !silent) {
+      pos = track.start + Math.min(audio.currentTime, track.duration);
+      count(pos - before);
+      if (audio.ended || (!track.estimate && pos >= track.start + track.duration)) advance();
+    } else {
+      pos += Math.max(0, (now - last) / 1000);
+      if (track && pos >= track.start + track.duration) advance();
+    }
+    last = now;
+    if (pos >= duration()) {
+      pos = duration();
+      ended = true;
+      pause();
+      paint(true);
+      return;
+    }
+    paint();
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (disposed || playing) return;
+    if (ended) pos = 0;
+    ended = stalled = false;
+    playing = true;
+    sync();
+    // Unlock the single element on the first gesture, even if the first
+    // few frames are silent. Do not play the beginning of a later note.
+    if (!track?.src && !audio.src && !silent) {
+      const first = show.tracks.find((s) => s.src);
+      if (first) {
+        audio.src = first.src;
+        audio.muted = true;
+        audio
+          .play()
+          .then(() => {
+            if (!track?.src) audio.pause();
+            audio.muted = false;
+          })
+          .catch(() => {
+            audio.muted = false;
+          });
+      }
+    }
+    buttons();
+    paint(true);
+    raf = requestAnimationFrame(tick);
+  }
+  function toggle() {
+    playing ? pause() : play();
+  }
+  function clickScreen(e) {
+    const g = renderer.g,
+      r = stage.getBoundingClientRect();
+    const x = ((e.clientX - r.left) * g.w) / r.width,
+      y = ((e.clientY - r.top) * g.h) / r.height;
+    if (pos < show.duration && e.detail > 0) {
+      const slots = Math.min(g.slots, show.photos.length),
+        step = g.thumb + g.gap;
+      const start = (g.w - (slots * step - g.gap)) / 2;
+      if (Math.abs(y - g.cy) < g.thumb * 0.6 && x >= start && x <= g.w - start) {
+        const i = atTime(show.times, show.duration, pos).current;
+        const offset = clamp(i - Math.floor((slots - 1) / 2), 0, show.photos.length - slots);
+        jump(show.times[offset + Math.floor((x - start) / step)]);
+        return;
+      }
+      if (Math.abs(y - g.lineY) < 60) {
+        jump(clamp((x - g.lineX) / (g.w - 2 * g.lineX)) * show.duration);
+        return;
+      }
+    }
+    toggle();
+  }
+  audio.ondurationchange = () => {
+    if (
+      track?.src &&
+      audio.src === track.src &&
+      track.estimate &&
+      Number.isFinite(audio.duration) &&
+      audio.duration > 0
+    ) {
+      setDuration(show, track, audio.duration);
+      total();
+      build();
     }
   };
-
-  const pause = () => {
-    if (!playing) return;
-    silentBase = localTime();               // тишина: зафиксировать накопленное
-    playing = false;
-    audio.pause();
-    stageVideo?.pause?.();
-    paintPP();
+  audio.onended = () => {
+    if (playing && track?.src && !silent && audio.ended) advance();
   };
-  const resume = () => {
-    if (playing) return;
-    if (ended) { ended = false; seg = 0; shownKey = null; playing = true; arm(0); paintPP(); return; }
-    playing = true;
-    silentFrom = performance.now();
-    const s = segments[seg];
-    if (s.track) audio.play().catch(() => {});
-    else if (s.ownSound && stageVideo) stageVideo.play().catch(() => { stageVideo.muted = true; stageVideo.play().catch(() => {}); });
-    paintPP();
+  audio.onerror = async () => {
+    const s = track;
+    if (disposed || !s?.path || silent || !audio.error || audio.src !== s.src) return;
+    if (Date.now() - (s.retryAt || 0) < 30000) return fail();
+    s.retryAt = Date.now();
+    const url = await resignUrl(s.path).catch(() => null);
+    if (disposed || s !== track || silent) return;
+    if (!url) return fail();
+    s.src = url;
+    sync();
   };
-  pp.onclick = () => { playing ? pause() : resume(); };
-
-  const seek = (gt) => {
-    if (!(totalDur > 0)) return;
-    const target = Math.max(0, Math.min(totalDur - 0.01, gt));
-    let j = 0;
-    for (let k = 0; k < segments.length; k++) if (starts[k] <= target) j = k;
-    const wasPlaying = playing;
-    ended = false;
-    seg = j;
-    shownKey = null;
-    arm(target - starts[j]);
-    if (!wasPlaying) drawFrame(seg, target - starts[j]);
-    lastG = globalTime();
-    paintPP();
-    paint();
+  const hide = () => {
+    if (document.hidden) pause();
   };
-  bar.onclick = (e) => {
-    const r = bar.getBoundingClientRect();
-    seek(((e.clientX - r.left) / r.width) * totalDur);
-  };
-
-  const finish = () => {
-    ended = true;
-    playing = false;
-    audio.pause();
-    stageVideo?.pause?.();
-    paintPP();
-  };
-
-  const paint = () => {
-    if (!(totalDur > 0)) return;
-    const gt = Math.min(globalTime(), totalDur);
-    fill.style.width = `${Math.min(100, (gt / totalDur) * 100)}%`;
-    timeCur.textContent = fmtDur(gt);
-    drawFrame(seg, localTime());
-  };
-
-  /* ---------- часы плеера ---------- */
-  // Один интервал ведёт всё: кадры, полосу, границы сегментов и счёт
-  // прослушивания. 100 мс достаточно и для галерей, и для меток рассказа.
-  const timer = setInterval(() => {
-    if (!playing || ended) { lastG = globalTime(); return; }
-    const g = globalTime();
-    if (g > lastG) playedMs += Math.min((g - lastG) * 1000, 500);
-    lastG = g;
-    countListen();
-
-    const s = segments[seg];
-    const lt = localTime();
-    // конец сегмента: у дорожки чуть раньше, чтобы не ждать зависший ended;
-    // сегмент с недотянутой длительностью (durGuess) закрывает только onended
-    if (!s.durGuess && lt >= s.dur - 0.05) { next(); paint(); return; }
-    paint();
-  }, 100);
-  audio.onended = () => { if (playing && segments[seg]?.track) { next(); paint(); } };
-
-  /* ---------- оверлей ---------- */
-  const overlay = el('div', { class: 'narr-show' },
-    el('button', { class: 'narr-show-x', 'aria-label': t('cancel'), onclick: () => close(), text: '✕' }),
-    stage,
-    el('div', { class: 'narr-show-ctl' }, pp, timeCur, bar, timeTot));
-
-  function key(e) {
-    if (e.key === 'Escape') close();
-    if (e.key === ' ') { e.preventDefault(); playing ? pause() : resume(); }
+  document.addEventListener('visibilitychange', hide);
+  window.addEventListener('pagehide', pause);
+  function dispose() {
+    disposed = true;
+    pause();
+    cancelAnimationFrame(redraw);
+    document.removeEventListener('visibilitychange', hide);
+    window.removeEventListener('pagehide', pause);
+    audio.onerror = audio.ondurationchange = audio.onended = null;
+    audio.removeAttribute('src');
+    audio.load();
+    resources.dispose();
+    renderer?.dispose();
+    stage.width = stage.height = 1;
   }
-  function close() {
-    clearInterval(timer);
-    playing = false;
-    audio.pause();
-    audio.onended = null;
-    stageVideo?.pause?.();
-    document.removeEventListener('keydown', key);
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    overlay.remove();
-  }
-
-  document.addEventListener('keydown', key);
-  document.body.appendChild(overlay);
-  if (overlay.requestFullscreen) overlay.requestFullscreen().catch(() => {});
-
-  // iOS: разблокировать <audio> первым жестом, даже если история начинается
-  // с тишины — иначе play() следующих дорожек будет отклонён без жеста.
-  const firstTrack = segments.find(s => s.track);
-  if (firstTrack && !segments[0].track) {
-    audio.src = firstTrack.track;
-    audio.play().then(() => { if (!segments[seg]?.track) audio.pause(); }).catch(() => {});
-  }
-
-  playing = true;
-  arm(0);
-  paintPP();
-  paint();
+  buttons();
+  configure(design);
+  return {
+    node,
+    play,
+    toggle,
+    pause,
+    jump,
+    dispose,
+    configure,
+    get position() {
+      return pos;
+    },
+    ending: () => {
+      jump(show.duration);
+      play();
+    },
+    mute(value) {
+      silent = value;
+      stalled = false;
+      sync();
+      paint(true);
+    },
+    next(step) {
+      const i = atTime(show.times, show.duration, pos).current;
+      jump(show.times[clamp(i + step, 0, show.times.length - 1)]);
+    },
+  };
 }

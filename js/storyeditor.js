@@ -423,7 +423,9 @@ export function createStoryEditor(host, ctx) {
         draw();
       }),
       ...arrows(idx, total),
-      m.kind !== 'audio' ? voiceButton({ kind: 'item', it }) : null,
+      m.kind === 'photo' && ctx.onPhotoVoice ? el('button', { class:'mini', onclick:()=>ctx.onPhotoVoice(it) },
+        icon('mic',15), t(it.voice_media_id ? 'voice_note':'voice_add'))
+        : m.kind !== 'audio' ? voiceButton({ kind: 'item', it }) : null,
       m.kind === 'photo' ? el('button', {
         class: 'mini' + (album?.cover_media_id === m.id ? ' on' : ''),
         style: album?.cover_media_id === m.id ? 'border-color:var(--accent);color:var(--accent)' : null,

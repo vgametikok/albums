@@ -203,7 +203,7 @@ function openComposer() {
     });
 
     const input = el('input', {
-      type: 'file', multiple: 'multiple', class: 'hide', accept: 'image/*,.heic,.heif,video/*',
+      type: 'file', multiple: 'multiple', class: 'hide', accept: 'image/*,video/*',
       onchange: (e) => { addFiles([...e.currentTarget.files]); e.currentTarget.value = ''; },
     });
     const drop = el('div', { class: 'drop', style: 'padding:26px', onclick: () => input.click() },

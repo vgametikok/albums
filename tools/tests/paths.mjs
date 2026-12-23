@@ -217,6 +217,7 @@ await runSuite(async check => {
       rpc:{get_album:makeAlbum(isOwner,'Monkey Island Hiking'),narration_get}}, async ({p,go})=>{
       await go('/album.html?id='+id);
       await p.waitForSelector('.album-hero .narr-play');
+      assert.equal(await p.locator('.album-actions .btn-primary').count(),0);
       assert.equal(await p.locator('.album-edit').count(),isOwner?1:0);
       assert.equal(await p.locator('.album-actions [aria-pressed]').count(),isOwner?0:2);
       if (isOwner) await p.click('.album-more summary');
@@ -277,6 +278,7 @@ await runSuite(async check => {
       await p.waitForFunction(()=>document.querySelectorAll('#quick-preview .quick-thumb').length===2 &&
         document.querySelector('#finish-album:not(:disabled)'));
       await p.click('#voice-tools button');
+      await p.click('.take-whole');
       const record = p.locator('.narr-editor .rowx button').first();
       const save = p.locator('.narr-editor .btn-primary');
       await record.waitFor();

@@ -1,3 +1,4 @@
+import { sb, currentUser } from './sb.js?v=ink261221c';
 import { initI18n, t } from './i18n.js?v=ink261221c';
 import { mountHeader, el, icon } from './ui.js?v=ink261221c';
 import { formatUsd } from './money.js?v=ink261221c';
@@ -60,8 +61,19 @@ async function main() {
   document.querySelectorAll('[data-i18n-aria]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.i18nAria)));
   const guides=document.querySelector('footer a[href="/guides/"]');
   if (guides && lang!=='en') guides.href='/'+lang+'/guides/';
-  void mountHeader(hub?'hub':'personal',{quiet:true});
+  void mountHeader(hub?'hub':'personal',{quiet:true}).then(resumeDraft);
   if (!hub) voiceTrial();
+}
+
+async function resumeDraft(me) {
+  if (!me?.id) return;
+  const {data}=await sb.from('albums').select('id').eq('author_id',me.id)
+    .eq('is_event',false).is('event_source_id',null).is('published_at',null)
+    .order('updated_at',{ascending:false}).limit(1);
+  if (!data?.length || me.id!==currentUser()?.id) return;
+  const link=el('a',{class:'path-resume',href:'/editor.html?id='+encodeURIComponent(data[0].id)},
+    icon('edit',18),t('draft_resume'),icon('chevR',17));
+  document.querySelector(hub?'.switchboard h1':'.voice-intro h1')?.before(link);
 }
 
 // Sample slideshow with a short, browser-only recording. No speech services,

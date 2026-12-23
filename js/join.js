@@ -188,7 +188,7 @@ async function render() {
   }
 
   const fileInput = el('input', {
-    type: 'file', multiple: 'multiple', class: 'hide', accept: 'image/*,.heic,.heif,video/*',
+    type: 'file', multiple: 'multiple', class: 'hide', accept: 'image/*,video/*',
     onchange: (e) => { addFiles([...e.currentTarget.files]); e.currentTarget.value = ''; },
   });
   const drop = el('button', {
