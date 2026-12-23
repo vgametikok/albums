@@ -26,6 +26,10 @@
 <!-- /seo -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://t.me https://*.telesco.pe https://rizveurkjpcwrmbtoawj.supabase.co https://lh3.googleusercontent.com https://avatars.yandex.net https://96b91534a2f6087bc76e5a279febc1a8.r2.cloudflarestorage.com; media-src 'self' blob: https://rizveurkjpcwrmbtoawj.supabase.co https://96b91534a2f6087bc76e5a279febc1a8.r2.cloudflarestorage.com; connect-src 'self' https://rizveurkjpcwrmbtoawj.supabase.co https://96b91534a2f6087bc76e5a279febc1a8.r2.cloudflarestorage.com https://cloudflareinsights.com; frame-src https://oauth.telegram.org; object-src 'none'; form-action 'self'; base-uri 'none'">
 <link rel="modulepreload" href="/js/album-entry.js?v=ink261223e">
+<noscript><style>
+  #album-boot, #shell:empty { display:none }
+  #album-boot + #app > article.ssr { display:block }
+</style></noscript>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link href="css/base.css?v=ink261223e" rel="stylesheet">
 <link rel="stylesheet" href="/assets/fonts/stories.css?v=ink261223e">
@@ -33,9 +37,12 @@
 <link rel="stylesheet" href="/css/album-entry.css?v=ink261223e">
 <link rel="stylesheet" href="/css/navigation.css?v=ink261223e">
 </head>
-<body>
+<body class="album-presenting">
 <div class="wrap">
   <div id="shell"></div>
+  <div id="album-boot" class="album-entry album-loading" role="status">
+    <img src="/icon.svg" alt="" width="40" height="40">
+  </div>
   <main id="app"></main>
 </div>
 <script type="module" src="js/album.js?v=ink261223e"></script>

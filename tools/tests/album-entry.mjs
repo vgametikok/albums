@@ -1,5 +1,6 @@
 // Public album playback, backed entirely by the local fixture and a short PCM tone.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { runSuite, photo, file } from './browser-env.mjs';
 
@@ -296,6 +297,59 @@ await runSuite(async (check) => {
       }
     );
   }
+  await check(
+    'public sharing card never flashes before the player and remains available without JavaScript',
+    options({ width: 390, touch: true }),
+    async (ctx) => {
+      const { p, origin } = ctx;
+      // Match worker/edge.js, which inserts the public card into an empty main
+      // before the browser can evaluate album.js or load a signed photo.
+      const template = await readFile(file('../../album.html'), 'utf8');
+      const html = template.replace(
+        /<main id="app">\s*<\/main>/,
+        '<main id="app"><article class="ssr"><h1>Public title</h1><p><img src="/img/demo/guest-photos.webp" alt="Cover"></p></article></main>'
+      );
+      assert.notEqual(html, template);
+      const serve = (route) => route.fulfill({ body: html, contentType: 'text/html' });
+      await p.route('**/album.html?*', serve);
+      let release;
+      const waiting = new Promise((resolve) => {
+        release = resolve;
+      });
+      await p.route('**/js/album.js?*', async (route) => {
+        await waiting;
+        return route.fallback();
+      });
+      const opening = open(ctx);
+      let box;
+      try {
+        await p.waitForSelector('#app .ssr img', { state: 'attached' });
+        await p.waitForSelector('#album-boot:visible');
+        assert.equal(await p.isVisible('#app .ssr'), false);
+        box = await p.locator('#album-boot').boundingBox();
+      } finally {
+        release();
+      }
+      await opening;
+      await moving(p);
+      assert.deepEqual(await p.locator('.deck-viewer').boundingBox(), box);
+      assert.equal(await p.locator('.ssr,.album-loading,.album-photo').count(), 0);
+
+      const plain = await p.context().browser().newPage({ javaScriptEnabled: false });
+      try {
+        await plain.route('**/*', (route) =>
+          new URL(route.request().url()).origin === origin ? route.continue() : route.abort()
+        );
+        await plain.route('**/album.html?*', serve);
+        await plain.goto(origin + '/album.html?id=' + id);
+        assert.equal(await plain.isVisible('#album-boot'), false);
+        assert.equal(await plain.isVisible('#app .ssr img'), true);
+        assert.equal(await plain.innerText('#app h1'), 'Public title');
+      } finally {
+        await plain.close();
+      }
+    }
+  );
   await check(
     'while access is checked the loading block matches the phone player and exposes no media',
     options({ width: 360, voice: null, touch: true }),

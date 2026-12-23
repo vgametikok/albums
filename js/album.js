@@ -18,14 +18,20 @@ const app = $('#app');
 const id = new URLSearchParams(location.search).get('id');
 
 (async function main() {
-  await mountShell('album');
-  if (!id) { app.appendChild(emptyState(t('album_no_id'), t('album_no_id_text'))); return; }
-
-  // Reserve the area right under the header before the first network round trip.
+  // The edge may have inserted the public sharing card in #app. Replace
+  // it before waiting for the session or the first album request.
+  const loading = el('span');
+  const boot = $('#album-boot') || el('div', { class: 'album-entry album-loading', role: 'status' });
+  boot.append(loading);
+  app.replaceChildren(boot);
   document.body.classList.add('album-presenting');
-  const loading = el('span', { text: t('loading') });
-  app.append(el('div', { class: 'album-entry album-loading', role: 'status' },
-    el('img', { src: '/icon.svg', alt: '' }), loading));
+  await mountShell('album');
+  if (!id) {
+    document.body.classList.remove('album-presenting');
+    clear(app).append(emptyState(t('album_no_id'), t('album_no_id_text')));
+    return;
+  }
+  loading.textContent = t('loading');
   const { data, error } = await sb.rpc('get_album', { p_id: id });
   if (!data || error) {
     document.body.classList.remove('album-presenting');
