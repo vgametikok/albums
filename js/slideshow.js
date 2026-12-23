@@ -1,11 +1,11 @@
 // One composition and playback path for the editor and the viewer. Never
 // accept a handle or a portrait from a form field, query string or post.
-import { sb, currentProfile, currentUser } from './sb.js?v=ink261221c';
-import { currentLang, el, icon, signUrls, t, avatarImg, dur, playTriangle, toast } from './ui.js?v=ink261221c';
-import { storyPlayer, makeCanvas } from './storyplayer.js?v=ink261221c';
-import { slidesFor } from './story-timing.js?v=ink261221c';
-import { COLORS, designFrom, fontFor, validCredit } from './story-layout.js?v=ink261221c';
-import { paper } from './story-draw.js?v=ink261221c';
+import { sb, currentProfile, currentUser } from './sb.js?v=ink261223a';
+import { currentLang, el, icon, signUrls, t, avatarImg, dur, playTriangle, toast } from './ui.js?v=ink261223a';
+import { storyPlayer, makeCanvas } from './storyplayer.js?v=ink261223a';
+import { slidesFor } from './story-timing.js?v=ink261223a';
+import { COLORS, designFrom, fontFor, validCredit } from './story-layout.js?v=ink261223a';
+import { paper } from './story-draw.js?v=ink261223a';
 
 const readDesign = (id) => sb.rpc('album_story_design_get', { p_album: id });
 const readAudio = (id) => sb.rpc('narration_get', { p_album: id });

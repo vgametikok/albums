@@ -1,10 +1,10 @@
 // Панель модерации. Отдельная страница, вход по паролю (проверяется в edge-функции
 // mod-api). Пользовательская авторизация Albums тут ни при чём — у модератора своя.
 // Токен сессии живёт в sessionStorage: закрыл вкладку — вышел.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=ink261221c';
-import { el, clear, icon, toast, composition, avatarImg, timeAgo } from './ui.js?v=ink261221c';
-import { renderStory, audioRow } from './albumview.js?v=ink261221c';
-import { initI18n, t } from './i18n.js?v=ink261221c';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=ink261223a';
+import { el, clear, icon, toast, composition, avatarImg, timeAgo } from './ui.js?v=ink261223a';
+import { renderStory, audioRow } from './albumview.js?v=ink261223a';
+import { initI18n, t } from './i18n.js?v=ink261223a';
 
 const API = `${SUPABASE_URL}/functions/v1/mod-api`;
 const app = document.getElementById('app');

@@ -1,14 +1,14 @@
 // Общие UI-помощники: безопасный DOM, шапка, подписанные URL, карточки, модалки.
-import { authReturnUrl } from './auth-return.js?v=ink261221c';
+import { authReturnUrl } from './auth-return.js?v=ink261223a';
 import {
   sb, ready, currentUser, currentProfile, isAuthed, isGuest, signIn, signOut,
   takeAuthError, TG_CALLBACK,
-} from './sb.js?v=ink261221c';
-import { SUPABASE_URL, SUPABASE_KEY, TELEGRAM_BOT, BLOG_URL } from './config.js?v=ink261221c';
+} from './sb.js?v=ink261223a';
+import { SUPABASE_URL, SUPABASE_KEY, TELEGRAM_BOT, BLOG_URL } from './config.js?v=ink261223a';
 import {
   t, initI18n, fmtNumber, fmtTimeAgo, composition, catLabel,
   LANGS, currentLang, setLang, publicPath,
-} from './i18n.js?v=ink261221c';
+} from './i18n.js?v=ink261223a';
 
 // Форматирование и склонения живут в i18n, но исторически импортируются отсюда.
 export { t, composition, catLabel, LANGS, currentLang, setLang };
@@ -426,7 +426,7 @@ export async function mountHeader(active, opts = {}) {
     if (!focused && !opts.quiet) {
       const bell = el('span', {class:'ink-bell'});
       actions.append(bell);
-      import('./notifications.js?v=ink261221c').then(({notifButton})=>{
+      import('./notifications.js?v=ink261223a').then(({notifButton})=>{
         if (bell.isConnected) bell.append(notifButton());
       }).catch(()=>bell.remove());
     }

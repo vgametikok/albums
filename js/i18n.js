@@ -8,8 +8,8 @@
 // Даты и числа не переводим вручную: Intl.RelativeTimeFormat и NumberFormat
 // сами дают «3 дня назад», «3 days ago», «3日前» и 24K / 2.4万.
 
-import EN from './i18n/en.js?v=ink261221c';
-import { captureFirstTouch } from './first-touch.js?v=ink261221c'; // сам вызывает capture при загрузке; импорт — чтобы запускалось на всех страницах
+import EN from './i18n/en.js?v=ink261223a';
+import { captureFirstTouch } from './first-touch.js?v=ink261223a'; // сам вызывает capture при загрузке; импорт — чтобы запускалось на всех страницах
 void captureFirstTouch;
 
 export const LANGS = {
@@ -111,7 +111,7 @@ async function doInit() {
   lang = detect();
   if (lang !== 'en') {
     try {
-      const mod = await import(`./i18n/${lang}.js?v=ink261221c`);
+      const mod = await import(`./i18n/${lang}.js?v=ink261223a`);
       dict = { ...EN, ...(mod.default || {}) };   // недостающие ключи падают в английский
     } catch (_) {
       lang = 'en'; dict = EN;

@@ -1,12 +1,12 @@
 // Инста-лента: пост = фото/видео или карусель; композер + комментарии в модалке.
-import { sb, currentUser, isAuthed } from './sb.js?v=ink261221c';
-import { LIMITS } from './config.js?v=ink261221c';
+import { sb, currentUser, isAuthed } from './sb.js?v=ink261223a';
+import { LIMITS } from './config.js?v=ink261223a';
 import {
   el, $, clear, mountShell, signUrls, avatarImg, timeAgo, fmtCount, icon,
   toast, needAuth, emptyState, modal, t, thumbEl, proSet,
-} from './ui.js?v=ink261221c';
-import { uploadMedia, kindOf } from './upload.js?v=ink261221c';
-import { mountComments } from './comments.js?v=ink261221c';
+} from './ui.js?v=ink261223a';
+import { uploadMedia, kindOf } from './upload.js?v=ink261223a';
+import { mountComments } from './comments.js?v=ink261223a';
 
 const app = $('#app');
 const PAGE = 8;

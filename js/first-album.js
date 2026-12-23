@@ -1,7 +1,7 @@
-import { publicPath } from './i18n.js?v=ink261221c';
-import { signIn } from './sb.js?v=ink261221c';
-import { TELEGRAM_BOT } from './config.js?v=ink261221c';
-import { el, icon, t, telegramButton } from './ui.js?v=ink261221c';
+import { publicPath } from './i18n.js?v=ink261223a';
+import { signIn } from './sb.js?v=ink261223a';
+import { TELEGRAM_BOT } from './config.js?v=ink261223a';
+import { el, icon, t, telegramButton } from './ui.js?v=ink261223a';
 
 export function steps() {
   return el('ol', { class: 'create-steps' },

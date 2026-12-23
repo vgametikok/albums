@@ -3,7 +3,7 @@
 //
 // Оставляем всю коррекцию H на блики и повреждения при печати. Наложение
 // плашки в центре мешало сканировать часть кодов в зависимости от ссылки.
-import qrcode from './vendor/qrcode.js?v=ink261221c';
+import qrcode from './vendor/qrcode.js?v=ink261223a';
 
 const NS = 'http://www.w3.org/2000/svg';
 

@@ -8,10 +8,10 @@
 //
 // QR всегда тёмный на белой карточке с полем 4 модуля и коррекцией H — какие
 // бы цвета ни выбрал хозяин, код остаётся контрастным и читается.
-import { sb } from './sb.js?v=ink261221c';
-import { el, clear, toast, t, modal, signUrls, freshSignedUrl } from './ui.js?v=ink261221c';
-import { qrSvg } from './qr.js?v=ink261221c';
-import { uploadMedia } from './upload.js?v=ink261221c';
+import { sb } from './sb.js?v=ink261223a';
+import { el, clear, toast, t, modal, signUrls, freshSignedUrl } from './ui.js?v=ink261223a';
+import { qrSvg } from './qr.js?v=ink261223a';
+import { uploadMedia } from './upload.js?v=ink261223a';
 
 const MM = 96 / 25.4;
 // Табличка — ровно лист A4 в CSS-пикселях: фон дизайна печатается в край
@@ -809,7 +809,7 @@ export async function exportSign(cfgIn, info, fmt) {
     }
     // Embed the selected typeface when available, with system fonts offline.
     const cssText = await signFontCss(sign);
-    const { domToCanvas } = await import('./vendor/modern-screenshot.js?v=ink261221c');
+    const { domToCanvas } = await import('./vendor/modern-screenshot.js?v=ink261223a');
     const scale = 3508 / Math.max(W, H); // floor(short side × scale) = 2480
     const canvas = await domToCanvas(sign, {
       width: W, height: H, scale, backgroundColor: (cfg.colors || DESIGNS[cfg.design]).bg,

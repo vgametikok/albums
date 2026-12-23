@@ -1,11 +1,11 @@
 // Редактор альбома: медиа, главы, обложка, видимость (включая «друзьям кроме…»).
-import { sb, currentUser, isAuthed, isGuest } from './sb.js?v=ink261221c';
-import { signInPanel } from './first-album.js?v=ink261221c';
-import { CATEGORIES } from './config.js?v=ink261221c';
-import { el, $, clear, mountShell, toast, icon, emptyState, avatarImg, t, modal, playTriangle } from './ui.js?v=ink261221c';
-import { albumUploads } from './album-uploads.js?v=ink261221c';
-import { backfillPoster } from './upload.js?v=ink261221c';
-import { createStoryEditor, storySettingsBox } from './storyeditor.js?v=ink261221c';
+import { sb, currentUser, isAuthed, isGuest } from './sb.js?v=ink261223a';
+import { signInPanel } from './first-album.js?v=ink261223a';
+import { CATEGORIES } from './config.js?v=ink261223a';
+import { el, $, clear, mountShell, toast, icon, emptyState, avatarImg, t, modal, playTriangle } from './ui.js?v=ink261223a';
+import { albumUploads } from './album-uploads.js?v=ink261223a';
+import { backfillPoster } from './upload.js?v=ink261223a';
+import { createStoryEditor, storySettingsBox } from './storyeditor.js?v=ink261223a';
 
 // Колонки album_media: media — сам файл, voice — голосовая заметка кадра.
 // Сами поля строки — звёздочкой: так приходит и mod_hold (058: кадр ждёт
@@ -242,7 +242,7 @@ const studioContext = () => ({
 async function openVoice(itemId) {
   if (busy || saving || !isOwner) return;
   try {
-    const { composeVoice } = await import('./photo-voice.js?v=ink261221c');
+    const { composeVoice } = await import('./photo-voice.js?v=ink261223a');
     if (!busy && !saving) composeVoice(studioContext(),itemId);
   } catch { toast(t('editor_retry')); }
 }
@@ -250,7 +250,7 @@ async function openVoice(itemId) {
 async function openPreview(mode) {
   if (busy || saving || !isOwner) return;
   try {
-    const { editSlideshow } = await import('./slideshow.js?v=ink261221c');
+    const { editSlideshow } = await import('./slideshow.js?v=ink261223a');
     if (!busy && !saving) await editSlideshow(studioContext(),mode);
   } catch { toast(t('editor_retry')); }
 }
@@ -365,7 +365,7 @@ function render() {
       am_id: it.id, id: it.media?.id, kind: it.media?.kind,
       path: it.media?.storage_path, thumb: it.media?.thumb_path, caption: it.caption,
     }));
-    const { openNarrationEditor } = await import('./narration.js?v=ink261221c');
+    const { openNarrationEditor } = await import('./narration.js?v=ink261223a');
     openNarrationEditor(albumId, media, () => openPreview('narration'));
   }
   wholeStory = openStory;
