@@ -1,4 +1,4 @@
-Đăng ngày 29/08/2026 · Có hiệu lực từ 01/10/2026 · Cập nhật 21/12/2026|Bản đầy đủ bằng tiếng Anh
+Đăng ngày 29/08/2026 · Có hiệu lực từ 01/10/2026 · Cập nhật 21/12/2026|Bản đầy đủ bằng tiếng Anh|Đăng ngày 29/08/2026 · Có hiệu lực từ 01/10/2026 · Cập nhật 29/12/2026
 # Điều khoản sử dụng
 Khi sử dụng album cá nhân, lời kể, cộng đồng hay album QR của Albums.ink, bạn đồng ý với các điều khoản của đơn vị vận hành Vladislav Poklontsev. Nếu không đồng ý, vui lòng không sử dụng dịch vụ.
 ## Tài khoản và khách mời
@@ -6,7 +6,7 @@ Bạn phải từ 13 tuổi hoặc đủ tuổi tối thiểu cao hơn theo lu�
 Khách gửi ảnh và video trên trình duyệt mà không cần đăng ký. Ai có liên kết hoặc mã QR hợp lệ đều vào được. Chỉ gửi mã cho khách mời. Khi đổi mã, hãy thay cả bản in. Người đã tham gia vẫn có quyền truy cập.
 ## Nội dung và an toàn
 Bạn giữ quyền đối với ảnh, video, âm thanh và bài viết của mình, kể cả khi là khách. Chỉ chia sẻ nội dung bạn có quyền sử dụng và xin phép người trong ảnh khi pháp luật yêu cầu. Bạn cấp cho chúng tôi quyền không độc quyền trên toàn thế giới để lưu trữ, xử lý và hiển thị nội dung cho đối tượng đã chọn nhằm vận hành dịch vụ. Quyền này kết thúc khi xoá nội dung hoặc tài khoản, trừ bản sao lưu và nghĩa vụ pháp lý.
-Bản nháp cá nhân ban đầu chỉ mình bạn xem được. Bạn có thể mời đồng tác giả, chia sẻ với bạn bè hoặc công khai. Nội dung công khai có thể xuất hiện trên bảng tin và công cụ tìm kiếm. Người tổ chức được xem, quản lý và tải tệp khách gửi. Người nhận có thể giữ bản đã tải.
+Bản nháp cá nhân ban đầu chỉ mình bạn xem được. Khi đăng, mục “Công khai” được chọn sẵn. Bạn có thể đổi trước khi xác nhận. Bạn có thể mời đồng tác giả, chia sẻ với bạn bè hoặc công khai. Nội dung công khai có thể xuất hiện trên bảng tin và công cụ tìm kiếm. Người tổ chức được xem, quản lý và tải tệp khách gửi. Người nhận có thể giữ bản đã tải.
 Cấm nội dung trái pháp luật, gây nguy hiểm hoặc tình dục hoá trẻ em, khiêu dâm, xâm phạm quyền, quấy rối, đe doạ, kích động thù hận hay bạo lực, giả mạo, lừa đảo, thư rác, mã độc và hành vi dò tìm lỗ hổng hay phá dịch vụ. Chúng tôi gỡ và báo cơ quan chức năng về nội dung gây hại cho trẻ em. Bạn có thể báo cáo vi phạm. Chúng tôi có thể ẩn, xoá, hạn chế tính năng hoặc khoá tài khoản.
 ## Phí và lưu trữ
 Album cá nhân miễn phí trong hạn mức. Pro có giá 9,99 USD mỗi tháng và tự gia hạn đến khi huỷ. Bạn có thể huỷ bất cứ lúc nào và dùng đến hết kỳ đã trả. Nếu vượt hạn mức miễn phí, bạn có thể phải tạm dừng tải lên. Các tệp đã có vẫn được giữ.
@@ -22,11 +22,12 @@ Bạn có thể yêu cầu xoá tài khoản bất cứ lúc nào. Vi phạm ho�
 Vladislav Poklontsev vận hành Albums.ink và kiểm soát dữ liệu. Liên hệ support@albums.ink để hỏi về dữ liệu và quyền của bạn.
 ## Dữ liệu và mục đích
 Khi đăng nhập, chúng tôi có thể nhận mã định danh, tên, ảnh đại diện và email. Email dùng để đăng nhập và nhận thư dịch vụ. Tên, tên người dùng, ảnh và tiểu sử có thể công khai. Khách chưa đăng nhập dùng phiên ẩn danh.
+Chúng tôi có thể gửi một lời nhắc về bản nháp, album đã đăng giới hạn người xem hoặc album công khai. Trạng thái được kiểm tra khoảng 24 giờ sau khi tạo hoặc đăng. Các album đã có có thể được nhắc một lần. Bạn có thể tắt lời nhắc bằng liên kết trong mỗi email. Bạn vẫn nhận được thông báo quan trọng về tài khoản.
 Chúng tôi lưu tệp, lời kể, nội dung, bình luận, quyền truy cập, bạn bè, lượt xem, thích và lưu để cung cấp dịch vụ, kiểm duyệt và gợi ý. Năm sinh và giới tính là tuỳ chọn, có thể xoá và chỉ dùng cho thống kê tổng hợp.
 Số lần hiển thị, lượt truy cập, thời gian xem, nguồn nội bộ, ngôn ngữ và quốc gia ước tính theo múi giờ được thống kê không kèm IP. Tác giả xem số liệu tổng hợp. Nhà cung cấp có thể xử lý IP, thiết bị và thời gian để phân phối và bảo vệ dịch vụ.
 ## Tệp và quyền xem
 Ảnh và bản ghi thử trong bản mẫu ở lại trình duyệt. Tệp trong album thật được tải lên dịch vụ. Chúng tôi có thể đọc thời điểm chụp để sắp xếp. Mã hoá lại thường xoá EXIF và GPS. Cạnh dài tối đa là 2.048 pixel với gói miễn phí và 3.840 với Pro hoặc sự kiện. GIF và video có thể giữ siêu dữ liệu. Hãy xoá thông tin nhạy cảm trước khi chia sẻ.
-Kho lưu trữ riêng kiểm tra quyền và cấp liên kết ký tạm thời. Chỉ tác giả xem bản nháp riêng. Bạn có thể mở cho đồng tác giả hoặc bạn bè có ngoại lệ. Người tổ chức xem và tải tệp của khách. Ai có liên kết hợp lệ đều vào được. Đổi mã không loại bỏ khách cũ. Nội dung công khai có thể có trong tìm kiếm, bản xem trước hoặc bộ nhớ đệm. Người nhận có thể giữ bản sao.
+Kho lưu trữ riêng kiểm tra quyền và cấp liên kết ký tạm thời. Chỉ tác giả xem bản nháp riêng. Khi đăng, mục “Công khai” được chọn sẵn. Bạn có thể đổi trước khi xác nhận. Bạn có thể mở cho đồng tác giả hoặc bạn bè có ngoại lệ. Người tổ chức xem và tải tệp của khách. Ai có liên kết hợp lệ đều vào được. Đổi mã không loại bỏ khách cũ. Nội dung công khai có thể có trong tìm kiếm, bản xem trước hoặc bộ nhớ đệm. Người nhận có thể giữ bản sao.
 ## Đối tác và cơ sở xử lý
 Supabase cung cấp xác thực, cơ sở dữ liệu và hàm máy chủ. Cloudflare bảo vệ, phân phối và lưu tệp trên R2. GitHub Pages lưu trang web. Google và Telegram hỗ trợ đăng nhập. Tiện ích Telegram có thể kết nối khi hiển thị. Các nhà cung cấp như Resend gửi thư dịch vụ.
 PayPal xử lý thanh toán theo chính sách riêng. Chúng tôi nhận mã giao dịch hoặc đăng ký, số tiền và trạng thái để cấp quyền, hỗ trợ và hoàn tiền. Chúng tôi không nhận toàn bộ số thẻ, không bán dữ liệu cá nhân và không chia sẻ email, tệp hay album riêng cho nhà quảng cáo.

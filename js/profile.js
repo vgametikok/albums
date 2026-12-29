@@ -1,12 +1,12 @@
 // Профиль: шапка, дружба, редактирование своего профиля, сетка альбомов.
-import { sb, currentProfile, signOut } from './sb.js?v=ink261223f';
-import { CATEGORIES } from './config.js?v=ink261223f';
+import { sb, currentProfile, signOut } from './sb.js?v=ink261229a';
+import { CATEGORIES } from './config.js?v=ink261229a';
 import {
   el, $, clear, mountShell, signUrls, albumCard, avatarImg, fmtCount, icon,
   toast, needAuth, emptyState, modal, skeletonGrid, composition, t, catLabel, moreButton, proSet,
-} from './ui.js?v=ink261223f';
-import { uploadAvatar } from './upload.js?v=ink261223f';
-import { trackButton } from './stats.js?v=ink261223f';
+} from './ui.js?v=ink261229a';
+import { uploadAvatar } from './upload.js?v=ink261229a';
+import { trackButton } from './stats.js?v=ink261229a';
 
 const app = $('#app');
 let username = new URLSearchParams(location.search).get('u');

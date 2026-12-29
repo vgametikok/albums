@@ -1,11 +1,11 @@
 // A shared timeline for the canvas preview and the album player. Drive
 // narrated segments from one Audio element; muted playback never calls play()
 // on that element or counts towards listening statistics.
-import { sb } from './sb.js?v=ink261223f';
-import { el, resignUrl } from './ui.js?v=ink261223f';
-import { country, lang } from './stats.js?v=ink261223f';
-import { END, atTime, clamp } from './story-layout.js?v=ink261223f';
-import { setDuration } from './story-timing.js?v=ink261223f';
+import { sb } from './sb.js?v=ink261229a';
+import { el, resignUrl } from './ui.js?v=ink261229a';
+import { country, lang } from './stats.js?v=ink261229a';
+import { END, atTime, clamp } from './story-layout.js?v=ink261229a';
+import { setDuration } from './story-timing.js?v=ink261229a';
 
 export function storyClock({ show, albumId, paint, buttons, onDuration, onError, onFinish }) {
   const audio = el('audio', { preload: 'auto' });

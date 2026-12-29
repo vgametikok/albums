@@ -4,8 +4,8 @@
 // notif_list перепроверяет право видеть объект и удаляет то, что стало недоступно.
 // Поэтому счётчик и список могут разойтись — после каждого запроса списка
 // синхронизируем бейдж возвращённым значением, а не своим.
-import { sb, isAuthed } from './sb.js?v=ink261223f';
-import { el, clear, icon, avatarImg, timeAgo, t, toast } from './ui.js?v=ink261223f';
+import { sb, isAuthed } from './sb.js?v=ink261229a';
+import { el, clear, icon, avatarImg, timeAgo, t, toast } from './ui.js?v=ink261229a';
 
 const POLL_MS = 60000;
 

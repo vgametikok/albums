@@ -1,11 +1,11 @@
-import { formatUsd } from './money.js?v=ink261223f';
-import { initI18n, currentLang, t } from './i18n.js?v=ink261223f';
-import { sb, ready, currentUser, isGuest } from './sb.js?v=ink261223f';
-import { wireCheckout, TIERS } from './checkout.js?v=ink261223f';
-import { mountHeader } from './ui.js?v=ink261223f';
-import { qrSvg } from './qr.js?v=ink261223f';
-import { trackLandingVisit, wireBuyClickTracking } from './landing-funnel.js?v=ink261223f';
-import { wireDemo } from './guest-demo.js?v=ink261223f';
+import { formatUsd } from './money.js?v=ink261229a';
+import { initI18n, currentLang, t } from './i18n.js?v=ink261229a';
+import { sb, ready, currentUser, isGuest } from './sb.js?v=ink261229a';
+import { wireCheckout, TIERS } from './checkout.js?v=ink261229a';
+import { mountHeader } from './ui.js?v=ink261229a';
+import { qrSvg } from './qr.js?v=ink261229a';
+import { trackLandingVisit, wireBuyClickTracking } from './landing-funnel.js?v=ink261229a';
+import { wireDemo } from './guest-demo.js?v=ink261229a';
 
 async function main() {
   const lang = await initI18n();

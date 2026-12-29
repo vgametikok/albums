@@ -1,4 +1,4 @@
-Publicado em 29/08/2026 · Em vigor desde 01/10/2026 · Atualizado em 21/12/2026|Texto completo em inglês
+Publicado em 29/08/2026 · Em vigor desde 01/10/2026 · Atualizado em 21/12/2026|Texto completo em inglês|Publicado em 29/08/2026 · Em vigor desde 01/10/2026 · Atualizado em 29/12/2026
 # Termos de uso
 Ao usar os álbuns pessoais, as histórias de voz, a comunidade ou os álbuns com QR do Albums.ink, você aceita estes termos com o operador Vladislav Poklontsev. Se discordar, não use o serviço.
 ## Conta e convidados
@@ -6,7 +6,7 @@ A idade mínima é de 13 anos ou a idade superior exigida no seu país. Proteja 
 Convidados enviam fotos e vídeos pelo navegador sem fazer cadastro. Qualquer pessoa com um link ou código válido pode entrar. Compartilhe apenas com os convidados. Se trocar o código, atualize as placas. Quem já entrou mantém o acesso.
 ## Seus direitos
 Você mantém os direitos sobre fotos, vídeos, áudios e textos, inclusive como convidado. Envie apenas o que tem direito de compartilhar e obtenha as autorizações exigidas por lei. A licença mundial e não exclusiva que você nos concede limita-se a armazenar, processar e mostrar o conteúdo ao público escolhido para operar o serviço. Ela termina com a exclusão da conta ou do conteúdo, ressalvadas cópias de segurança e obrigações legais.
-Só você vê o rascunho pessoal privado. Pode convidar coautores, compartilhar com amigos ou publicar. Materiais públicos podem aparecer no feed e em buscadores. O organizador gerencia, analisa e baixa os arquivos do evento. Cópias baixadas podem continuar com os destinatários.
+Só você vê o rascunho pessoal privado. A opção “Público” vem marcada para a publicação. Você pode mudar antes de confirmar. Pode convidar coautores, compartilhar com amigos ou publicar. Materiais públicos podem aparecer no feed e em buscadores. O organizador gerencia, analisa e baixa os arquivos do evento. Cópias baixadas podem continuar com os destinatários.
 ## Segurança
 Proibimos conteúdo ilegal, abuso ou sexualização de menores, pornografia, violação de direitos, assédio, ameaças, ódio, incitação à violência, falsidade de identidade, fraude, spam, malware e tentativas de sondar, sobrecarregar ou interromper o serviço. Removemos e comunicamos às autoridades materiais que coloquem menores em risco. Avaliamos denúncias feitas no serviço e podemos ocultar ou remover conteúdo, limitar funções ou suspender ou encerrar contas.
 ## Pagamentos e armazenamento
@@ -23,11 +23,12 @@ Você pode sair e pedir a exclusão da conta a qualquer momento. Podemos encerr�
 Vladislav Poklontsev opera o Albums.ink e é o controlador dos dados. Para dúvidas ou solicitações, escreva para support@albums.ink.
 ## Dados e finalidades
 Ao entrar, recebemos identificador, nome, foto e e-mail se disponíveis. O e-mail serve para acesso e mensagens de serviço. Nome, usuário, foto e biografia podem ser públicos. O envio sem login usa uma sessão vinculada a uma conta anônima.
+Podemos enviar um lembrete sobre um rascunho, um álbum publicado com acesso restrito ou um álbum público. Verificamos a situação do álbum cerca de 24 horas após a criação ou a publicação. Álbuns antigos podem gerar um único lembrete. O link de cada e-mail permite desativar os lembretes. Você continuará recebendo avisos importantes sobre a conta.
 Guardamos arquivos, narrações, textos, publicações, comentários, permissões e interações como amizades, visualizações, curtidas e itens salvos para operar, moderar e recomendar. Ano de nascimento e gênero são opcionais, removíveis e usados apenas em estatísticas agregadas.
 Medimos exibições, visitas, duração, origem interna, idioma e país aproximado pelo fuso horário, sem IP nessas estatísticas. Criadores veem dados agregados. Provedores podem processar IP, dispositivo e horários para entrega e segurança.
 ## Arquivos e acesso
 As fotos e a gravação de teste das demonstrações ficam no navegador. Arquivos enviados a um álbum real ficam no serviço. Podemos ler a data de captura para organizar fotos. A recodificação geralmente remove EXIF e GPS. O lado maior tem até 2.048 pixels no plano gratuito e 3.840 no Pro e em eventos. GIFs e vídeos podem manter metadados. Remova informações sensíveis antes de enviar.
-O armazenamento é privado, com controle de acesso e links assinados temporários. Só o autor vê o rascunho pessoal privado. É possível incluir coautores e amigos com exceções. O organizador acessa e baixa contribuições. Qualquer pessoa com o link válido pode entrar. Trocar o código mantém os participantes anteriores. Conteúdo público pode aparecer em buscas, prévias e caches. Destinatários podem manter cópias.
+O armazenamento é privado, com controle de acesso e links assinados temporários. Só o autor vê o rascunho pessoal privado. A opção “Público” vem marcada para a publicação. Você pode mudar antes de confirmar. É possível incluir coautores e amigos com exceções. O organizador acessa e baixa contribuições. Qualquer pessoa com o link válido pode entrar. Trocar o código mantém os participantes anteriores. Conteúdo público pode aparecer em buscas, prévias e caches. Destinatários podem manter cópias.
 ## Prestadores e bases legais
 Supabase cuida da autenticação, banco e funções de servidor. Cloudflare fornece entrega, proteção e R2. GitHub Pages hospeda o site. Google e Telegram oferecem login. O widget pode se conectar ao Telegram ao aparecer. Provedores como Resend entregam mensagens.
 O PayPal processa pagamentos segundo sua política. Recebemos referências de pedidos ou assinaturas, valores e estado para dar acesso, suporte e reembolsos. Não recebemos o número completo do cartão, não vendemos dados pessoais nem compartilhamos arquivos, álbuns privados ou e-mails com anunciantes.

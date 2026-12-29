@@ -1,14 +1,14 @@
 // One composition and playback path for the editor and the viewer. Never
 // accept a handle or a portrait from a form field, query string or post.
-import { sb, currentProfile, currentUser } from './sb.js?v=ink261223f';
-import { currentLang, el, icon, signUrls, t, avatarImg, dur, playTriangle, toast } from './ui.js?v=ink261223f';
-import { storyPlayer, makeCanvas } from './storyplayer.js?v=ink261223f';
-import { slidesFor } from './story-timing.js?v=ink261223f';
-import { COLORS, designFrom, fontFor, validCredit } from './story-layout.js?v=ink261223f';
-import { paper } from './story-draw.js?v=ink261223f';
-import { readDesign, readAudio } from './album-story.js?v=ink261223f';
+import { sb, currentProfile, currentUser } from './sb.js?v=ink261229a';
+import { currentLang, el, icon, signUrls, t, avatarImg, dur, playTriangle, toast } from './ui.js?v=ink261229a';
+import { storyPlayer, makeCanvas } from './storyplayer.js?v=ink261229a';
+import { slidesFor } from './story-timing.js?v=ink261229a';
+import { COLORS, designFrom, fontFor, validCredit } from './story-layout.js?v=ink261229a';
+import { paper } from './story-draw.js?v=ink261229a';
+import { readDesign, readAudio } from './album-story.js?v=ink261229a';
 // Cached album.js versions used this entry point to build their player.
-export { publishedStory } from './album-story.js?v=ink261223f';
+export { publishedStory } from './album-story.js?v=ink261229a';
 
 const btn = (label, cls, onclick, ...content) =>
   el(

@@ -1,11 +1,11 @@
 // Главная: лента рекомендаций альбомов + режим поиска (?q=).
-import { sb, currentUser, isGuest } from './sb.js?v=ink261223f';
-import { CATEGORIES } from './config.js?v=ink261223f';
+import { sb, currentUser, isGuest } from './sb.js?v=ink261229a';
+import { CATEGORIES } from './config.js?v=ink261229a';
 import {
   el, $, clear, mountShell, albumCard, skeletonGrid, signUrls, emptyState,
   avatarImg, icon, t, catLabel, proSet,
-} from './ui.js?v=ink261223f';
-import { observeImpressions } from './stats.js?v=ink261223f';
+} from './ui.js?v=ink261229a';
+import { observeImpressions } from './stats.js?v=ink261229a';
 
 const app = $('#app');
 const PAGE = 24;

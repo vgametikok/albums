@@ -1,4 +1,4 @@
-import { COLORS, clamp, ease } from './story-layout.js?v=ink261223f';
+import { COLORS, clamp, ease } from './story-layout.js?v=ink261229a';
 export function box(c, x, y, w, h, r = 0) {
   c.beginPath();
   c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2)));

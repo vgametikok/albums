@@ -8,8 +8,8 @@
 // Ссылки на R2 живут 5–15 минут, поэтому подписываем не всё разом, а пачками
 // прямо перед скачиванием: на архиве в несколько гигабайт первые ссылки успели
 // бы протухнуть до того, как дойдёт очередь до последних файлов.
-import { el, signUrls, resignUrl, modal, toast, t } from './ui.js?v=ink261223f';
-import { createZip } from './zip.js?v=ink261223f';
+import { el, signUrls, resignUrl, modal, toast, t } from './ui.js?v=ink261229a';
+import { createZip } from './zip.js?v=ink261229a';
 
 const BATCH = 24;
 

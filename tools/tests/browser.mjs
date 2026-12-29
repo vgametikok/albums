@@ -331,6 +331,7 @@ await runSuite(async check => {
 
   await check('editor still rejects publishing an empty existing draft', {...person,draft:true}, async ({p,go,tables})=>{
     await go('/editor.html?id=' + created);
+    assert.equal(await p.inputValue('[name=vis]:checked'),'private');
     await p.click('#finish-album');
     await p.waitForSelector('#save-error:visible');
     assert.ok(!tables.albums[0].published_at);
@@ -341,16 +342,18 @@ await runSuite(async check => {
       await p.route('**/album.html?*', r => r.fulfill({contentType:'text/html',body:'Saved'}));
       await go('/editor.html');
       await p.waitForSelector('#choose-files:enabled');
-      assert.equal(await p.inputValue('input[name="vis"]:checked'),'private');
+      assert.equal(await p.inputValue('input[name="vis"]:checked'),'public');
       await upload(p,[photo,photo]);
       await p.waitForSelector('#upload-error',{state:'hidden'});
       assert.equal(tables.album_media.length,2);
       assert.deepEqual(tables.album_media.map(m => m.position),[0,1]);
       assert.equal(tables.albums[0].visibility, 'private');
+      assert.equal(tables.albums[0].draft_audience, 'public');
       assert.ok(!tables.albums[0].published_at);
       await p.fill('#f-title','Weekend');
+      if (target === 'private') await p.click('label.vis-opt:has(input[value=private])');
       if (target === 'public') {
-        await p.locator('label.vis-opt:has(input[value=public])').click();
+        assert.equal(await p.innerText('#finish-album'), en.publish_public);
         await p.click('#finish-album');
         await p.click('dialog.review-dialog .btn-ghost');
         assert.ok(!tables.albums[0].published_at);
@@ -362,7 +365,34 @@ await runSuite(async check => {
       assert.equal(tables.albums[0].title,'Weekend');
       assert.equal(!!tables.albums[0].published_at, target !== 'draft');
       assert.equal(tables.albums[0].visibility,target === 'draft' ? 'private' : target);
+      assert.equal(tables.albums[0].draft_audience,target === 'draft' ? 'public' : null);
       assert.equal(requests('/albums').filter(r => r.method === 'POST').length,1);
+    });
+  }
+  for (const selection of ['public', 'private', 'friends', 'friends_except']) {
+    await check('draft remembers ' + selection + ' without granting access', {...person,touch:true,width:360}, async ({p,go,tables}) => {
+      await go('/editor.html?first=1');
+      await upload(p);
+      await p.fill('#f-title','Weekend');
+      await p.click('label.vis-opt:has(input[value=' + selection + '])');
+      if (selection === 'friends_except') await p.check('#audience input[type=checkbox]');
+      await p.click('#save-draft');
+      await p.waitForURL('**/start.html');
+      assert.ok(!tables.albums[0].published_at);
+      assert.equal(tables.albums[0].visibility,'private');
+      await go('/editor.html?id=' + created);
+      assert.equal(await p.inputValue('[name=vis]:checked'), selection);
+      assert.equal(tables.albums.length,1);
+    });
+  }
+  for (const visibility of ['public','friends','private']) {
+    await check('audience link preserves published ' + visibility, {...person,tables:{albums:[{
+      id:created,title:'Sunday',author_id:owner,published_at:'2026-01-01',visibility,draft_audience:'public',
+    }]}}, async ({p,go,requests}) => {
+      await go('/editor.html?id=' + created + '&audience=1');
+      await p.waitForSelector('#audience input:focus');
+      assert.equal(await p.inputValue('[name=vis]:checked'),visibility);
+      assert.ok(requests('/albums').every(r=>r.method==='GET'));
     });
   }
   await check('editor HEIC and MP4 with production CSP', person, async ({p,go,tables}) => {

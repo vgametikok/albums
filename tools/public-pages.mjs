@@ -21,7 +21,7 @@ const linksFor = path=>[...locales,'x-default'].map(l=>`<link rel="alternate" hr
 
 function policyTranslations(source) {
   const [intro,...docs] = source.trim().split(/^# /m);
-  const [date,label] = intro.trim().split('|');
+  const [date,label,updated] = intro.trim().split('|');
   if (!date || !label || docs.length !== policies.length) throw Error('Missing document or date');
   return Object.fromEntries(docs.map((doc,i)=>{
     const [title,...lines] = doc.trim().split('\n');
@@ -31,7 +31,7 @@ function policyTranslations(source) {
       return '<p>' + escape(line).replace(/(?:support|sales)@albums\.ink/g,mail=>`<a href="mailto:${mail}">${mail}</a>`) + '</p>';
     }).join('\n  ');
     return [path,`<h1>${escape(title)}</h1>
-  <p class="doc-date">${escape(date)}</p>
+  <p class="doc-date">${escape(updated && path!=='/refunds' ? updated : date)}</p>
   <a class="doc-english" hreflang="en" href="${path}">${escape(label)} →</a>
   ${content}`];
   }));

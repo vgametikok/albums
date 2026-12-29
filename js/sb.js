@@ -1,9 +1,9 @@
 // Supabase-клиент, авторизация (Google и почта) и профиль текущего пользователя.
-import { authReturnUrl } from './auth-return.js?v=ink261223f';
-import { createClient } from './vendor/supabase.js?v=ink261223f';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=ink261223f';
-import { detectLang } from './i18n.js?v=ink261223f';
-import { sendFirstTouch } from './first-touch.js?v=ink261223f';
+import { authReturnUrl } from './auth-return.js?v=ink261229a';
+import { createClient } from './vendor/supabase.js?v=ink261229a';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=ink261229a';
+import { detectLang } from './i18n.js?v=ink261229a';
+import { sendFirstTouch } from './first-touch.js?v=ink261229a';
 
 /**
  * Запрос, который не висит вечно.

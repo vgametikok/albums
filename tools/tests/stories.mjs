@@ -503,6 +503,8 @@ await runSuite(async (check) => {
       await p.click('.resume-story');
       await p.waitForSelector('#preview-story:enabled');
       assert.equal(await p.inputValue('#f-title'), 'Another autumn');
+      assert.equal(await p.inputValue('[name=vis]:checked'), 'public');
+      assert.equal(tables.albums[0].visibility, 'private');
       assert.equal(requests('/albums').filter((r) => r.method === 'POST').length, 1);
     }
   );

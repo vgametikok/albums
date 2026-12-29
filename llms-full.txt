@@ -55,7 +55,9 @@ when you start. You can listen back, download the audio or delete it. The
 recording stays in the tab unless you choose to save it.
 
 Sign in to [create an album](https://albums.ink/editor.html). Start by
-choosing photos or videos. The first draft is private. Add more photos,
+choosing photos or videos. A new personal draft is private. The editor preselects
+Public for publication. You can choose a different audience before confirming.
+Saving a draft never publishes it. Add more photos,
 videos, captions and chapters. For a family history, record a relative's
 memories next to each photo. For a trip, narrate the whole slideshow and
 choose when each photo appears or let the player change them automatically.

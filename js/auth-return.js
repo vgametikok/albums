@@ -10,6 +10,7 @@ export function authReturnUrl() {
   const query = new URLSearchParams(location.search);
   const fields = ['lang'];
   if (['/album.html', '/editor.html', '/event.html'].includes(back.pathname)) fields.push('id');
+  if (back.pathname === '/editor.html' && query.get('audience') === '1') back.searchParams.set('audience', '1');
   if (back.pathname === '/profile.html') fields.push('u');
   for (const field of fields) {
     const value = query.get(field);

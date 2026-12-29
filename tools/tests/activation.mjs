@@ -68,7 +68,7 @@ await runSuite(async check=>{
     assert.equal(tables.albums.length,1);
     assert.equal(tables.albums[0].visibility,'private');
     assert.ok(!tables.albums[0].published_at);
-    assert.equal(await p.inputValue('input[name=vis]:checked'),'private');
+    assert.equal(await p.inputValue('input[name=vis]:checked'),'public');
     assert.ok(await p.locator('#voice-tools button').isVisible());
     assert.equal(await p.locator('#f-title').inputValue(),'');
     assert.equal(await p.locator('.ink-feed').getAttribute('href'),'/social/');
@@ -85,6 +85,9 @@ await runSuite(async check=>{
     assert.equal(tables.albums.length,1);
     assert.equal(requests('/sign-upload').length,0);
     assert.equal(await p.innerText('.text-sample'),'First chapter');
+    assert.equal(await p.inputValue('input[name=vis]:checked'),'public');
+    assert.equal(tables.albums[0].visibility,'private');
+    assert.equal(tables.albums[0].draft_audience,'public');
     assert.equal(await p.isVisible('#voice-tools'),false);
   });
   await check('new user can leave the editor without a redirect loop',{...viewer,width:1280},async({p,go,tables})=>{
@@ -112,6 +115,52 @@ await runSuite(async check=>{
     assert.equal(requests('/create-order').length,0);
   });
 
+  for (const option of ['&audience=1','']) {
+    await check('reminder after sign in restores album and audience ' + option, {}, async ({p,go})=>{
+      const id = row(1).id;
+      await go('/editor.html?id=' + id + option + '&ignore=invalid');
+      await p.waitForSelector('.create-google');
+      assert.equal(await p.innerText('.create-intro h1'),'Edit album');
+      assert.equal(await p.locator('.create-steps, .create-link').count(),0);
+      await p.click('.create-google');
+      await p.waitForURL('**/auth/v1/authorize?*');
+      const callback = new URL(new URL(p.url()).searchParams.get('redirect_to'));
+      assert.equal(callback.pathname,'/editor.html');
+      assert.equal(callback.searchParams.get('id'),id);
+      assert.equal(callback.searchParams.has('ignore'),false);
+      assert.equal(callback.searchParams.get('audience'),option ? '1' : null);
+    });
+  }
+  for (const lang of Object.keys(LANGS)) {
+    await check('reminder opt-out needs a user click ' + lang, {width:320,touch:true}, async ({p,go,all})=>{
+      const copy = (await import('../../js/i18n/'+lang+'.js')).default;
+      const token = row(1).id;
+      let calls=0;
+      await p.route('**/functions/v1/notify/unsubscribe',async r=>{
+        calls++;
+        assert.equal(r.request().method(),'POST');
+        assert.equal(r.request().postData(),'token='+token);
+        assert.equal(r.request().headers().referer,undefined);
+        await r.fulfill({json:{ok:true}});
+      });
+      await go('/reminders.html?lang='+lang+'#'+token);
+      await p.waitForSelector('button:visible');
+      assert.equal(await p.innerText('button'),copy.reminders_button);
+      assert.equal(await p.innerText('h1'),copy.reminders_title);
+      assert.equal(new URL(p.url()).hash,'');
+      assert.equal(calls,0);
+      assert.equal(all.length,0);
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await p.click('button');
+      await p.waitForSelector('button',{state:'hidden'});
+      assert.equal(calls,1);
+      assert.equal(await p.innerText('#message'),copy.reminders_off);
+      await go('/reminders.html?lang='+lang+'#bad');
+      await p.getByText(copy.reminders_invalid,{exact:true}).waitFor();
+      assert.equal(await p.locator('button:visible').count(),0);
+      assert.equal(calls,1);
+    });
+  }
   await check('header sign-in in personal path returns directly to editor',{},async({p,go})=>{
     await go('/personal/');
     await p.click('.ink-login');

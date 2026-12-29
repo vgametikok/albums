@@ -118,12 +118,16 @@ await runSuite(async check => {
           await p.waitForFunction(()=>document.querySelectorAll('#quick-preview .quick-thumb').length===2 &&
             document.querySelector('#finish-album:not(:disabled)'));
           await reachable(p.locator('#voice-tools button'));
-          assert.equal(await p.inputValue('[name=vis]:checked'),'private');
+          assert.equal(await p.inputValue('[name=vis]:checked'),'public');
           await p.fill('#f-title','Weekend');
           await p.click('#finish-album');
+          await p.waitForSelector('dialog.review-dialog');
+          assert.equal(tables.albums[0].visibility,'private');
+          assert.ok(!tables.albums[0].published_at);
+          await p.click('dialog.review-dialog .btn-primary');
           await p.waitForURL('**/album.html?id=*');
           assert.equal(tables.albums.length,1);
-          assert.equal(tables.albums[0].visibility,'private');
+          assert.equal(tables.albums[0].visibility,'public');
           assert.equal(tables.album_media.length,2);
           assert.ok(tables.albums[0].published_at);
         } else {

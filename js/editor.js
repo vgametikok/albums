@@ -1,11 +1,11 @@
 // Редактор альбома: медиа, главы, обложка, видимость (включая «друзьям кроме…»).
-import { sb, currentUser, isAuthed, isGuest } from './sb.js?v=ink261223f';
-import { signInPanel } from './first-album.js?v=ink261223f';
-import { CATEGORIES } from './config.js?v=ink261223f';
-import { el, $, clear, mountShell, toast, icon, emptyState, avatarImg, t, modal, playTriangle } from './ui.js?v=ink261223f';
-import { albumUploads } from './album-uploads.js?v=ink261223f';
-import { backfillPoster } from './upload.js?v=ink261223f';
-import { createStoryEditor, storySettingsBox } from './storyeditor.js?v=ink261223f';
+import { sb, currentUser, isAuthed, isGuest } from './sb.js?v=ink261229a';
+import { signInPanel } from './first-album.js?v=ink261229a';
+import { CATEGORIES } from './config.js?v=ink261229a';
+import { el, $, clear, mountShell, toast, icon, emptyState, avatarImg, t, modal, playTriangle } from './ui.js?v=ink261229a';
+import { albumUploads } from './album-uploads.js?v=ink261229a';
+import { backfillPoster } from './upload.js?v=ink261229a';
+import { createStoryEditor, storySettingsBox } from './storyeditor.js?v=ink261229a';
 
 // Колонки album_media: media — сам файл, voice — голосовая заметка кадра.
 // Сами поля строки — звёздочкой: так приходит и mod_hold (058: кадр ждёт
@@ -85,7 +85,7 @@ let actor = null;
     collaborators = (co.data || []).map(r => r.profiles).filter(Boolean);
     if (isOwner) {
       const ex = await sb.from('album_exceptions').select('user_id').eq('album_id', albumId);
-      if (ex.error || (mf.error && album.visibility === 'friends')) return retry();
+      if (ex.error || (mf.error && (album.visibility === 'friends' || album.draft_audience === 'friends'))) return retry();
       if (ex.data?.length) {
         const ids = ex.data.map(r => r.user_id);
         const p = await sb.from('profiles').select('id,username').in('id', ids);
@@ -97,7 +97,7 @@ let actor = null;
   }
   render();
   if (!albumId) offerResume();
-  if (location.hash === '#audience') {
+  if (location.hash === '#audience' || new URLSearchParams(location.search).get('audience') === '1') {
     $('#audience')?.scrollIntoView({ block: 'center' });
     $('#audience input:checked')?.focus({ preventScroll: true });
   }
@@ -132,6 +132,7 @@ async function createAlbum() {
     author_id: actor,
     title: ($('#f-title')?.value || '').trim() || t('draft_untitled'),
     visibility: 'private',
+    draft_audience: preferredAudience(),
   }).select().single();
   if (error || !data?.id) throw error || new Error(t('save_error'));
   album = data;
@@ -142,6 +143,15 @@ async function createAlbum() {
   if (detailsDirty) queueDetails();
   refreshStatus();
   return albumId;
+}
+
+// This is a preference, never a grant. Shared drafts and exclusions require
+// an explicit save before they can safely be restored on another device.
+function preferredAudience() {
+  const vis = currentVisibility();
+  if (vis.shared || (vis.except && (!storedExclusions.size || excluded.size !== storedExclusions.size ||
+    [...excluded].some(name => !storedExclusions.has(name))))) return 'private';
+  return vis.base;
 }
 
 // Draft autosave never sends a visibility value, publish date or access list.
@@ -160,9 +170,14 @@ function detailsFields() {
     category:$('#f-cat').value || null,
   };
 }
+function draftFields() {
+  const fields = detailsFields();
+  if (album?.draft_audience != null) fields.draft_audience = preferredAudience();
+  return fields;
+}
 async function writeDetails() {
   if (!detailsDirty || saving || detailsWrite || !isOwner || currentUser()?.id!==actor) return;
-  const patch=detailsFields();
+  const patch=draftFields();
   const info=$('#draft-state');
   info.hidden=false;
   info.textContent=t('studio_saving');
@@ -174,7 +189,7 @@ async function writeDetails() {
   if (saving || currentUser()?.id!==actor) return;
   if (error || !data) { info.textContent=t('save_error');return; }
   Object.assign(album,patch);
-  if (JSON.stringify(patch)!==JSON.stringify(detailsFields())) {queueDetails();return;}
+  if (JSON.stringify(patch)!==JSON.stringify(draftFields())) {queueDetails();return;}
   detailsDirty=false;
   info.textContent=t('draft_saved');
 }
@@ -242,7 +257,7 @@ const studioContext = () => ({
 async function openVoice(itemId) {
   if (busy || saving || !isOwner) return;
   try {
-    const { composeVoice } = await import('./photo-voice.js?v=ink261223f');
+    const { composeVoice } = await import('./photo-voice.js?v=ink261229a');
     if (!busy && !saving) composeVoice(studioContext(),itemId);
   } catch { toast(t('editor_retry')); }
 }
@@ -250,7 +265,7 @@ async function openVoice(itemId) {
 async function openPreview(mode) {
   if (busy || saving || !isOwner) return;
   try {
-    const { editSlideshow } = await import('./slideshow.js?v=ink261223f');
+    const { editSlideshow } = await import('./slideshow.js?v=ink261229a');
     if (!busy && !saving) await editSlideshow(studioContext(),mode);
   } catch { toast(t('editor_retry')); }
 }
@@ -365,7 +380,7 @@ function render() {
       am_id: it.id, id: it.media?.id, kind: it.media?.kind,
       path: it.media?.storage_path, thumb: it.media?.thumb_path, caption: it.caption,
     }));
-    const { openNarrationEditor } = await import('./narration.js?v=ink261223f');
+    const { openNarrationEditor } = await import('./narration.js?v=ink261229a');
     openNarrationEditor(albumId, media, () => openPreview('narration'));
   }
   wholeStory = openStory;
@@ -771,9 +786,12 @@ function drawChapters(host) {
 /* ---------------------------------------------------------------- видимость */
 function visibilityBox() {
   const box = el('div', { id: 'audience', class: 'audience', role: 'radiogroup', 'aria-label': t('who_can_see') });
-  const initial = sharedAllowed && album?.visibility === 'friends' && collaborators.length ? 'shared' : album
-    ? (album.visibility === 'friends' && excluded.size ? 'friends_except' : album.visibility)
-    : 'private';
+  // A legacy draft, QR album or published album always keeps its own audience.
+  const personalDraft = !album || (!album.is_event && !album.event_source_id && !album.published_at);
+  const intended = !album ? 'public'
+    : personalDraft && album.visibility === 'private' ? album.draft_audience || 'private' : album.visibility;
+  const initial = sharedAllowed && album?.visibility === 'friends' && collaborators.length ? 'shared'
+    : intended === 'friends' && excluded.size ? 'friends_except' : intended;
 
   const exceptBox = el('div', {
     style: 'margin-top:10px;padding-left:6px;max-height:220px;overflow:auto',
@@ -804,6 +822,7 @@ function visibilityBox() {
     ...(friends.length || excluded.size ? [['friends_except', t('vis_except'), t('vis_except_d')]] : []),
     ['public', t('vis_public'), t('vis_public_d')],
   ];
+  if (personalDraft && initial === 'public') opts.unshift(opts.pop());
   const wrap = el('div', { class: 'vis-opts', style: 'margin-top:10px' });
   opts.forEach(([val, title, sub]) => {
     const input = el('input', {
@@ -812,6 +831,7 @@ function visibilityBox() {
         wrap.querySelectorAll('.vis-opt').forEach(n => n.classList.toggle('on', n.contains(input) && input.checked));
         exceptBox.classList.toggle('hide', val !== 'friends_except');
         touched = true;
+        if (personalDraft && album?.draft_audience != null) queueDetails();
         $('#save-error').hidden = true;
         refreshStatus();
       },
@@ -887,7 +907,8 @@ function refreshStatus() {
   if (later) later.hidden = !!shared;
   const key = shared ? collaborators.length ? 'shared_access' : 'choose_editor'
     : visibility === 'private' ? album?.is_event ? 'ev_vis_private_d' : 'editor_private'
-    : visibility === 'friends' ? 'editor_friends' : 'vis_public_d';
+    : visibility === 'friends' ? 'editor_friends'
+    : !album?.is_event && (!album?.published_at || album.visibility !== 'public') ? 'editor_public' : 'vis_public_d';
   status.textContent = t(isOwner ? key : 'collab_note_text');
   const action = !isOwner || album?.published_at ? 'save_changes' : shared ? 'save_shared'
     : visibility === 'private' ? album?.is_event ? 'publish' : 'finish_private'
@@ -990,7 +1011,11 @@ async function save(publish, btn) {
         if (co.error || !co.data?.length || co.data.length !== wanted.size ||
             co.data.some(c => c.role !== 'editor' || !wanted.has(c.profiles?.username))) throw new Error('audience');
       }
-      patch.visibility = vis.base;
+      const privateDraft = !publish && !album.published_at && !album.is_event &&
+        !album.event_source_id && album.visibility === 'private';
+      patch.visibility = privateDraft ? 'private' : vis.base;
+      if (privateDraft) patch.draft_audience = vis.base;
+      else if (album.draft_audience != null) patch.draft_audience = null;
       if (publish && !vis.shared && !album.published_at) patch.published_at = new Date().toISOString();
     }
     const remove = isOwner && !vis.shared ? await prepareExclusions(vis) : [];
