@@ -2,8 +2,10 @@
 // отправка через Resend и разбор очереди email_log (миграция 055).
 //
 // Кому и когда писать, решает база (триггеры 055); здесь только «как».
-// Модуль без зависимостей: его импортирует функция notify, а тесты
+// Модуль без сетевых зависимостей: его импортирует функция notify, а тесты
 // (email.test.ts) гоняют рендер и разбор очереди без сети и базы.
+
+import { reminderDoc } from './album-reminders.ts';
 
 export const FROM = 'Albums.ink <noreply@albums.ink>';
 export const REPLY_TO = 'support@albums.ink';
@@ -19,7 +21,7 @@ export const LINKS = {
 
 export const LOCALES = ['en', 'ru', 'vi', 'fr', 'es', 'de', 'zh-CN', 'ko', 'ja', 'pt-BR', 'it', 'id'] as const;
 export type Locale = typeof LOCALES[number];
-export type Kind = 'welcome' | 'signin' | 'mod_pending' | 'mod_approved' | 'purchase_event' | 'purchase_pro' | 'storage80';
+export type Kind = 'welcome' | 'signin' | 'mod_pending' | 'mod_approved' | 'purchase_event' | 'purchase_pro' | 'storage80' | 'album_reminder';
 export type Tier = 'small' | 'medium' | 'large';
 
 export const TIERS: Record<Tier, { gb: number; price: string }> = {
@@ -1014,7 +1016,9 @@ export function parseUA(ua: string | null | undefined): string {
 type Block =
   | { p: string; muted?: boolean }
   | { rows: [string, string][]; prices?: boolean }
-  | { list: string[] };
+  | { list: string[] }
+  | { heading: string }
+  | { action: { label: string; url: string } };
 
 export interface Doc {
   locale: Locale;
@@ -1025,6 +1029,7 @@ export interface Doc {
   blocks: Block[];
   cta: { label: string; url: string };
   link?: { label: string; url: string };
+  unsubscribe?: { label: string; url: string };
 }
 
 function tierOf(v: unknown): Tier {
@@ -1044,6 +1049,9 @@ export function buildDoc(job: EmailJob): Doc | null {
   const base = { locale: loc, greeting };
 
   switch (job.kind) {
+    case 'album_reminder':
+      return reminderDoc(loc, t('hi_anon'), job.payload, SITE);
+
     case 'welcome':
       return {
         ...base, subject: t('welcome_subject'), preheader: t('welcome_pre'), title: t('welcome_title'),
@@ -1154,7 +1162,16 @@ const C = { bg: '#F3EEE6', card: '#FCFAF6', ink: '#2B2620', muted: '#7A7265', li
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif";
 const SERIF = "Georgia,'Times New Roman',serif";
 
+function reminderAction(a: Doc['cta']): string {
+  const [label, ...date] = a.label.split(' · ');
+  const when = date.length ? `<span style="display:block;font-size:13px;line-height:1.45;font-weight:400;color:#e9f6f1;">${esc(date.join(' · '))}</span>` : '';
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 10px;"><tr><td style="border-radius:24px;background:#11594e;">
+<a href="${esc(a.url)}" style="display:inline-block;padding:12px 21px;font-family:${SANS};font-size:15px;font-weight:700;line-height:1.4;color:#ffffff;text-align:center;text-decoration:none;">${esc(label)}${when}</a></td></tr></table>`;
+}
+
 function htmlBlock(b: Block): string {
+  if ('heading' in b) return `<h2 style="margin:24px 0 8px;font-size:18px;line-height:1.35;">${esc(b.heading)}</h2>`;
+  if ('action' in b) return reminderAction(b.action);
   if ('p' in b) {
     return `<p style="margin:0 0 14px;${b.muted ? `color:${C.muted};font-size:13.5px;` : ''}">${esc(b.p)}</p>`;
   }
@@ -1190,14 +1207,15 @@ export function toHtml(d: Doc): string {
 <h1 style="margin:0 0 18px;font-family:${SERIF};font-size:26px;line-height:1.25;font-weight:600;color:${C.ink};">${esc(d.title)}</h1>
 <p style="margin:0 0 14px;">${esc(d.greeting)}</p>
 ${d.blocks.map(htmlBlock).join('\n')}
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 6px;"><tr><td style="border-radius:10px;background:${C.accent};">
-<a href="${esc(d.cta.url)}" style="display:inline-block;padding:13px 24px;font-family:${SANS};font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">${esc(d.cta.label)}</a></td></tr></table>
+${d.unsubscribe ? reminderAction(d.cta) : `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 6px;"><tr><td style="border-radius:10px;background:${C.accent};">
+<a href="${esc(d.cta.url)}" style="display:inline-block;padding:13px 24px;font-family:${SANS};font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">${esc(d.cta.label)}</a></td></tr></table>`}
 ${d.link ? `<p style="margin:14px 0 0;font-size:14px;"><a href="${esc(d.link.url)}" style="color:${C.accentInk};">${esc(d.link.label)}</a></p>` : ''}
 </td></tr>
 <tr><td style="padding:18px 8px 0;font-family:${SANS};font-size:12.5px;line-height:1.55;color:${C.muted};">
 <p style="margin:0 0 8px;">${help}</p>
 <p style="margin:0 0 8px;">${esc(L('foot_why'))}</p>
-<p style="margin:0;"><a href="${SITE}/" style="color:${C.muted};">${esc(L('foot_brand'))}</a></p>
+${d.unsubscribe ? `<p style="margin:0;"><a href="${esc(d.unsubscribe.url)}" style="color:#11594e;text-decoration:underline;">${esc(d.unsubscribe.label)}</a></p>`
+  : `<p style="margin:0;"><a href="${SITE}/" style="color:${C.muted};">${esc(L('foot_brand'))}</a></p>`}
 </td></tr>
 </table></td></tr></table>
 </body></html>`;
@@ -1208,12 +1226,16 @@ export function toText(d: Doc): string {
   const out: string[] = [d.title, '', d.greeting, ''];
   for (const b of d.blocks) {
     if ('p' in b) out.push(b.p, '');
+    else if ('heading' in b) out.push(b.heading, '');
+    else if ('action' in b) out.push(b.action.label, b.action.url, '');
     else if ('rows' in b) out.push(...b.rows.map(([k, v]) => `${k}: ${v}`), '');
     else out.push(...b.list.map(x => `• ${x}`), '');
   }
-  out.push(`${d.cta.label}: ${d.cta.url}`);
+  if (d.unsubscribe) out.push(d.cta.label, d.cta.url);
+  else out.push(`${d.cta.label}: ${d.cta.url}`);
   if (d.link) out.push(`${d.link.label}: ${d.link.url}`);
-  out.push('', '—', L('foot_help', { support: SUPPORT }), L('foot_why'), `${L('foot_brand')} ${SITE}/`);
+  out.push('', '—', L('foot_help', { support: SUPPORT }), L('foot_why'),
+    d.unsubscribe ? d.unsubscribe.label + '\n' + d.unsubscribe.url : `${L('foot_brand')} ${SITE}/`);
   return out.join('\n');
 }
 
@@ -1229,10 +1251,11 @@ export function render(job: EmailJob): Rendered | null {
 // ── Отправка ────────────────────────────────────────────────────────────────
 
 export interface SendResult { ok: boolean; id?: string; retry?: boolean; error?: string }
+export type Outgoing = { to: string; subject: string; html: string; text: string; kind: string; ref: string; unsubscribe?: string };
 export type FetchFn = (url: string, init: RequestInit) => Promise<Response>;
 
 /** POST https://api.resend.com/emails. Ключ идемпотентности — id строки очереди. */
-export async function sendResend(apiKey: string, m: { to: string; subject: string; html: string; text: string; kind: string; ref: string },
+export async function sendResend(apiKey: string, m: Outgoing,
   fetchFn: FetchFn = fetch): Promise<SendResult> {
   try {
     const r = await fetchFn('https://api.resend.com/emails', {
@@ -1246,7 +1269,13 @@ export async function sendResend(apiKey: string, m: { to: string; subject: strin
         from: FROM, to: [m.to], reply_to: REPLY_TO,
         subject: m.subject, html: m.html, text: m.text,
         tags: [{ name: 'kind', value: m.kind }],
-        headers: { 'X-Entity-Ref-ID': m.ref },
+        headers: {
+          'X-Entity-Ref-ID': m.ref,
+          ...(m.kind === 'album_reminder' && m.unsubscribe ? {
+            'List-Unsubscribe': '<' + m.unsubscribe + '>',
+            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+          } : {}),
+        },
       }),
     });
     const body = await r.json().catch(() => ({} as Record<string, unknown>));
@@ -1264,8 +1293,10 @@ export interface DrainDeps {
   apiKey: string | null | undefined;
   dryRun?: boolean;
   claim(limit: number): Promise<EmailJob[]>;
+  checkReminder?(id: number): Promise<{ to: string; locale: string; payload: Record<string, unknown> } | null>;
+  unsubscribeBase?: string;
   mark(id: number, status: 'sent' | 'skipped' | 'retry' | 'failed', providerId?: string | null, error?: string | null): Promise<void>;
-  send(m: { to: string; subject: string; html: string; text: string; kind: string; ref: string }): Promise<SendResult>;
+  send(m: Outgoing): Promise<SendResult>;
   log(...a: unknown[]): void;
   sleep?(ms: number): Promise<void>;
 }
@@ -1278,8 +1309,20 @@ export async function drain(d: DrainDeps, limit = 20) {
   const jobs = await d.claim(limit);
   const res = { claimed: jobs.length, sent: 0, skipped: 0, retry: 0, failed: 0 };
   for (let i = 0; i < jobs.length; i++) {
-    const job = jobs[i];
+    let job = jobs[i];
     try {
+      let unsubscribe: string | undefined;
+      if (job.kind === 'album_reminder') {
+        if (!d.checkReminder || !d.unsubscribeBase) throw new Error('Missing reminder configuration');
+        const fresh = await d.checkReminder(job.id);
+        if (!fresh) {
+          await d.mark(job.id, 'skipped', null, 'no eligible albums');
+          res.skipped++;
+          continue;
+        }
+        job = { ...job, to: fresh.to, locale: fresh.locale, payload: fresh.payload };
+        unsubscribe = d.unsubscribeBase + '?token=' + encodeURIComponent(String(fresh.payload.token));
+      }
       if (!job.to || job.anon) {
         await d.mark(job.id, 'skipped', null, 'no recipient');
         res.skipped++;
@@ -1292,12 +1335,12 @@ export async function drain(d: DrainDeps, limit = 20) {
         continue;
       }
       if (d.dryRun) {
-        d.log('notify: DRY RUN', job.id, job.kind, m.locale, job.to, m.subject);
+        d.log('notify: DRY RUN', job.id, job.kind, m.locale);
         await d.mark(job.id, 'skipped', null, 'dry run');
         res.skipped++;
         continue;
       }
-      const r = await d.send({ to: job.to, subject: m.subject, html: m.html, text: m.text, kind: job.kind, ref: `albums-email-${job.id}` });
+      const r = await d.send({ to: job.to, subject: m.subject, html: m.html, text: m.text, kind: job.kind, ref: `albums-email-${job.id}`, unsubscribe });
       if (r.ok) { await d.mark(job.id, 'sent', r.id ?? null, null); res.sent++; }
       else if (r.retry) { await d.mark(job.id, 'retry', null, r.error ?? null); res.retry++; d.log('notify: retry later', job.id, r.error); }
       else { await d.mark(job.id, 'failed', null, r.error ?? null); res.failed++; d.log('notify: failed', job.id, r.error); }
