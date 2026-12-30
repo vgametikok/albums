@@ -1,0 +1,69 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "livro de assinaturas de casamento com fotos instantâneas e cópia digital",
+  "date": "2026-12-31",
+  "title": "Livro de assinaturas com fotos instantâneas | Albums.ink",
+  "desc": "Planeje o livro de assinaturas do casamento. Calcule as impressões, combine quem fica com cada foto instantânea e guarde as cópias digitais.",
+  "h1": "Como montar um livro de assinaturas de casamento com fotos instantâneas",
+  "lead": "A madrinha acaba de escrever um recado no livro e pergunta se pode levar a foto que tirou com a noiva. Só tem uma. Antes da festa, vale combinar qual foto vai para o livro, qual vira lembrancinha e onde fica a cópia digital.",
+  "body": [
+    "## Escolha o que vai acontecer com a primeira foto",
+    "Se a ideia é colar o retrato ao lado do recado, deixe uma página pronta como exemplo. O <a href=\"https://blog.fottorama.com.br/blog/como-fazer-o-livro-de-assinaturas-seu-casamento/\">Fottorama mostra como montar o livro com fotos impressas na festa</a>. Na hora de contratar o serviço, peça para ver uma impressão de verdade e confira se ainda sobra espaço para escrever.",
+    "Vale perguntar ao fornecedor se ele consegue imprimir duas vias da mesma imagem e se entrega o arquivo digital. A resposta muda a conta do filme e o texto da plaquinha.",
+    "- <b>Câmera instantânea que só usa filme.</b> Para levar outra foto, o grupo precisa posar de novo. As duas poses podem sair diferentes.",
+    "- <b>Celular e impressora de fotos.</b> O arquivo fica no celular de quem fotografou. Se quiser duas vias iguais, combine a segunda impressão com quem estiver na mesa. A <a href=\"https://instax.com.br/blog/vem-que-tem-novi/instax-mini-link-2\">Instax explica como imprimir a partir do celular</a>.",
+    "- <b>Cabine ou totem contratado.</b> Confira se o pacote inclui a via do livro, a lembrancinha e a entrega digital. Peça o preço de cada via extra.",
+    "## Quantas folhas de filme levar?",
+    "Conte os grupos que devem parar na mesa. Num casamento de 120 pessoas, imagine 40 grupos de três. Se cada grupo fizer uma foto para o livro, serão 40 impressões. Com outra para o grupo levar, serão 80. Reserve, por exemplo, mais seis para testes e repetições. Nesse caso, a conta chega a <b>86 impressões</b>.",
+    "Se cada convidado quiser levar a própria cópia, a conta muda para 40 fotos no livro, 120 lembrancinhas e seis extras. São 166 impressões. Deixe claro no orçamento se a lembrancinha é por pessoa ou por grupo.",
+    "!cta",
+    "## Uma rotina simples para a mesa de recados",
+    "1. Deixe a página de exemplo aberta. Separe duas canetas que funcionem no papel escolhido e cantoneiras do tamanho da foto.",
+    "2. Enquanto uma pessoa cuida da câmera, outra convida o grupo a escrever. Assim ninguém precisa ficar esperando a foto aparecer para começar o recado.",
+    "3. Se a câmera não salvar um arquivo digital, ofereça uma segunda pose com o celular de alguém do grupo. A pessoa pode mandar essa foto pelo QR Code do casamento.",
+    "4. Antes de guardar o livro, confira se cada foto ficou junto do recado certo. Se for registrar as páginas para o casal, guarde essas imagens à parte. Um bilhete pessoal pode trazer uma história que a família prefere guardar só para os noivos.",
+    "### Texto para uma mesa com uma impressão por grupo",
+    "“A foto que sai da câmera fica aqui no nosso livro. Escreva uma lembrança ao lado dela e assine. Tirou outra no celular? Mande pelo QR Code para a gente guardar também.”",
+    "## Quando vale a pena ter um álbum com QR Code?",
+    "Se o fornecedor já entrega as imagens da cabine e é só isso que o casal quer, peça uma amostra e confirme o prazo. O álbum de evento faz sentido quando os noivos também querem receber as fotos dos celulares, inclusive as de quem passou a noite na pista e nem viu o livro.",
+    "Na volta da lua de mel, os dois podem escolher uma foto da madrinha e <a href=\"/pt-BR/personal/\">gravar a história daquele recado num álbum pessoal grátis</a>. Antes de publicar, confiram quem vai poder ouvir."
+  ],
+  "cta": {
+    "h2": "Mostre à equipe como funciona o envio",
+    "p": "Abra a demonstração, adicione uma foto e passe para a visão de Organizador. Oculte a foto e volte à visão de Convidado para conferir.",
+    "btn": "Testar agora →"
+  },
+  "cta2": {
+    "h2": "Separe o custo do álbum e o das impressões",
+    "p": "O plano Pequeno custa US$ 39,99 por evento e inclui 100 GB. Os convidados enviam fotos pelo navegador sem pagar. Filme, câmera e impressão ficam por conta do casal ou do fornecedor.",
+    "btn": "Ver preços →"
+  },
+  "faq": [
+    [
+      "O QR Code manda a foto direto para a impressora?",
+      "O QR Code do álbum recebe arquivos digitais. Quem cuida da impressão precisa selecionar a imagem e usar o sistema da impressora ou da cabine."
+    ],
+    [
+      "Dá para fotografar a foto de papel e enviar?",
+      "Dá. Use luz indireta, segure o celular paralelo à foto e confira se há reflexo. Guarde o papel também. A imagem feita com o celular é uma reprodução."
+    ],
+    [
+      "Quem pode ver as fotos enviadas pelos convidados?",
+      "Qualquer pessoa com o link de convidados pode entrar. O responsável pode escolher Oculto para manter o álbum fora do perfil público. Para revisar os envios antes de exibi-los, ative Reter fotos dos convidados antes da festa."
+    ]
+  ],
+  "related": [
+    "digital-guest-book",
+    "collect-wedding-photos-from-guests"
+  ],
+  "sources": [
+    "https://blog.fottorama.com.br/blog/como-fazer-o-livro-de-assinaturas-seu-casamento/",
+    "https://instax.com.br/blog/vem-que-tem-novi/instax-mini-link-2",
+    "https://www.kadubastos.com/instant%C3%A2neas",
+    "https://albums.ink/pt-BR/qr/",
+    "https://albums.ink/pt-BR/terms/",
+    "https://albums.ink/pt-BR/personal/"
+  ]
+}

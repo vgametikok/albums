@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "MX",
+  "query": "cómo pedir videos de felicitación para sorprender a los novios en su boda",
+  "date": "2026-12-31",
+  "title": "Cómo pedir videos para una sorpresa de boda | Albums.ink",
+  "desc": "Pide videos a quienes no podrán ir a la boda. Usa un mensaje para WhatsApp, un calendario de entrega y una prueba de sonido en el salón.",
+  "h1": "Cómo reunir mensajes para un video sorpresa de boda",
+  "lead": "La abuela de Nati no puede viajar a la boda. A Nati le encantaría escucharla contar cómo conoció a Fer, su futuro esposo. Si te toca organizar la sorpresa, antes de pedirle a la abuela que se grabe, averigua en qué pantalla se va a ver el video y quién lo va a editar.",
+  "body": [
+    "## Llama primero al salón y a quien va a editar",
+    "En Sonora, <a href=\"https://haciendacinco.mx/entretenimiento-para-bodas/\">Hacienda Cinco propone incluir mensajes de quienes no pudieron asistir</a>. Si vas a organizar la sorpresa, reserva unos minutos en el programa de la recepción. Pide que en la versión que reciben los novios solo diga “brindis familiar”.",
+    "Pregunta al proveedor de audio y video si la pantalla es horizontal o vertical, qué archivo puede reproducir y cómo saldrá el sonido por las bocinas. Confirma quién llevará la computadora y quién dará la señal para empezar.",
+    "Con esas respuestas, acuerda con la persona que edita cuánto debe durar cada saludo y hasta qué día acepta cambios. Por ejemplo, ocho mensajes de 12 segundos suman un minuto y 36 segundos antes de agregar la entrada y el cierre.",
+    "## Mensaje para copiar en WhatsApp",
+    "“Abue, estamos preparando una sorpresa para Nati y Fer. ¿Nos cuentas en 10 o 12 segundos qué hizo Fer la primera vez que fue a comer a tu casa? Grábate con el celular acostado, cerca de una ventana y sin la tele prendida. Deja un segundo de silencio al principio y al final. Mándalo por el enlace de abajo antes del domingo. Lo vamos a pasar en la boda. ¿Te parece bien?”",
+    "Cambia la pregunta para cada persona. A los amigos que los presentaron puedes pedirles que cuenten dónde estaban ese día. Si el salón pidió video vertical, cambia también la indicación sobre el celular.",
+    "## Dónde recibir los archivos sin echar a perder la sorpresa",
+    "Si solo esperas el video de la abuela, pídeselo directamente y acuerda cómo entregarlo para la edición. Cuando participan varias ramas de la familia, puede convenir un solo enlace para recibir los archivos.",
+    "Si usan Albums.ink, elijan como responsable a alguien que esté preparando la sorpresa. Antes de mandar el enlace, pongan el evento en <b>Oculto</b> y activen <b>Retener las fotos de los invitados</b>. Eviten usar una cuenta que los novios ya consultan.",
+    "Envíen el enlace de invitados en mensajes individuales. Cualquiera que lo reciba puede entrar. Si se reenvía al chat familiar donde están los novios, la sorpresa puede acabarse en ese momento.",
+    "!cta",
+    "## Un calendario para una boda en sábado",
+    "1. <b>Dos semanas antes.</b> Pide un video de prueba. Escúchalo con audífonos y revisa el tamaño. Una persona sin cuenta puede subir hasta 50 MB por video. La duración por sí sola no indica cuánto pesa el archivo.",
+    "2. <b>El domingo anterior.</b> Cierra tu lista de entregas. Pide que cada familiar te confirme por mensaje cuando termine de subir su video. Compara la lista con lo recibido y llama a quien falte.",
+    "3. <b>El miércoles.</b> Descarga el ZIP y revisa con quien edita si necesita algún original. <a href=\"/es/terms/\">Los videos del álbum pueden convertirse</a>. Conserva los archivos del celular hasta que el montaje esté listo.",
+    "4. <b>El sábado, antes de abrir el salón.</b> Reproduce el archivo final desde la computadora que se va a usar. Escucha el saludo de la abuela desde la última mesa. Si apenas se oye, todavía hay tiempo de ajustar el volumen.",
+    "Después de la fiesta, Nati puede elegir una foto del primer baile y <a href=\"/es/personal/\">grabarle una respuesta a su abuela en un álbum personal gratis</a>. Antes de publicarlo, puede elegir quién lo verá."
+  ],
+  "cta": {
+    "h2": "Prueba el recorrido con una foto",
+    "p": "Abre la demo, añade una foto y cambia a la vista de Organizador. Prueba a ocultarla. Los archivos de la demo se quedan en esa pestaña.",
+    "btn": "Probar la demo →"
+  },
+  "cta2": {
+    "h2": "Haz el presupuesto de la sorpresa",
+    "p": "El plan Pequeño cuesta 39.99 USD por evento e incluye 100 GB. Quienes mandan sus mensajes no pagan. La edición y la proyección se cotizan aparte.",
+    "btn": "Ver precios →"
+  },
+  "faq": [
+    [
+      "¿Qué hago si el video pasa de 50 MB?",
+      "Pide un fragmento más corto y revisa el tamaño de esa copia. Si la persona que va a editar necesita el archivo completo, usa el medio de entrega que te indique y conserva el original."
+    ],
+    [
+      "¿El álbum arma el video para proyectarlo?",
+      "El álbum reúne los archivos. Alguien tiene que elegir los fragmentos, montarlos y entregar el video final en el formato que acepte el salón."
+    ],
+    [
+      "¿Desde cuándo corren los seis meses de almacenamiento?",
+      "Desde la primera subida al álbum real, incluso si es una prueba. Abrir el enlace o probar una foto en la demo no inicia ese plazo."
+    ]
+  ],
+  "related": [
+    "voice-guest-book",
+    "collect-wedding-photos-from-guests"
+  ],
+  "sources": [
+    "https://haciendacinco.mx/entretenimiento-para-bodas/",
+    "https://eurek.com.mx/servicios/foto-y-video/",
+    "https://www.videourgente.com/servicios/video-sorpresa.php",
+    "https://albums.ink/es/qr/",
+    "https://albums.ink/es/terms/",
+    "https://albums.ink/es/personal/"
+  ]
+}

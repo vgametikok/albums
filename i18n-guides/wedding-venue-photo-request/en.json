@@ -1,0 +1,68 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "GB",
+  "query": "how to ask for wedding photos for a venue website",
+  "date": "2026-12-31",
+  "title": "Wedding venue photo request email and checklist | Albums.ink",
+  "desc": "Ask for wedding photos for your venue website. Use two short emails, a list of useful room views and a simple record of where each image can appear.",
+  "h1": "How should a wedding venue ask for photos for its website?",
+  "lead": "A couple on a showround asks whether 80 people can sit down for dinner and still have space for a band. Your brochure shows a beautiful table for six. What you need is a picture taken from the doorway, with the last row of tables and the band in the same frame.",
+  "body": [
+    "## Start with the question your next couple will ask",
+    "Give the photographer one specific request before the wedding. Check with the couple first and accept that their coverage takes priority. If you need a guaranteed set of images by a fixed date, book time for venue photography.",
+    "- <b>Where will the band go?</b> Ask for a wide view once the instruments and tables are in place. Note the actual number of covers on the function sheet.",
+    "- <b>What happens if it rains?</b> Look for the indoor drinks reception in use. A photograph of guests moving between the two rooms can explain the route.",
+    "- <b>What will our guests see?</b> A picture from a seated guest’s eye level tells you whether the flowers block the view of the top table.",
+    "## An email for the photographer",
+    "“Hi Jo, Sam and Kit are happy for me to ask about a photograph from Saturday. Did you get a view from the long gallery doorway looking towards the band? We’d like to illustrate the 80-cover layout on our venue’s dining page. Could you send a preview and let me know the fee, permitted use and credit line? We can wait until the couple have received their gallery.”",
+    "Include the page link. If all you need is one published image, a reply with the agreed file and terms may be enough. Leave the couple’s full gallery and download PIN with them.",
+    "!cta",
+    "## A different request for a guest photograph",
+    "Sometimes the useful view is on a guest’s phone. Ask the couple to pass on a request to the person who took it. Let that person decide whether to get in touch.",
+    "“Would you mind forwarding this to whoever took the photograph from table eight? We’d love to show the view towards the speeches on our dining page. If they’re interested, could they email Alex in the events office? It’s fine to say no.”",
+    "If the couple are already collecting guest pictures in an Albums.ink event album, they can look through it themselves. <a href=\"/terms\">Contributors keep their rights</a>. Even if the organiser sends a ZIP, check how you may use each picture. Leave an anonymous image out if you can’t identify the photographer.",
+    "## Keep a record with the approved file",
+    "Keep the <a href=\"https://www.gov.uk/using-somebody-elses-intellectual-property/copyright\">agreed uses and any time limit</a> with the image. A useful entry in the venue’s shared folder might read “Long gallery, dinner for 80. Dining page only. Landscape crop agreed. Credit Jo Ellis. Review with next year’s brochure.” Keep the photographer’s actual reply with the note.",
+    "Before it goes online, check that the couple and people shown are comfortable with that use. Zoom in on place cards and the seating plan. If names are legible, ask for another view or an agreed crop.",
+    "Venue consultant <a href=\"https://kellychandlerconsulting.co.uk/wedding-consulting-blog/killer-social-media-content-that-your-audience-will-love-and-mistakes-to-avoid/\">Kelly Chandler recommends crediting the people who helped create the scene</a>. Ask the planner and florist how they’d like their names written.",
+    "The photos that mean the most to a couple may be the ones a venue will never use. If the best picture of the speeches is a close-up of a family joke, they can <a href=\"/personal/\">save it in a free personal album</a> and record what made everyone laugh."
+  ],
+  "cta": {
+    "h2": "Show a couple how guest review works",
+    "p": "In the demo, hide a picture in Host view and switch back to Guest view. The couple can see what an organiser controls before choosing who will run their album.",
+    "btn": "Try the demo →"
+  },
+  "cta2": {
+    "h2": "When the couple wants to collect guest photos",
+    "p": "The Small event album costs US$39.99 for 100 GB. Each wedding needs its own album. Photography and permission to use images in venue marketing are separate arrangements.",
+    "btn": "See prices →"
+  },
+  "faq": [
+    [
+      "Should we ask the couple or the photographer first?",
+      "Ask whether the couple are happy for you to approach the photographer. Then send the photographer a specific request for the image, the intended page and any proposed crop."
+    ],
+    [
+      "Can we use a website image in our wedding fair adverts?",
+      "Check what was agreed for that file. If the reply only covers the dining page, ask about the advert separately before sending artwork to print."
+    ],
+    [
+      "Who downloads the guest photographs?",
+      "The event owner can save the ZIP. Ask them to keep a copy before the six-month storage period ends. It starts with the first upload. The venue can request a selected picture without receiving the whole archive."
+    ]
+  ],
+  "related": [
+    "collect-wedding-photos-from-guests",
+    "how-to-collect-photos-from-event-guests"
+  ],
+  "sources": [
+    "https://venuebusinessbootcamp.com/faq-how-do-i-get-photos-of-my-venue-from-wedding-photographers/",
+    "https://kellychandlerconsulting.co.uk/wedding-consulting-blog/killer-social-media-content-that-your-audience-will-love-and-mistakes-to-avoid/",
+    "https://www.awesomeyorkshireweddings.co.uk/submit-your-real-wedding/",
+    "https://albums.ink/qr/",
+    "https://albums.ink/terms",
+    "https://albums.ink/personal/",
+    "https://www.gov.uk/using-somebody-elses-intellectual-property/copyright"
+  ]
+}

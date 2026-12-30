@@ -1,0 +1,71 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ES",
+  "query": "cómo organizar una gymkana fotográfica de empresa por equipos y puntuar las fotos",
+  "date": "2026-12-31",
+  "title": "Cómo puntuar una gymkana fotográfica de empresa | Albums.ink",
+  "desc": "Recoge las fotos de una gymkana de empresa por equipos. Incluye cuatro retos, una hoja de puntuación sencilla y una regla de desempate.",
+  "h1": "Cómo recoger y puntuar las fotos de una gymkana de empresa",
+  "lead": "Seis equipos vuelven al hotel con cuatro fotos cada uno. En el álbum ya hay tres imágenes del mismo arco. ¿Cuál es la del equipo Verde? Para saberlo, basta con que en cada foto se vea una tarjeta con el nombre del equipo y el número de la prueba.",
+  "body": [
+    "## Prepara el sistema de entrega antes de salir",
+    "En un <a href=\"https://www.bcn-adventure.com/es/actividad/gymcana-de-fotos\">rally fotográfico por Barcelona</a>, una de las pruebas consiste en localizar y reproducir una imagen. Si varios equipos llegan al mismo sitio, sus fotos se parecerán mucho. Conviene poder reconocerlas incluso después de descargarlas.",
+    "Entrega a cada equipo cuatro tarjetas. Escribe, por ejemplo, <b>VERDE 1</b>, <b>VERDE 2</b>, <b>VERDE 3</b> y <b>VERDE 4</b>. Usa letras grandes. Así nadie tendrá que distinguir los colores en una foto tomada a contraluz.",
+    "Una persona se encarga de enviar las cuatro fotos elegidas. Otra comprueba antes que se lean las tarjetas. Quien prefiera no salir en las imágenes puede encargarse del encuadre o de buscar la siguiente pista.",
+    "## Cuatro pruebas para el entorno de la sede",
+    "1. <b>La réplica.</b> «Buscad el detalle de la fachada que aparece en la foto de referencia. Repetid el encuadre con la tarjeta en una esquina.»",
+    "2. <b>La inicial.</b> «Formad la primera letra del nombre de la empresa con objetos que llevéis encima. Debe poder leerse sin girar el móvil.»",
+    "3. <b>El reflejo.</b> «Buscad una superficie en la que se vean reflejados dos objetos del equipo. La tarjeta puede quedar fuera del reflejo para que se lea bien.»",
+    "4. <b>El relevo.</b> «Fotografiad el momento en que una mano pasa la tarjeta a otra. Las dos manos y el número tienen que verse en la misma imagen.»",
+    "Recorre la zona antes de imprimir las pistas. Elige lugares accesibles donde sea fácil evitar caras de transeúntes, matrículas y acreditaciones. Si el hotel tiene zonas reservadas, delimita el recorrido con el personal de sala.",
+    "!cta",
+    "## Cómo recibir las fotos sin dar pistas a los demás",
+    "Si la agencia ya ha contratado una actividad que incluye la entrega y la puntuación, prueba ese sistema. Si organizas la dinámica por tu cuenta, puedes usar un álbum de evento y llevar los puntos en una hoja de cálculo.",
+    "En Albums.ink, elige <b>Oculto</b> y activa <b>Retener las fotos de los invitados</b> antes del primer envío. El organizador revisa las fotos y decide cuáles muestra. Comparte el enlace solo con los participantes. Cualquier persona que lo reciba puede unirse.",
+    "Reúne a los portavoces al terminar. Comprueba en el móvil de la organización que haya una imagen legible por equipo y prueba. Con seis equipos y cuatro pruebas hacen falta 24 casillas. Dos fotos del equipo Azul en la prueba 3 siguen ocupando una sola casilla.",
+    "## Una hoja de puntuación que se pueda explicar",
+    "Usa una fila por equipo y cuatro columnas de puntuación, una por prueba. Asigna <b>dos puntos</b> si se cumple la consigna y se lee la tarjeta, <b>uno</b> si se reconoce el equipo pero falta parte del reto y <b>cero</b> si no hay entrega identificable.",
+    "Copia esta cabecera en la hoja del jurado y añade una fila por equipo.",
+    "<b>Equipo | Réplica | Inicial | Reflejo | Relevo | Total sobre 8 | Incidencias</b>",
+    "Verde | 2 | 1 | 2 | 2 | 7 | La inicial solo se lee al girar el móvil.",
+    "En caso de empate, gana quien tenga más pruebas de dos puntos. Si sigue el empate, el jurado compara las réplicas con la foto de referencia. Anuncia ambas condiciones antes de salir.",
+    "Al entregar los premios, pide permiso para compartir las fotos seleccionadas. Si te apetece repetir los retos en un cumpleaños familiar, puedes <a href=\"/es/personal/\">reunir las fotos que ya tienes en un álbum personal gratuito</a> y grabar la historia de la pista más difícil."
+  ],
+  "cta": {
+    "h2": "Ensaya la revisión de una entrega",
+    "p": "Añade tres fotos de prueba en la demo, pasa a Organizador y oculta una. Vuelve a Invitado para ver el resultado. Los puntos se anotan por separado.",
+    "btn": "Probar la demo →"
+  },
+  "cta2": {
+    "h2": "Calcula el coste por evento",
+    "p": "El plan Pequeño cuesta 39,99 USD e incluye 100 GB. Los participantes pueden enviar las fotos desde el navegador del móvil sin crear una cuenta.",
+    "btn": "Ver precios →"
+  },
+  "faq": [
+    [
+      "¿Se necesita un código QR por equipo?",
+      "Un solo código sirve si todos participan en el mismo evento y pueden compartir un álbum. Identifica cada entrega con su tarjeta. Si hace falta aislar a los equipos entre sí, un enlace común no ofrece esa separación."
+    ],
+    [
+      "¿Cómo se corrige una foto repetida?",
+      "Antes de cerrar el recuento, pide al portavoz que señale la imagen definitiva. Anota su elección en la hoja y deja la otra sin puntuar."
+    ],
+    [
+      "¿Puede ganar el primero que suba la foto?",
+      "La cobertura puede variar durante el recorrido. Si quieres premiar la rapidez, coloca una persona en la meta que registre la hora de llegada de cada equipo."
+    ]
+  ],
+  "related": [
+    "company-party-photo-sharing",
+    "how-to-collect-photos-from-event-guests"
+  ],
+  "sources": [
+    "https://www.bcn-adventure.com/es/actividad/gymcana-de-fotos",
+    "https://www.teambuildinggo.es/actividades/gymkhana-fotografica-y-digital/",
+    "https://barcelonatours.net/es/team-building-en-barcelona/gincana-fotografica",
+    "https://albums.ink/es/qr/",
+    "https://albums.ink/es/terms/",
+    "https://albums.ink/es/personal/"
+  ]
+}
