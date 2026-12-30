@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "BR",
+  "query": "álbum de fotos com QR Code para comissão de formatura",
+  "date": "2026-12-30",
+  "title": "Fotos do baile de formatura com QR Code por turma | Albums.ink",
+  "desc": "A comissão de formatura vai dividir o baile com outra turma? Decida quantos álbuns usar, confira as mesas com o cerimonial e mande o link certo às famílias.",
+  "h1": "Um QR Code por turma ou um só para as fotos do baile de formatura?",
+  "lead": "A avó sentou na mesa de Enfermagem, mas a neta se formou em Nutrição. Ela pega o cartão que diz “Mande suas fotos”. Para qual turma vai a foto das duas? Antes de mandar a arte para a gráfica, coloque o nome do curso no cartão e no álbum.",
+  "body": [
+    "## Quem vai poder ver as fotos?",
+    "A comissão de formatura pode começar com uma pergunta no grupo. “Tudo bem a turma de Enfermagem ver as fotos das famílias de Nutrição e vice-versa?” A resposta muda o orçamento.",
+    "- <b>Todo mundo quer ver as fotos das duas turmas.</b> Um álbum com os dois cursos no título pode atender ao evento. Escolham quem vai comprar, revisar os envios e baixar os arquivos.",
+    "- <b>Cada turma quer cuidar das próprias fotos.</b> Separem os álbuns e os links. Cada responsável compra um álbum. Identifiquem os cartões pelo nome do curso, mesmo que usem cores diferentes.",
+    "- <b>Cada família só pode ver as próprias fotos.</b> Um link coletivo não resolve isso. Combinem com a empresa de fotografia uma entrega individual.",
+    "### Quanto reservar no orçamento",
+    "O álbum Pequeno, com 100 GB, custa US$ 39,99 por evento. Dois álbuns desse tamanho saem por US$ 79,98. Registre os valores em dólares na planilha da comissão e lance a impressão dos cartões à parte.",
+    "## O que levar para a montagem",
+    "Peça ao cerimonial o mapa de mesas atualizado. Anote o número, o curso, o título do álbum e quem conferiu cada cartão. Em mesas com famílias de cursos diferentes, retire os cartões e mande o link pelo grupo de cada turma.",
+    "1. Dê um nome fácil de conferir ao álbum, como <b>Nutrição · Turma 2026.2 · Baile</b>. Repita esse nome na frente do cartão.",
+    "2. Separe os cartões por curso. Na primeira mesa de cada lote, leia o QR com a câmera do celular e confira o título na tela. Repita a conferência nas mesas que mudaram de lugar.",
+    "3. Escolha <b>Oculto</b> para manter o álbum fora do feed público. Ative <b>Reter fotos dos convidados</b> se a comissão quiser revisar as imagens antes de liberá-las. Qualquer pessoa com o link pode entrar. Envie só para o grupo da turma.",
+    "!cta",
+    "## Mensagem para quem ficou com as fotos no celular",
+    "“Pessoal de Nutrição, quem fotografou a entrada da turma de frente? A gente só tem fotos de costas! Mandem uma ou duas aqui pelo link do baile. Confiram se aparece Nutrição na tela antes de escolher as fotos. Dá para enviar de casa pelo Wi-Fi.”",
+    "Cole o link de convidados logo abaixo da mensagem. Quem recebeu pelo WhatsApp já está com o celular na mão e pode tocar direto no link.",
+    "## E as fotos da colação?",
+    "Confirme as regras da instituição antes de combinar qualquer registro. A <a href=\"https://www.faculdadepaulopicanco.edu.br/colacao-de-grau\">Faculdade Paulo Picanço</a>, por exemplo, indica espaços e horários para as fotos. Alinhe a cobertura oficial com o cerimonial e deixe claro que o convite acima é para as fotos do baile.",
+    "Em casa, a formanda pode escolher a foto com a avó e <a href=\"/pt-BR/personal/\">gravar a história das duas num álbum pessoal grátis</a>. O rascunho fica privado. Na hora de publicar, a opção Público já vem marcada. Confira quem vai poder ver antes de confirmar."
+  ],
+  "cta": {
+    "h2": "Faça um ensaio com a comissão",
+    "p": "Abra o álbum de teste, escolha Organizador e oculte uma foto. Volte à visão de Convidado para conferir. As fotos de teste ficam só nessa aba.",
+    "btn": "Testar agora →"
+  },
+  "cta2": {
+    "h2": "Compare os planos antes de fechar o rateio",
+    "p": "Para escolher o espaço, leve em conta quantas fotos e vídeos vocês esperam receber e o tamanho dos arquivos. Os convidados não pagam para enviar.",
+    "btn": "Ver preços →"
+  },
+  "faq": [
+    [
+      "O baile e a colação em outra data entram no mesmo pagamento?",
+      "Cada compra cobre um evento. Se a comissão quiser coletar fotos de dois eventos distintos pelo QR Code, reserve uma compra para cada um."
+    ],
+    [
+      "Uma mãe pode mandar o vídeo inteiro da entrada?",
+      "Sem conta, o limite é de 50 MB por vídeo e 30 MB por foto. Se o vídeo passar do limite, peça um trecho curto e guarde o original."
+    ],
+    [
+      "Quem fica com o arquivo da turma depois do baile?",
+      "Escolham o responsável antes da compra. Quem administra o álbum baixa o ZIP, confere se ele abre e guarda uma cópia no local combinado. O prazo de armazenamento é de seis meses a partir do primeiro envio."
+    ]
+  ],
+  "related": [
+    "festa-de-formatura",
+    "how-to-collect-photos-from-event-guests"
+  ],
+  "sources": [
+    "https://everytake.me/formatura",
+    "https://momentos.fousen.com.br/eventos/formatura/",
+    "https://www.faculdadepaulopicanco.edu.br/colacao-de-grau",
+    "https://albums.ink/pt-BR/qr/",
+    "https://albums.ink/pt-BR/terms/"
+  ]
+}

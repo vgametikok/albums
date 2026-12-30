@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "GB",
+  "query": "festival photo sharing QR code poor signal",
+  "date": "2026-12-30",
+  "title": "Festival photo sharing with patchy reception | Albums.ink",
+  "desc": "Collect festival photos by QR code when mobile reception is patchy. Give stewards a script, send a link after the gig and allow time to review fan uploads.",
+  "h1": "How to collect festival photos when the signal drops",
+  "lead": "At soundcheck the QR sign works. By the encore a fan can open the camera, but the page won’t load. Give them a way to send the photo from home. A link in the next day’s message matters as much as the sign at the venue.",
+  "body": [
+    "## How will people find the link tomorrow?",
+    "Ask the person who sends ticket-holder updates to save a line in the thank-you email for the guest link. Use the same link as the QR code. That way someone who missed the sign can still join in.",
+    "If you can’t reach people afterwards, put the code on the back of the pocket programme. Keep it away from the entry barcode. Print “Festival photos • send yours from home” beside it.",
+    "## Check the sign before and after the gates open",
+    "The <a href=\"https://www.merseafestival.org.uk/mersea-island-festival-2026-camper-info/\">Mersea Island Festival guide for campers</a> tells visitors exactly where the Wi-Fi works best. Find the equivalent spot at your venue and mark it on the stewards’ map. Try two mobile networks at the signs as well.",
+    "1. At the information tent, scan the finished sign. Check that the festival name appears. The camera can recognise a code even when the phone can’t load the page.",
+    "2. At the busiest interval, check again on mobile data. If the page stalls, give stewards the take-home message below. Leave the exit clear.",
+    "3. Before you share the link, ask the organiser to set the event to <b>Hidden</b> and switch on <b>Hold guest photos</b>. Anyone with the link can join, so send it to ticket holders and keep it off public pages.",
+    "### A line for stewards",
+    "“You can do it from home. Keep the programme and scan the code on the back when you’ve got Wi-Fi.”",
+    "!cta",
+    "## Give people a reason to open the message",
+    "“Were you there when the brass band marched through the campsite? We’d love one photo of your group from that moment. Tap the festival album link when you’re on Wi-Fi. Please check everyone in the picture is happy to be included.”",
+    "Make “festival album” a link. A QR image on its own is awkward to use on the phone that’s displaying the message. Check the artist’s photography rules before inviting pictures of a performance.",
+    "## Budget for review as well as storage",
+    "Say 80 people each send four photos averaging 5 MB. That’s about 1.6 GB before processing. Add 100 short clips of 40 MB each and you’ve got another 4 GB.",
+    "The 320 photos alone take 26 minutes and 40 seconds to review at five seconds each. Put someone on the rota for the videos too. A hundred 20-second clips take just over 33 minutes to watch.",
+    "The <a href=\"https://www.folkinafield.co.uk/photo-share\">Folk in a Field submission form</a> asks separately about promotional use. Build that question into your own process. On Albums.ink a guest can contribute anonymously. If you can’t reach the photographer to ask, leave that image out of the sponsor pack.",
+    "A family on the campsite may want to keep their photos of the trip to themselves. They can <a href=\"/personal/\">make a free personal album</a>, record the story of the journey home and choose who sees it."
+  ],
+  "cta": {
+    "h2": "Practise the review with a steward",
+    "p": "Hide a sample photo in Host view and switch back to Guest view. To check reception on site, use the real guest link.",
+    "btn": "Try the demo →"
+  },
+  "cta2": {
+    "h2": "Size the album for the files you expect",
+    "p": "Small costs US$39.99 for 100 GB for one event. Compare larger plans if you expect lots of clips. Save the ZIP before the six-month storage period ends.",
+    "btn": "See prices →"
+  },
+  "faq": [
+    [
+      "Will photos upload offline?",
+      "No. Keep the originals on the phone. Open the link once you have a connection and check the upload has finished before closing the page."
+    ],
+    [
+      "Can we ask for a full recording of the set?",
+      "Check the artist’s rules first. Guests without an account can upload videos up to 50 MB per file and photos up to 30 MB each. A long recording can easily exceed that limit."
+    ],
+    [
+      "Does the first poster scan start the storage period?",
+      "The six months start with the first real upload, including a test file. Scanning a sign or trying the separate demo doesn’t start it."
+    ]
+  ],
+  "related": [
+    "how-to-collect-photos-from-event-guests",
+    "best-photo-sharing-app-for-events"
+  ],
+  "sources": [
+    "https://www.folkinafield.co.uk/photo-share",
+    "https://www.merseafestival.org.uk/mersea-island-festival-2026-camper-info/",
+    "https://www.glastonburyfestivals.co.uk/history/upload-your-images/",
+    "https://albums.ink/qr/",
+    "https://albums.ink/terms"
+  ]
+}

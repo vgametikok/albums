@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "US",
+  "query": "guest photo add-on for wedding photographers",
+  "date": "2026-12-30",
+  "title": "A guest photo add-on for wedding photographers | Albums.ink",
+  "desc": "Quote a QR album separately from your wedding gallery. Get sample proposal wording, a cost example and a handoff checklist for the couple and planner.",
+  "h1": "How to price a guest photo add-on as a wedding photographer",
+  "lead": "“Can our friends send you their pictures too?” Before you say yes, ask what the couple wants back. A folder of phone photos is one job. Picking twelve to sit alongside your portraits in a printed book is another. Quote them separately.",
+  "body": [
+    "## Who should buy the QR album?",
+    "If the couple wants to review photos over breakfast the next day, have one of them buy the QR album. Walk them through setup on a call and ask them to send you the guest QR file. They keep the controls and can download the ZIP themselves. You never need their password.",
+    "If your studio buys the album, include time to review uploads, export the files and deliver them. Tell the couple how to send you a removal request and when you’ll make the final export. A guest link lets them contribute. It doesn’t give them your organizer controls.",
+    "## What goes on the estimate?",
+    "Suppose your studio charges $80 an hour. Half an hour to set up the album and proof the sign costs $40. The Small album costs $39.99 for one event and includes 100 GB. That comes to <b>$79.99 before printing or photo selection</b>.",
+    "If the couple buys the album directly, your invoice is just $40. If you buy it and spend another 45 minutes reviewing and delivering photos, add $60. Your invoice comes to $139.99 before prints. Substitute your own rate and hours when you quote.",
+    "### Wording for a couple who wants to run the album",
+    "“I’ll help you set up a QR album for your guests and send your planner one print-ready sign. You’ll buy the album, decide which guest photos to show and keep the download. I’ll deliver my edited gallery separately. If you pick a guest photo for the book, I’ll check the file and quote any retouching first.”",
+    "!cta",
+    "## What to hand the planner",
+    "1. Send the sign with the couple’s names and date in the filename. Ask the planner to scan the printed code on a phone and read the event name back to you.",
+    "2. Give the DJ one specific request. Try “Did you see Sam teaching Grandpa the dance? Send the couple your best photo using the card on your table.”",
+    "3. Name the person reviewing uploads. If the couple wants to check each one first, have the owner turn on <b>Hold guest photos</b> before the reception.",
+    "## When a phone photo makes the book",
+    "Ask the guest for the original and permission to use it. The <a href=\"/terms\">event ZIP contains the stored copies</a>. Photos are optimized to a maximum of 3,840 pixels on the long side. Check the crop against the lab’s print requirements before promising a full spread.",
+    "Label the delivery folders “Guest photos” and “Edited wedding gallery.” Set a reminder to save the event ZIP well before six months from the first upload. A test upload to the real event starts that clock too.",
+    "The couple can also <a href=\"/personal/\">start a free personal album</a> with the dance photo and record what Grandpa said afterward. Remind them to check who can see it before publishing."
+  ],
+  "cta": {
+    "h2": "Rehearse the handoff with the couple",
+    "p": "Open the sample album, switch to Host view and hide a photo. Switch back to Guest view to see the change. The demo stays in this tab.",
+    "btn": "Try the demo →"
+  },
+  "cta2": {
+    "h2": "Check the album cost before you quote",
+    "p": "Compare storage for this wedding. Guests can contribute from their phone browsers without paying or creating an account.",
+    "btn": "See prices →"
+  },
+  "faq": [
+    [
+      "Do we need another album if our gallery already accepts guest uploads?",
+      "You may already have what you need. Try a guest upload on a phone, check who can review it and see whether the couple can download guest files separately."
+    ],
+    [
+      "Can my studio reuse the same QR sign next weekend?",
+      "Reuse the layout. Each wedding needs its own event purchase and guest code. Check the event name on the new proof before sending it to the venue."
+    ],
+    [
+      "Can I promise an edited gallery of guest photos?",
+      "Only if you budget for it. Agree on how many photos, who selects them, when you need the originals and what happens if a file is too small to print."
+    ]
+  ],
+  "related": [
+    "collect-wedding-photos-from-guests",
+    "wedding-qr-code-table-signs"
+  ],
+  "sources": [
+    "https://www.vsco.co/galleries/collaborative-wedding-gallery",
+    "https://wedclic.com/pros/photographers",
+    "https://albums.ink/qr/",
+    "https://albums.ink/terms",
+    "https://albums.ink/personal/"
+  ]
+}

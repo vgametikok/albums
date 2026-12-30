@@ -1,0 +1,67 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "MX",
+  "query": "imprimir código QR para fotos de boda en acrílico",
+  "date": "2026-12-30",
+  "title": "Imprimir un QR para fotos de boda en acrílico | Albums.ink",
+  "desc": "Prueba el QR de las fotos de boda antes de autorizar el tiraje. Guía para imprentas con margen, fondo blanco, revisión del enlace y texto de visto bueno.",
+  "h1": "Cómo probar un QR para fotos de boda en acrílico antes del tiraje",
+  "lead": "El QR se lee a la primera en el PDF. Ya en la mesa, se ve el mantel de flores a través del acrílico y el celular no lo reconoce. Antes de imprimir las 18 piezas, pide una muestra con el acabado y la base que se usarán en el salón.",
+  "body": [
+    "## ¿Qué le pido a la pareja?",
+    "Pide el nombre de la boda tal como aparece en el álbum, el archivo del código y el enlace de invitados por separado. Así puedes distinguir un error de impresión de un enlace equivocado.",
+    "En Albums.ink, quien administra el evento puede usar <b>Descargar QR</b> para enviarte el archivo SVG. Conserva el cuadro blanco al colocarlo en el diseño. Si te mandaron una captura de pantalla, pide el archivo antes de ajustar el tamaño.",
+    "Abre el enlace en una ventana privada sin iniciar sesión. Revisa el nombre del evento y busca el botón <b>Añadir fotos sin iniciar sesión</b>. Si llegas a la página de precios, a una confirmación de asistencia o a un álbum de prueba, detén el pedido.",
+    "## ¿Cuánto blanco dejo alrededor?",
+    "Para un QR convencional, <a href=\"https://www.qrcode.com/en/howto/code.html\">DENSO WAVE indica un margen libre de cuatro módulos por lado</a>. Un módulo es uno de los cuadritos más pequeños del código.",
+    "Supón que cada módulo mide 0.8 mm al imprimir. Deja 3.2 mm libres por lado. Un símbolo de 33 módulos mediría 26.4 mm y ocuparía 32.8 mm con los márgenes. Es un ejemplo de cálculo. Mide el código de tu pedido y, si ya trae el margen, consérvalo sin volver a sumarlo.",
+    "En acrílico transparente, revisa con el taller cómo saldrá el blanco. Pide una capa de blanco opaco debajo de todo el cuadro, incluido el margen. Pon las iniciales y la fecha fuera de esa zona.",
+    "!cta",
+    "## Prueba una pieza con la base puesta",
+    "1. Colócala sobre un mantel claro y luego sobre uno oscuro. Si solo funciona en el claro, revisa la opacidad del fondo.",
+    "2. Si el código se lee al inclinar la pieza, comprueba dónde pega el reflejo de las lámparas. Prueba otro ángulo de la base o un acabado mate y vuelve a escanear.",
+    "3. Pídele a otra persona que lo escanee desde su lugar con un segundo celular. Que te diga qué nombre aparece en pantalla sin que tú se lo adelantes.",
+    "4. Si cada mesa lleva un diseño distinto, abre cada archivo final y revisa el destino. Es fácil dejar el código de la boda anterior al duplicar un diseño.",
+    "### Visto bueno por WhatsApp",
+    "“Revisé la muestra con base para la boda de Ana y Luis. Al escanear el QR desde la mesa vi el álbum correcto. Autorizo 18 piezas del archivo mesas-v3 con fondo blanco opaco.”",
+    "Guarda la versión aprobada con la orden. Si la pareja usa <b>Reemplazar el enlace</b>, <a href=\"/es/terms/\">los códigos anteriores dejan de funcionar</a>. Pide el SVG nuevo y repite la prueba antes de continuar.",
+    "## Separa la impresión del servicio del álbum",
+    "En la cotización, indica quién paga el álbum y quién se queda con el acceso para revisar las fotos y descargar el ZIP. Si la pareja ya tiene sus fotos y solo quiere contar la historia de la boda, puede <a href=\"/es/personal/\">crear un álbum personal gratis con su voz</a>."
+  ],
+  "cta": {
+    "h2": "Enséñales a los novios qué hará el invitado",
+    "p": "Abre la demo para ver cómo se agregan fotos. Para imprimir, usa el QR del evento que te entregue la pareja.",
+    "btn": "Probar la demo →"
+  },
+  "cta2": {
+    "h2": "Incluye el importe correcto en la cotización",
+    "p": "El álbum Pequeño cuesta 39.99 USD por evento e incluye 100 GB. La imprenta cotiza las piezas y las bases por separado.",
+    "btn": "Ver precios →"
+  },
+  "faq": [
+    [
+      "¿Tengo que subir una foto para aprobar el tiraje?",
+      "Para comprobar el destino, basta con abrir el código y verificar el evento. El primer archivo que se sube al álbum real inicia los seis meses de almacenamiento, aunque sea una prueba."
+    ],
+    [
+      "¿Puedo mostrar la pieza terminada en el catálogo del taller?",
+      "Prepara otra versión sin el código activo. Cualquiera que consiga el enlace de invitados puede entrar al evento."
+    ],
+    [
+      "¿Y si la invitación se manda por WhatsApp?",
+      "Incluye el enlace de invitados como texto que se pueda tocar. Así quien la recibe en el celular puede abrir el álbum en ese mismo dispositivo."
+    ]
+  ],
+  "related": [
+    "wedding-qr-code-table-signs",
+    "collect-wedding-photos-from-guests"
+  ],
+  "sources": [
+    "https://fotomoments.mx/",
+    "https://www.qrcode.com/en/howto/code.html",
+    "https://www.qrcode.com/en/howto/cell.html",
+    "https://albums.ink/es/qr/",
+    "https://albums.ink/es/terms/"
+  ]
+}

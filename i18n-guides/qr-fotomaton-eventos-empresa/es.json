@@ -1,0 +1,65 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ES",
+  "query": "QR fotomatón eventos de empresa descargar o subir fotos",
+  "date": "2026-12-30",
+  "title": "¿Qué hace el QR de un fotomatón de empresa? | Albums.ink",
+  "desc": "Distingue la descarga del fotomatón de la subida de fotos del móvil. Dos carteles y una prueba para agencias que organizan congresos y cenas de empresa.",
+  "h1": "¿Para qué sirve el QR del fotomatón en un evento de empresa?",
+  "lead": "«He escaneado el código y me pide que suba una foto. ¿Dónde está la que nos acabamos de hacer?» Si en tu congreso hay un fotomatón y un álbum de los asistentes, pon un verbo distinto en cada cartel. En la cabina, «Descarga». En la zona de encuentro, «Sube».",
+  "body": [
+    "## Antes de aceptar el presupuesto del fotomatón",
+    "Pide al proveedor que te enseñe qué ve una persona al escanear el código. Por ejemplo, <a href=\"https://www.flashandprint.com/fotomaton-para-empresas/\">Flash and Print ofrece al asistente la descarga de su foto</a> y envía a la empresa un enlace con todas las imágenes de la cabina.",
+    "Averigua si el asistente puede ver solo su tira o toda la galería. Luego prueba con una foto del equipo hecha con tu móvil durante la cena. ¿Dónde la subirías? ¿Podría el cliente revisarla antes de que la vea el resto de los asistentes?",
+    "Si el proveedor ya recoge esas fotos y permite revisarlas y descargarlas, quizá tengas el servicio cubierto. Si solo entrega las de la cabina, presupuesta un álbum de invitados para el resto de la jornada.",
+    "## Dos carteles que resuelven dos dudas",
+    "### Junto a la salida de la cabina",
+    "«<b>Descarga tu tira del fotomatón.</b> Escanea el código que aparece en la pantalla al terminar.»",
+    "Adapta la frase al equipo contratado. Si cada sesión genera su propio código, evita reproducir en la cartelería el de una sesión de prueba.",
+    "### En las mesas del cóctel",
+    "«<b>Sube una foto del encuentro.</b> Elige una de tu móvil en la que salga tu equipo. Revisaremos las fotos antes de enseñarlas. Evita las acreditaciones y las pantallas de trabajo.»",
+    "Para poder prometer esa revisión, activa <b>Retener las fotos de los invitados</b> en Albums.ink antes de repartir el enlace. Elige <b>Oculto</b> si quieres mantener el evento fuera del perfil público.",
+    "!cta",
+    "## Ensayo de la agencia con dos móviles",
+    "1. Con el primero, haz una sesión de prueba en el fotomatón. Descarga la tira. Comprueba si al abrir otra sesión sigue a la vista la anterior y coméntalo con el proveedor.",
+    "2. Con el segundo, escanea el cartel del cóctel. Debe aparecer el nombre del evento y la opción de añadir fotos sin iniciar sesión. Si ambos códigos abren la misma pantalla, comprueba los archivos enviados a imprenta.",
+    "3. Pide a alguien ajeno al montaje que te enseñe dónde conseguiría su tira y dónde enviaría una foto del equipo. Si duda, mueve un cartel antes de añadir más texto.",
+    "## Qué se lleva el cliente al terminar",
+    "Acordad quién conserva el enlace del proveedor y quién descarga el ZIP del álbum. Entregad los archivos en dos carpetas, «Fotomatón» y «Asistentes». Apartad para la web únicamente las imágenes que tengáis permiso para usar en ese canal.",
+    "Si en la cena celebrasteis el cumpleaños de una compañera, podéis pedirle permiso para usar las fotos de la tarta y <a href=\"/es/personal/\">grabarle una felicitación en un álbum personal gratuito</a>. Elegid quién podrá verlo antes de publicarlo."
+  ],
+  "cta": {
+    "h2": "Comprueba el recorrido de quien sube una foto",
+    "p": "En la demo, cambia de Invitado a Organizador, oculta una imagen y vuelve a la vista de Invitado. Todo ocurre en esa pestaña.",
+    "btn": "Probar la demo →"
+  },
+  "cta2": {
+    "h2": "Calcula el coste de recoger fotos del móvil",
+    "p": "El plan Pequeño incluye 100 GB por 39,99 USD para un evento. Es un pago único. El alquiler del fotomatón se contrata aparte.",
+    "btn": "Ver precios →"
+  },
+  "faq": [
+    [
+      "¿El QR de Albums.ink entrega la última tira del fotomatón?",
+      "Abre el álbum para que el asistente aporte sus archivos. La descarga de la tira depende del sistema de la cabina. Pide al proveedor una demostración antes de anunciarla."
+    ],
+    [
+      "¿Puede entrar solo el personal de la empresa?",
+      "Cualquiera que reciba el enlace de invitados puede unirse, incluso si el álbum está oculto. Si el cliente exige comprobar la identidad de cada empleado, usad un sistema que lo haga."
+    ],
+    [
+      "¿Cuándo hay que entregar el ZIP?",
+      "Fijad una fecha de entrega con el cliente. El almacenamiento del evento dura seis meses desde la primera subida, incluida una foto de prueba. Descargad y comprobad el ZIP con margen."
+    ]
+  ],
+  "related": [
+    "company-party-photo-sharing",
+    "how-to-collect-photos-from-event-guests"
+  ],
+  "sources": [
+    "https://www.flashandprint.com/fotomaton-para-empresas/",
+    "https://albums.ink/es/qr/",
+    "https://albums.ink/es/terms/"
+  ]
+}
