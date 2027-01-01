@@ -1,0 +1,51 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "GB",
+  "date": "2027-01-01",
+  "title": "Can you print a guest photo in a wedding book? | Albums.ink",
+  "desc": "Check the resolution of a guest photo after cropping. Work out its print size, spot problems in a wedding book proof and ask for a better file if needed.",
+  "h1": "Will a guest’s photo print well in a wedding book?",
+  "lead": "The couple want the photograph of the bride’s dad sewing a button back on her dress. You were downstairs with the other family. A guest caught the whole scene on a phone, right down to the thread between his teeth. How much space can you give it in the book?",
+  "body": [
+    "## Start with the detail that matters",
+    "Ask the couple what they noticed first. If it was the thread, a tight crop might tell the story. If it was the way everyone stood around offering advice, keep the edges. Make both crops on copies and see which one still makes sense without a caption.",
+    "Get permission from the person who took the picture to include it in the couple’s printed book. Check that the people in the photograph are comfortable with that use. Treat a sample album for your studio as a separate request.",
+    "## Measure the crop in the layout",
+    "Open the file you’ll actually place on the page. Read the pixel dimensions left after cropping, with resampling switched off. In the layout, measure the picture box, including any bleed the lab requires. The size of the page can be quite different.",
+    "Divide the remaining pixel width by the printed width in inches. Do the same for the height. Use the lower result as your check against the lab’s guidance. If the figures differ, look for an extra crop or stretch in the layout.",
+    "### A smaller frame can keep the picture",
+    "The Print Centre Warrington gives a useful example. A photo with 2,400 pixels across prints at 300 pixels per inch in an 8-inch box. Enlarge it to 16 inches across and the same photo gives you 150 ppi.",
+    "Try the smaller frame beside your own photograph of the finished dress. Look at the spread at print size. Can you see the thread? Will the fold swallow a hand? Check the lab’s resolution warning again after the last change.",
+    "## If the file still looks soft",
+    "Ask the guest directly. “We’d love to include your picture of the repair in the couple’s book. Could you send the file from your phone’s camera roll at full size, without a screenshot or a message preview? May we print it in their copy?”",
+    "If the couple collected guest pictures in a paid Albums.ink event album, ask the owner for the selected file from the ZIP. The archive contains the stored versions. Event photos can be resized, so check the dimensions of that copy before laying out the page.",
+    "If the thread has vanished into motion blur, a bigger file may have the same problem. Show the couple two proofs, one with the smaller picture and one with just their words about the repair. Let them choose before you order."
+  ],
+  "cta": {
+    "h2": "See how a guest picks a picture",
+    "p": "The demo previews the guest step in your browser. It doesn’t deliver a file to the photographer or assess print quality.",
+    "btn": "Try the demo →"
+  },
+  "faq": [
+    [
+      "Is 300 ppi a rule for every wedding book?",
+      "Check the specifications for the book you’re ordering. Labs use different warning thresholds. Fine detail, focus and the paper finish can all affect the result."
+    ],
+    [
+      "Can I change the resolution field to rescue a small file?",
+      "Changing the number without resampling leaves you with the same pixels. Increasing the pixel count in software can’t show you what the camera missed."
+    ],
+    [
+      "What if the couple have only a screenshot?",
+      "Check the usable area after removing the phone controls. If the picture is irreplaceable, ask the lab for a print at the proposed size before committing to the whole book."
+    ]
+  ],
+  "related": [],
+  "sources": [
+    "https://theprintcentrewarrington.co.uk/image-resolution-for-print",
+    "https://www.cewe.co.uk/tutorials/photo-books/creator-software-guide.html",
+    "https://support.milkbooks.com/knowledge/image-quality-and-specifications",
+    "https://www.loveyourlens.co.uk/how-to-check-pixel-size-and-resolution-before-you-print-images-or-submit-to-competitions/"
+  ]
+}

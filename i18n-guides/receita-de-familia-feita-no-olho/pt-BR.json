@@ -1,0 +1,52 @@
+{
+  "standalone": true,
+  "type": "social",
+  "country": "BR",
+  "date": "2027-01-01",
+  "title": "Como registrar uma receita de família feita no olho | Albums.ink",
+  "desc": "Guarde a receita de família com fotos do ponto da massa e a voz de quem cozinha. Inclui perguntas para a conversa e um jeito de testar o caderno em casa.",
+  "h1": "Como guardar uma receita de família feita no olho?",
+  "lead": "No caderno está escrito “farinha até dar o ponto”. Pra quem faz a broa desde criança, a receita está completa. Pra quem vai tentar no sábado, falta justamente a parte mais importante. É nessa linha que vale abrir a câmera.",
+  "body": [
+    "## Fotografe a hora de parar",
+    "Combine com quem vai cozinhar se pode fotografar e gravar a conversa. Pergunte também quem vai poder ouvir depois. Se a pessoa topar mostrar só as mãos, enquadre a bancada e deixe o rosto de fora.",
+    "Deixe o caderno aberto ao lado da tigela. Quando chegar à parte da farinha, acompanhe a mudança da massa. Guarde uma foto de quando ainda falta um pouco e outra do instante em que a pessoa decide parar. Tente manter a mesma luz e o mesmo ângulo.",
+    "Faça uma foto da xícara que serve de medida. Se a pessoa costuma dizer “um copo desse aqui”, mostre até onde ela enche. Quem for repetir a receita vai agradecer.",
+    "## O que perguntar com a mão na massa",
+    "“Se eu parasse agora, o que ia acontecer com a broa?”",
+    "“Me mostra de novo o que você sentiu com a ponta dos dedos?”",
+    "“Quem te ensinou a perceber isso? Era assim que essa pessoa explicava?”",
+    "Espere a resposta. Às vezes a história vem na hora de modelar a última broa. Se a batedeira cobriu a voz, mostre a foto depois, num canto quieto, e peça pra pessoa explicar o gesto de novo.",
+    "## Monte uma página que dê pra usar na cozinha",
+    "Coloque as fotos lado a lado no caderno, com as legendas “Ainda falta” e “Já deu”. Anote embaixo o que mudou, nas palavras de quem fez a massa. Guarde a gravação com o nome da receita e de quem contou a história, se a pessoa concordar.",
+    "Na próxima fornada, peça a alguém que não acompanhou a conversa pra seguir a página. Em que momento essa pessoa precisou chamar quem ensinou? Volte a esse pedaço da receita e complete a legenda.",
+    "## Para ouvir a explicação junto da foto",
+    "No álbum pessoal gratuito do Albums.ink, quem cria o álbum pode gravar uma nota de voz na foto do ponto. Se você e a pessoa que fez a broa estiverem juntos, ela pode contar a história enquanto você cuida da gravação.",
+    "Confira quem vai poder abrir o álbum. Se estiver marcado “Público” e você quiser guardar a receita só pra você, mude para “Só eu”. Confira a escolha e toque em “Guardar só para mim”. Essa opção bloqueia o acesso de colaboradores também. Para ouvir em família sem mudar o acesso, abra o álbum no seu aparelho e escutem juntos."
+  ],
+  "cta": {
+    "h2": "Guarde a receita num álbum pessoal",
+    "p": "Entre para montar o álbum com as suas fotos. Em “Testar a gravação”, no começo deste guia, você ensaia com fotos de exemplo. O áudio do teste fica nessa aba. Salve o arquivo se quiser usar a gravação depois.",
+    "btn": "Criar álbum grátis →"
+  },
+  "faq": [
+    [
+      "E se cada pessoa da família fizer de um jeito?",
+      "Dê uma página a cada versão. Na legenda, anote quem ensinou e o que muda na hora de preparar. Assim ninguém precisa decidir qual delas é a certa."
+    ],
+    [
+      "Posso fazer isso sem gravar a voz de ninguém?",
+      "Pode. Peça à pessoa que confira sua descrição do ponto. Uma boa legenda ajuda até quem está com a cozinha barulhenta e não consegue ouvir o áudio."
+    ],
+    [
+      "Mandar o link libera uma receita marcada como “Só eu”?",
+      "Não. Nessa opção, só quem criou o álbum consegue abrir. Antes de mudar o acesso, combine com quem gravou a história quem poderá ouvi-la."
+    ]
+  ],
+  "related": [],
+  "sources": [
+    "https://www.cps.sp.gov.br/e-book-preserva-receitas-de-familia-na-etec-santa-ifigenia/",
+    "https://aspta.org.br/2023/02/02/cartilha-memorias-e-receitas-das-cozinhas-dos-quilombos/",
+    "https://sme.goiania.go.gov.br/conexaoescola/eaja/receitas-e-memorias-2/"
+  ]
+}

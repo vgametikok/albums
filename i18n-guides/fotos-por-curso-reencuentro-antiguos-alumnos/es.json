@@ -1,0 +1,54 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "ES",
+  "date": "2027-01-01",
+  "title": "Fotos por curso para el reencuentro de antiguos alumnos | Albums.ink",
+  "desc": "Organiza las fotos de tu promoción por curso escolar. Copia la petición para el grupo de antiguos alumnos y prepara los pies de foto de la exposición.",
+  "h1": "Cómo ordenar por curso las fotos de un reencuentro de antiguos alumnos",
+  "lead": "El Colegio Montaigne de Jerez publicó una convocatoria en la que se pedían fotos y vídeos para reunir a la promoción de 1987. El año de salida sirve para encontrar a las compañeras. ¿Pero en qué panel de la exposición colocarías una foto de cuando iban a infantil?",
+  "body": [
+    "## La promoción y el curso escolar van por separado",
+    "La promoción indica con qué grupo se identifica quien manda la foto. Para colocarla en la exposición necesitáis saber cuándo se hizo. Guardad cada dato en una columna distinta y dejad en blanco el que falte.",
+    "Si ya tenéis la orla delante, empezad por ahí. Ponedla al final del recorrido. Reservad para la comisión una carpeta con las fotos pendientes de fechar.",
+    "## Un mensaje para el grupo de antiguos alumnos",
+    "«Estamos preparando la exposición del reencuentro. ¿Conserváis alguna foto de una excursión, un festival o un día de clase? Mandadla por privado a la comisión con el curso escolar, el grupo y una pista para reconocer el momento. Si dudáis de la fecha, decidnos qué recordáis. Antes de exponerla os pasaremos el pie de foto para revisarlo y os pediremos permiso para mostrarla».",
+    "Para las fotos en papel, pedid también una imagen del reverso si hay alguna anotación. Guardadla con la ficha de trabajo. Revisad si contiene nombres, direcciones o dedicatorias antes de enseñársela a nadie.",
+    "## Una ficha para la foto que pone «junio»",
+    "Imaginad que llega una foto de una función y nadie recuerda el año. En la hoja de trabajo, a la que solo tendrá acceso la comisión, poned el mismo identificador en la fila y en el nombre del archivo. Así, si llega otra copia con mejor calidad, sabréis qué pie le corresponde.",
+    "- Grupo · Anotad la promoción que indique quien envía la foto.",
+    "- Escena · Función de fin de curso en el salón de actos.",
+    "- Curso escolar · Pendiente. En el reverso solo pone «junio».",
+    "- Pista · Buscar el programa de la función y cotejar el decorado.",
+    "- Uso · Pendiente de autorización para la exposición en el colegio.",
+    "Consultad el programa o la revista del centro. Si seguís sin poder fecharla y ya tenéis permiso, podéis poner «Función de fin de curso en el salón de actos. Año por confirmar». Dejad un espacio para añadir el curso si alguien trae el programa al reencuentro.",
+    "## Qué hacer el día del encuentro",
+    "Dejad que alguien de la comisión apunte las correcciones junto al identificador de cada foto. Si dos personas recuerdan años distintos, conservad las dos pistas hasta que aparezca un documento que ayude a decidir.",
+    "Para recibir las fotos de esa tarde podéis usar un álbum de evento de pago. En Albums.ink, quien tiene el álbum a su nombre puede activar «Retener las fotos de los invitados» para revisarlas antes de que las vean los demás. Cualquiera que reciba el enlace de invitación puede unirse. Reservad el canal privado de la comisión para las fotos escolares pendientes de permiso."
+  ],
+  "cta": {
+    "h2": "Ensayad el envío antes del reencuentro",
+    "p": "La demo permite probar la selección de fotos en el navegador. Las imágenes de prueba no llegan a la comisión.",
+    "btn": "Probar la demo →"
+  },
+  "faq": [
+    [
+      "¿Qué año usamos si la foto se hizo en enero?",
+      "Anotad el curso completo. Por ejemplo, si tenéis constancia de que la foto se hizo en enero de 1987, corresponde al curso 1986–1987."
+    ],
+    [
+      "¿Y si varias personas mandan la misma foto?",
+      "Comparad los bordes y el reverso. Una copia puede conservar una fecha que se ha perdido en la otra. Reunid las pistas en una sola ficha."
+    ],
+    [
+      "¿Podemos subir luego la exposición a la web del centro?",
+      "Consultadlo con el centro y revisad los permisos para ese uso, especialmente si aparecen menores. Una autorización para el salón de actos puede limitarse a ese espacio."
+    ]
+  ],
+  "related": [],
+  "sources": [
+    "https://www.colegiomontaignejerez.com/evento-25-aniversario-promocion-1987/",
+    "https://forasimulacion.wixsite.com/30aniversariofora/concurso-de-fotografia",
+    "https://www.santacatalinapamplona.es/inauguracion-exposicion-fotografia-75-aniversario/"
+  ]
+}

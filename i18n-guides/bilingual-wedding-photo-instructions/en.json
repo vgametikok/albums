@@ -1,0 +1,53 @@
+{
+  "standalone": true,
+  "type": "event",
+  "country": "US",
+  "date": "2027-01-01",
+  "title": "Bilingual wedding photo card in English and Spanish | Albums.ink",
+  "desc": "Use an English and Spanish wedding photo card with the guest button names, a message for relatives flying home and a quick check before printing.",
+  "h1": "What goes on a bilingual wedding photo card in English and Spanish?",
+  "lead": "A guest reads your Spanish card, opens the wedding album and gets an English button. Now she’s looking for someone to translate. You can save her the trip across the reception hall by putting the words she’ll see on her phone right on the card.",
+  "body": [
+    "## A card for the dinner tables",
+    "Ask the couple which picture they’d most like to get back. A table full of cousins who live in different countries is a good reason to take a photo before everyone gets up to dance. For this version, use the couple’s names as the album title. Print that same title above the code so guests can check it.",
+    "### English",
+    "“Can we get a photo of everyone at your table? Scan the code and check our names. If you see ‘Add photos without signing in,’ tap it. Tap the + to choose your picture. Wait for confirmation. Thank you!”",
+    "### Español",
+    "“¿Nos mandan una foto de toda la mesa? Escaneen el código y revisen que estén nuestros nombres. Si ven ‘Añadir fotos sin iniciar sesión’, toquen esa opción. Usen el signo + para elegir la foto y esperen la confirmación. ¡Gracias!”",
+    "These button names are for an Albums.ink event invitation. Guests who are already signed in can go straight to the photo picker. If the couple uses a different service, open its invitation and change the button names before printing.",
+    "## When the screen comes up in the other language",
+    "A guest who only reads Spanish may still be looking at a button in English. Put this one-line key just below the code.",
+    "“Add photos without signing in” = “Añadir fotos sin iniciar sesión”",
+    "Check the invitation on a phone signed out of the service. Ask a reader of each language to point to the next step. Stop at the file picker. You can check the wording without sending a photo to the wedding.",
+    "## A message for family flying home",
+    "Send the link directly so people reading on a phone can tap it. Replace the brackets with the wedding invitation link from the album owner.",
+    "“Still have our table photo? When you’re home, tap [link] to send it. Please ask everyone in the picture before posting it anywhere else.”",
+    "“¿Todavía tienen la foto de nuestra mesa? Cuando lleguen a casa, abran [enlace] para enviarla. Antes de publicarla en redes, pregúntenles a todos los que salen en la foto.”",
+    "Anyone with the event invitation link can join. Keep it in the guest message and off the public wedding website. If someone would rather send a picture just to the couple, give them a direct contact."
+  ],
+  "cta": {
+    "h2": "Rehearse the photo step",
+    "p": "The demo lets you try choosing a photo in this tab. It skips the invitation screen and sends nothing to the couple. A real event album is paid.",
+    "btn": "Try the demo →"
+  },
+  "faq": [
+    [
+      "Do we need a different QR code for each language?",
+      "One code can take both families to the same album. The language printed beside it doesn’t set the language on a guest’s phone."
+    ],
+    [
+      "What if the names on the invitation are wrong?",
+      "Close the page before choosing a file. Ask the planner to check the link with the album owner and set aside any cards that open the wrong event."
+    ],
+    [
+      "What does a successful upload look like?",
+      "In English, look for “Your files are uploaded!” In Spanish, look for “¡Tus archivos están subidos!” If you see an error instead, check which files need another try."
+    ]
+  ],
+  "related": [],
+  "sources": [
+    "https://www.zola.com/expert-advice/how-to-plan-a-bilingual-wedding",
+    "https://www.theknot.com/content/how-to-plan-a-bilingual-wedding",
+    "https://www.joinalbum.com/en/bilingual-wedding-photo-sign-wording"
+  ]
+}
